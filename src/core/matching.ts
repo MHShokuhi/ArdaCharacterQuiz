@@ -1,0 +1,685 @@
+/**
+ * Pure, deterministic multi-axis personality matching.
+ *
+ * Builds a user vector in [-2, 2]^n, ranks matchable characters, and selects
+ * the primary by familiarity among close matches.
+ * Default `hybrid` score: 0.6 * Pearson correlation (normalised to 0..1)
+ * + 0.4 * Euclidean similarity. `rankCharacters()` returns deterministic
+ * best-first order; `match()` moves the selected primary to the front.
+ */
+import { MAX_SCORE } from './types';
+import type { Answer, AxisContribution, Character, MatchOutput, MatchResult, Metric, Question } from './types';
+
+export const FULL_RANGE = MAX_SCORE * 2; // width of [-2, 2]
+/** Familiarity can only break matches within this similarity margin of the pool's top. */
+export const FAMILIARITY_MATCH_MARGIN = 0.02;
+
+/** How many of the closest matches the iconic companion is chosen from. */
+export const ICONIC_TOP_N = 10;
+/** Minimum fame for a character to be presented as the iconic companion. */
+export const ICONIC_MIN_FAME = 0.8;
+
+/** Curated everyman pool for an all-zero (fully neutral) answer vector. */
+export const NEUTRAL_SLUGS = ['bilbo-baggins', 'samwise-gamgee', 'frodo', 'merry-brandybuck', 'pippin-took'];
+
+// ---------------------------------------------------------------------------
+// small numeric helpers
+// ---------------------------------------------------------------------------
+
+export function clamp(x: number, lo: number, hi: number): number {
+  if (typeof x !== 'number' || Number.isNaN(x)) return 0;
+  return x < lo ? lo : x > hi ? hi : x;
+}
+
+export function round(x: number, digits = 6): number {
+  const p = 10 ** digits;
+  return Math.round((x + Number.EPSILON) * p) / p;
+}
+
+export function dot(a: number[], b: number[]): number {
+  // Missing coordinates are treated as 0: vectors are padded to the longer
+  // length, the same convention euclidean/pearson use below.
+  let s = 0;
+  const n = Math.max(a.length, b.length);
+  for (let i = 0; i < n; i++) s += (a[i] ?? 0) * (b[i] ?? 0);
+  return s;
+}
+
+export function norm(a: number[]): number {
+  return Math.sqrt(dot(a, a));
+}
+
+export function euclidean(a: number[], b: number[]): number {
+  // Missing coordinates are treated as 0: vectors are padded to the longer
+  // length, the same convention dot/pearson use.
+  let s = 0;
+  const n = Math.max(a.length, b.length);
+  for (let i = 0; i < n; i++) {
+    const d = (a[i] ?? 0) - (b[i] ?? 0);
+    s += d * d;
+  }
+  return Math.sqrt(s);
+}
+
+/** Cosine similarity in [-1, 1]. Returns 0 when either vector has zero norm. */
+export function cosine(a: number[], b: number[]): number {
+  const na = norm(a);
+  const nb = norm(b);
+  if (na === 0 || nb === 0) return 0;
+  return dot(a, b) / (na * nb);
+}
+
+/** Pearson correlation in [-1, 1]. Returns 0 when variance is zero. */
+export function pearson(a: number[], b: number[]): number {
+  const n = Math.max(a.length, b.length);
+  if (n === 0) return 0;
+  let sa = 0;
+  let sb = 0;
+  for (let i = 0; i < n; i++) {
+    sa += a[i] ?? 0;
+    sb += b[i] ?? 0;
+  }
+  const ma = sa / n;
+  const mb = sb / n;
+  let num = 0;
+  let da = 0;
+  let db = 0;
+  for (let i = 0; i < n; i++) {
+    const x = (a[i] ?? 0) - ma;
+    const y = (b[i] ?? 0) - mb;
+    num += x * y;
+    da += x * x;
+    db += y * y;
+  }
+  if (da === 0 || db === 0) return 0;
+  return num / Math.sqrt(da * db);
+}
+
+/**
+ * Per-coordinate weighted Pearson correlation in [-1, 1].
+ * Weights `w[i]` scale each coordinate's contribution to the mean, variance and
+ * covariance. Returns 0 when total weight is 0 or either side has no variance.
+ * Per-coordinate scaling before plain `pearson` is NOT equivalent to this.
+ */
+export function pearsonWeighted(a: number[], b: number[], w: number[]): number {
+  const n = Math.max(a.length, b.length, w.length);
+  if (n === 0) return 0;
+  let totalW = 0;
+  let sa = 0;
+  let sb = 0;
+  for (let i = 0; i < n; i++) {
+    const wi = w[i] ?? 1;
+    totalW += wi;
+    sa += wi * (a[i] ?? 0);
+    sb += wi * (b[i] ?? 0);
+  }
+  if (totalW === 0) return 0;
+  const ma = sa / totalW;
+  const mb = sb / totalW;
+  let num = 0;
+  let da = 0;
+  let db = 0;
+  for (let i = 0; i < n; i++) {
+    const wi = w[i] ?? 1;
+    const x = (a[i] ?? 0) - ma;
+    const y = (b[i] ?? 0) - mb;
+    num += wi * x * y;
+    da += wi * x * x;
+    db += wi * y * y;
+  }
+  if (da === 0 || db === 0) return 0;
+  return num / Math.sqrt(da * db);
+}
+
+export function centeredCosine(a: number[], b: number[], mean: number[]): number {
+  const n = Math.max(a.length, b.length, mean.length);
+  const ca = new Array<number>(n);
+  const cb = new Array<number>(n);
+  for (let i = 0; i < n; i++) {
+    ca[i] = (a[i] ?? 0) - (mean[i] ?? 0);
+    cb[i] = (b[i] ?? 0) - (mean[i] ?? 0);
+  }
+  return cosine(ca, cb);
+}
+
+// ---------------------------------------------------------------------------
+// per-axis population statistics
+// ---------------------------------------------------------------------------
+
+export interface AxisStats {
+  /** Per-axis mean across matchable characters. */
+  mean: number[];
+  /** Per-axis population standard deviation. */
+  std: number[];
+}
+
+export function axisStats(vectors: number[][], dims: number): AxisStats {
+  const mean = new Array<number>(dims).fill(0);
+  const std = new Array<number>(dims).fill(0);
+  const count = vectors.length;
+  if (count === 0) return { mean, std };
+  for (const v of vectors) for (let i = 0; i < dims; i++) mean[i] = (mean[i] ?? 0) + (v[i] ?? 0);
+  for (let i = 0; i < dims; i++) mean[i] = (mean[i] ?? 0) / count;
+  for (const v of vectors) {
+    for (let i = 0; i < dims; i++) {
+      const d = (v[i] ?? 0) - (mean[i] ?? 0);
+      std[i] = (std[i] ?? 0) + d * d;
+    }
+  }
+  for (let i = 0; i < dims; i++) {
+    std[i] = Math.sqrt((std[i] ?? 0) / count);
+  }
+  return { mean, std };
+}
+
+// ---------------------------------------------------------------------------
+// building the user vector
+// ---------------------------------------------------------------------------
+
+export interface BuiltUserVector {
+  vector: number[];
+  answeredAxes: string[];
+  answeredCount: number;
+}
+
+/**
+ * Accumulate answers into a per-axis user vector in [-MAX_SCORE, MAX_SCORE].
+ * Unanswered axes fall back to `fallback` (default 0 = neutral) and are flagged
+ * in `answeredAxes`. Each axis is averaged over its contributing questions.
+ */
+export function buildUserVector(
+  answers: Answer[],
+  questions: Question[],
+  axisIds: string[],
+  fallback = 0,
+): BuiltUserVector {
+  const dims = axisIds.length;
+  const sums = new Array<number>(dims).fill(0);
+  // per-axis weight sum (denominator for the weighted average)
+  const weightSums = new Array<number>(dims).fill(0);
+  const byId = new Map(questions.map((q) => [q.id, q]));
+  const axisIndex = new Map(axisIds.map((a, i) => [a, i]));
+
+  let answeredCount = 0; // number of answers applied, NOT total weight
+  // one answer per question; last wins. Prevents duplicate ids inflating the
+  // weighted average / answered counts (e.g. hand-crafted share links).
+  const deduped = [...new Map(answers.map((a) => [a.questionId, a])).values()];
+  for (const a of deduped) {
+    const q = byId.get(a.questionId);
+    if (!q) continue; // ignore unknown questions
+    const idx = axisIndex.get(q.axis);
+    if (idx === undefined) continue;
+    if (typeof a.value !== 'number' || Number.isNaN(a.value)) continue; // ignore malformed answers
+    const value = clamp(a.value, -MAX_SCORE, MAX_SCORE);
+    const weight = q.weight ?? 1;
+    sums[idx] = (sums[idx] ?? 0) + value * q.direction * weight;
+    weightSums[idx] = (weightSums[idx] ?? 0) + weight;
+    if (weight !== 0) answeredCount++;
+  }
+
+  const vector = new Array<number>(dims);
+  const answeredAxes: string[] = [];
+  for (let i = 0; i < dims; i++) {
+    const w = weightSums[i] ?? 0;
+    if (w > 0) {
+      // weighted average per axis, clamped back into range
+      vector[i] = clamp((sums[i] ?? 0) / w, -MAX_SCORE, MAX_SCORE);
+      answeredAxes.push(axisIds[i] ?? '');
+    } else {
+      vector[i] = fallback;
+    }
+  }
+  return { vector, answeredAxes, answeredCount };
+}
+
+// ---------------------------------------------------------------------------
+// scoring
+// ---------------------------------------------------------------------------
+
+/** Per-axis alignment 0..1 (1 = identical, 0 = opposite extremes). */
+export function axisAlignment(userVal: number, charVal: number): number {
+  const d = Math.abs(clamp(userVal, -MAX_SCORE, MAX_SCORE) - clamp(charVal, -MAX_SCORE, MAX_SCORE));
+  return clamp(1 - d / FULL_RANGE, 0, 1);
+}
+
+export interface ScoreOptions {
+  metric?: Metric;
+  /** Per-axis population stats for centering. Required for centered-cosine only. */
+  stats?: AxisStats;
+  /** Optional per-axis weights. */
+  weights?: number[];
+  /**
+   * Axes the user actually answered. Unanswered (fallback) axes are down-weighted
+   * so a partial quiz doesn't penalize characters on unknown axes.
+   */
+  answeredAxes?: string[];
+  /** Axis ids, parallel to vector indices. */
+  axisIds?: string[];
+}
+
+/** Similarity in a metric-specific range; higher is better. */
+export function similarity(user: number[], character: number[], opts: ScoreOptions = {}): number {
+  const metric = opts.metric ?? 'hybrid';
+  const dims = Math.max(user.length, character.length);
+  const u = user.slice();
+  const c = character.slice();
+  while (u.length < dims) u.push(0);
+  while (c.length < dims) c.push(0);
+
+  // optional per-axis weighting + unanswered-axis down-weighting
+  const w = buildWeights(dims, opts);
+  const uw = applyWeights(u, w);
+  const cw = applyWeights(c, w);
+
+  const mean = opts.stats?.mean ?? new Array<number>(dims).fill(0);
+  // max possible weighted distance: every axis at opposite extreme
+  let maxSq = 0;
+  for (let i = 0; i < dims; i++) maxSq += (w[i] ?? 1) * FULL_RANGE * FULL_RANGE;
+  const maxDist = Math.sqrt(maxSq) || 1;
+
+  switch (metric) {
+    case 'cosine':
+      return cosine(uw, cw);
+    case 'euclidean': {
+      return 1 - euclidean(uw, cw) / maxDist;
+    }
+    case 'pearson':
+      return pearsonWeighted(u, c, w);
+    case 'centered-cosine': {
+      if (!opts.stats) throw new Error('centered-cosine requires population stats (opts.stats)');
+      return centeredCosine(uw, cw, applyWeights(mean, w));
+    }
+    case 'hybrid': {
+      // 0.6 shape (Pearson, normalised to 0..1) + 0.4 magnitude (Euclidean).
+      // Do NOT use centered-cosine here: population centering made distinctive
+      // characters unreachable (Aragorn 0.000%, Gandalf 0.005% in simulation).
+      const pe = clamp((pearsonWeighted(u, c, w) + 1) / 2, 0, 1); // 0..1
+      const eu = clamp(1 - euclidean(uw, cw) / maxDist, 0, 1); // 0..1
+      return 0.6 * pe + 0.4 * eu;
+    }
+    default:
+      throw new Error(`unknown metric: ${metric}`);
+  }
+}
+
+function buildWeights(dims: number, opts: ScoreOptions): number[] {
+  const w = new Array<number>(dims).fill(1);
+  if (opts.weights) for (let i = 0; i < dims; i++) w[i] = opts.weights[i] ?? 1;
+  if (opts.answeredAxes && opts.axisIds) {
+    const answered = new Set(opts.answeredAxes);
+    for (let i = 0; i < dims; i++) {
+      const id = opts.axisIds[i] ?? '';
+      if (!answered.has(id)) w[i] = (w[i] ?? 1) * 0.35; // down-weight unknown axes
+    }
+  }
+  return w;
+}
+
+function applyWeights(v: number[], w: number[]): number[] {
+  return v.map((x, i) => x * Math.sqrt(w[i] ?? 1));
+}
+
+// ---------------------------------------------------------------------------
+// contributions / explanations
+// ---------------------------------------------------------------------------
+
+export function contributionsFor(
+  user: number[],
+  character: number[],
+  axisIds: string[],
+  stats?: AxisStats,
+): AxisContribution[] {
+  const dims = axisIds.length;
+  const mean = stats?.mean ?? new Array<number>(dims).fill(0);
+  const out: AxisContribution[] = [];
+  for (let i = 0; i < dims; i++) {
+    const u = user[i] ?? 0;
+    const c = character[i] ?? 0;
+    const alignment = axisAlignment(u, c);
+    // Centered product used as an explanation tie-break; not marginal score contribution.
+    const centeredProduct = (u - (mean[i] ?? 0)) * (c - (mean[i] ?? 0));
+    out.push({ axisId: axisIds[i] ?? '', user: u, character: c, alignment, contribution: centeredProduct });
+  }
+  return out;
+}
+
+export function topReasons(contribs: AxisContribution[], k = 3): AxisContribution[] {
+  return contribs
+    .slice()
+    .sort((a, b) => {
+      // prefer high alignment on axes where the character is notable
+      const aScore = a.alignment * (0.5 + Math.abs(a.character) / (MAX_SCORE * 2));
+      const bScore = b.alignment * (0.5 + Math.abs(b.character) / (MAX_SCORE * 2));
+      if (bScore !== aScore) return bScore - aScore;
+      return Math.abs(b.contribution) - Math.abs(a.contribution);
+    })
+    .slice(0, k);
+}
+
+// ---------------------------------------------------------------------------
+// ranking
+// ---------------------------------------------------------------------------
+
+export interface MatchInput {
+  userVector: number[];
+  answeredAxes: string[];
+  axisIds: string[];
+  characters: Character[];
+  metric?: Metric;
+  /** Restrict ranked pool. */
+  filter?: (c: Character) => boolean;
+}
+
+function scoreToSimilarity(score: number, metric: Metric): number {
+  switch (metric) {
+    case 'cosine':
+    case 'pearson':
+      return clamp((score + 1) / 2, 0, 1);
+    case 'centered-cosine':
+      return clamp((score + 1) / 2, 0, 1);
+    case 'euclidean':
+    case 'hybrid':
+      return clamp(score, 0, 1);
+    default:
+      throw new Error(`unknown metric: ${metric}`);
+  }
+}
+
+/**
+ * Select the best-known character whose raw similarity is close to the best
+ * match. Familiarity cannot move the result outside the fixed relevance margin.
+ */
+export function pickFamiliarMatch(ranked: MatchResult[]): MatchResult {
+  if (ranked.length === 0) throw new Error('No matchable characters available.');
+  const top = ranked.reduce((best, result) =>
+    result.similarity > best.similarity ||
+    (result.similarity === best.similarity && result.character.slug < best.character.slug)
+      ? result
+      : best,
+  );
+  const eligible = ranked
+    .filter((result) => top.similarity - result.similarity <= FAMILIARITY_MATCH_MARGIN + 1e-9)
+    .slice()
+    .sort((a, b) => {
+      const fameA = typeof a.character.fame === 'number' ? a.character.fame : 0.3;
+      const fameB = typeof b.character.fame === 'number' ? b.character.fame : 0.3;
+      if (fameB !== fameA) return fameB - fameA;
+      if (b.similarity !== a.similarity) return b.similarity - a.similarity;
+      return a.character.slug.localeCompare(b.character.slug);
+    });
+  return eligible[0]!;
+}
+
+export function rankCharacters(input: MatchInput): MatchResult[] {
+  const metric = input.metric ?? 'hybrid';
+  const pool = input.characters.filter((c) => c.matchable).filter(input.filter ?? (() => true));
+  const vectors = pool.map((c) => c.vector);
+  const dims = input.axisIds.length;
+  const stats = axisStats(vectors, dims);
+  const answered = new Set(input.answeredAxes);
+
+  const results: MatchResult[] = pool.map((character) => {
+    const score = similarity(input.userVector, character.vector, {
+      metric,
+      stats,
+      axisIds: input.axisIds,
+      answeredAxes: input.answeredAxes,
+    });
+    const contribs = contributionsFor(input.userVector, character.vector, input.axisIds, stats);
+    // re-weight contributions for unanswered axes in display
+    const shown = contribs.map((c) => (answered.has(c.axisId) ? c : { ...c, contribution: c.contribution * 0.35 }));
+    const normalizedScore = scoreToSimilarity(score, metric);
+    // explanations may only cite axes the user actually answered; unanswered
+    // (fallback-0) axes can't "explain" a match. Fall back to all if none answered.
+    const answeredContribs = shown.filter((c) => answered.has(c.axisId));
+    const reasonsPool = answeredContribs.length > 0 ? answeredContribs : shown;
+    return {
+      character,
+      score: round(normalizedScore),
+      similarity: round(normalizedScore),
+      contributions: shown,
+      topReasons: topReasons(reasonsPool, 3),
+    };
+  });
+
+  results.sort((a, b) => {
+    if (b.score !== a.score) return b.score - a.score;
+    // deterministic tie-break: slug
+    return a.character.slug.localeCompare(b.character.slug);
+  });
+  return results;
+}
+
+// ---------------------------------------------------------------------------
+// shadow / flawed twin
+// ---------------------------------------------------------------------------
+
+function inversionBonus(primary: Character, candidate: Character): number {
+  const dims = primary.vector.length;
+  if (dims === 0) return 0;
+  let bonus = 0;
+  for (let i = 0; i < dims; i++) {
+    const p = primary.vector[i] ?? 0;
+    const c = candidate.vector[i] ?? 0;
+    const inverted = Math.sign(p) !== Math.sign(c) && Math.abs(p) >= 1 && Math.abs(c) >= 1;
+    if (inverted) bonus += 1;
+  }
+  return bonus / dims;
+}
+
+/**
+ * Shadow/flawed twin: shares your strongest traits but carries at least one
+ * sharply inverted axis. Curated `shadowTwin` wins; otherwise computed.
+ * `answeredAxes` (optional) is used exactly as in rankCharacters: unanswered
+ * axes are down-weighted in similarity and excluded from the explanations.
+ */
+export function findShadowTwin(
+  primary: MatchResult,
+  ranked: MatchResult[],
+  userVector: number[],
+  axisIds: string[],
+  characters: Character[],
+  answeredAxes?: string[],
+): MatchResult | null {
+  const bySlug = new Map(characters.map((c) => [c.slug, c]));
+  const primaryChar = primary.character;
+  const answered = new Set(answeredAxes ?? []);
+  // Mirror rankCharacters: re-weight unanswered-axes contributions for display,
+  // and only cite axes the user actually answered (fall back to all if none).
+  const shownReasons = (
+    contribs: AxisContribution[],
+  ): { contributions: AxisContribution[]; topReasons: AxisContribution[] } => {
+    const shown = contribs.map((c) =>
+      answered.size === 0 || answered.has(c.axisId) ? c : { ...c, contribution: c.contribution * 0.35 },
+    );
+    const answeredContribs = shown.filter((c) => answered.has(c.axisId));
+    const reasonsPool = answeredContribs.length > 0 ? answeredContribs : shown;
+    return { contributions: shown, topReasons: topReasons(reasonsPool, 3) };
+  };
+
+  // curated
+  const curatedSlug = primaryChar.shadowTwin;
+  if (curatedSlug && curatedSlug !== primaryChar.slug) {
+    const curated = bySlug.get(curatedSlug);
+    if (curated && curated.matchable) {
+      const inRanked = ranked.find((r) => r.character.slug === curatedSlug);
+      const stats = axisStats(
+        characters.filter((c) => c.matchable).map((c) => c.vector),
+        axisIds.length,
+      );
+      const simUser = similarity(userVector, curated.vector, { metric: 'hybrid', stats, axisIds, answeredAxes });
+      const simPrimary = similarity(primaryChar.vector, curated.vector, {
+        metric: 'hybrid',
+        stats,
+        axisIds,
+        answeredAxes,
+      });
+      const inv = inversionBonus(primaryChar, curated);
+      const flawedBonus = curated.flawedTwin ? 0.1 : 0;
+      const combined = 0.45 * simUser + 0.35 * simPrimary + 0.2 * inv + flawedBonus;
+      if (inRanked) return { ...inRanked, score: round(combined) };
+      // construct a result for a curated twin not in `ranked`, with
+      // shadow-combined score and answered-axes-filtered reasons.
+      const contribs = contributionsFor(userVector, curated.vector, axisIds, stats);
+      const { contributions, topReasons: reasons } = shownReasons(contribs);
+      return {
+        character: curated,
+        score: round(combined),
+        similarity: round(scoreToSimilarity(simUser, 'hybrid')),
+        contributions,
+        topReasons: reasons,
+      };
+    }
+  }
+
+  // algorithmic fallback
+  // exclude identical-vector duplicates: a shadow must differ from the primary,
+  // not just carry a different slug
+  const primaryKey = primaryChar.vector.join(',');
+  const matchable = characters.filter(
+    (c) => c.matchable && c.slug !== primaryChar.slug && c.vector.join(',') !== primaryKey,
+  );
+  if (matchable.length === 0) return null;
+  const stats = axisStats(
+    matchable.map((c) => c.vector),
+    axisIds.length,
+  );
+
+  const scored = matchable.map((candidate) => {
+    const simUser = similarity(userVector, candidate.vector, { metric: 'hybrid', stats, axisIds, answeredAxes });
+    const simPrimary = similarity(primaryChar.vector, candidate.vector, {
+      metric: 'hybrid',
+      stats,
+      axisIds,
+      answeredAxes,
+    });
+    const inv = inversionBonus(primaryChar, candidate);
+    const flawedBonus = candidate.flawedTwin ? 0.1 : 0;
+    const combined = 0.45 * simUser + 0.35 * simPrimary + 0.2 * inv + flawedBonus;
+    const contribs = contributionsFor(userVector, candidate.vector, axisIds, stats);
+    const { contributions, topReasons: reasons } = shownReasons(contribs);
+    return {
+      character: candidate,
+      score: round(combined),
+      similarity: round(clamp(simUser, 0, 1)),
+      contributions,
+      topReasons: reasons,
+      inv,
+    } satisfies MatchResult & { inv: number };
+  });
+
+  const byScore = (a: MatchResult & { inv: number }, b: MatchResult & { inv: number }) =>
+    b.score !== a.score ? b.score - a.score : a.character.slug.localeCompare(b.character.slug);
+  // a shadow twin should carry at least one sharply inverted axis when any such candidate exists
+  const inverted = scored.filter((s) => s.inv > 0);
+  const pool = inverted.length > 0 ? inverted : scored;
+  pool.sort(byScore);
+  const best = pool[0] ?? null;
+  if (!best) return null;
+  const { inv: _inv, ...rest } = best;
+  return rest;
+}
+
+// ---------------------------------------------------------------------------
+// iconic companion (display extra)
+// ---------------------------------------------------------------------------
+
+/**
+ * Best-known character among the user's closest matches. This never affects
+ * the primary: it is a second, familiar face for the result screen. Candidates
+ * are the top `topN` by score, minus `excludeSlugs` (the primary and shadow).
+ * Highest fame wins; score then slug break ties. Returns null when the best
+ * candidate is below `minFame`, so a deep-lore cast is not labelled "iconic".
+ */
+export function findIconicCompanion(
+  ranked: MatchResult[],
+  excludeSlugs: string[] = [],
+  topN: number = ICONIC_TOP_N,
+  minFame: number = ICONIC_MIN_FAME,
+): MatchResult | null {
+  const excluded = new Set(excludeSlugs);
+  const pool = ranked
+    .slice()
+    .sort((a, b) => (b.score !== a.score ? b.score - a.score : a.character.slug.localeCompare(b.character.slug)))
+    .slice(0, Math.max(0, topN))
+    .filter((r) => !excluded.has(r.character.slug));
+  let best: MatchResult | null = null;
+  for (const r of pool) {
+    if (!best) {
+      best = r;
+      continue;
+    }
+    const fame = typeof r.character.fame === 'number' ? r.character.fame : 0.3;
+    const bestFame = typeof best.character.fame === 'number' ? best.character.fame : 0.3;
+    if (fame > bestFame || (fame === bestFame && r.score > best.score)) best = r;
+  }
+  if (!best) return null;
+  const fame = typeof best.character.fame === 'number' ? best.character.fame : 0.3;
+  return fame >= minFame ? best : null;
+}
+
+// ---------------------------------------------------------------------------
+// top-level API
+// ---------------------------------------------------------------------------
+
+export interface MatchArgs {
+  answers: Answer[];
+  questions: Question[];
+  axisIds: string[];
+  characters: Character[];
+  metric?: Metric;
+  /**
+   * Skip the shadow twin (odds simulation only). The primary is unaffected;
+   * the extra is expensive per run and the simulation only needs the primary.
+   */
+  skipExtras?: boolean;
+}
+
+export function match(args: MatchArgs): MatchOutput {
+  const metric = args.metric ?? 'hybrid';
+  // buildUserVector dedupes by questionId (last wins), so duplicate ids in a
+  // hand-crafted share link cannot inflate the weighted average / counts.
+  const built = buildUserVector(args.answers, args.questions, args.axisIds, 0);
+
+  const ranked = rankCharacters({
+    userVector: built.vector,
+    answeredAxes: built.answeredAxes,
+    axisIds: args.axisIds,
+    characters: args.characters,
+    metric,
+  });
+
+  // A zero-variance AND zero-mean vector (all-neutral) has Pearson 0 against
+  // every character; under hybrid its only signal is vector norm (the
+  // Euclidean term would favour the flattest characters), which is not a
+  // personality signal. Use a curated everyman pool instead of letting fame
+  // and slug order pick an arbitrary result. A constant NON-zero vector still
+  // carries magnitude (Euclidean term ranks it), so it is not "neutral".
+  const dims = Math.max(1, built.vector.length);
+  const mean = built.vector.reduce((s, x) => s + x, 0) / dims;
+  const variance = built.vector.reduce((s, x) => s + (x - mean) ** 2, 0) / dims;
+  const isAllNeutral = variance < 1e-12 && Math.abs(mean) < 1e-12;
+  const neutralPool = isAllNeutral ? ranked.filter((r) => NEUTRAL_SLUGS.includes(r.character.slug)) : [];
+
+  const primary = pickFamiliarMatch(neutralPool.length > 0 ? neutralPool : ranked);
+  if (!primary) {
+    throw new Error('No matchable characters available.');
+  }
+
+  // Keep the chosen primary first for consumers; the rest stay score-ordered.
+  const ordered = primary === ranked[0] ? ranked : [primary, ...ranked.filter((r) => r !== primary)];
+
+  const shadowTwin = args.skipExtras
+    ? null
+    : findShadowTwin(primary, ordered, built.vector, args.axisIds, args.characters, built.answeredAxes);
+
+  return {
+    userVector: built.vector.map((x) => round(x)),
+    answeredAxes: built.answeredAxes,
+    ranked: ordered,
+    primary,
+    shadowTwin,
+    metric,
+    answeredCount: built.answeredCount,
+  };
+}

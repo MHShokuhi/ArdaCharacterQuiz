@@ -1,0 +1,20 @@
+name: Canon / data correction
+description: Fix a character, axis score, or name
+labels: [data]
+body:
+  - type: input
+    id: target
+    attributes:
+      label: Character slug or axis id
+    validations: { required: true }
+  - type: textarea
+    id: issue
+    attributes:
+      label: What's wrong?
+    validations: { required: true }
+  - type: textarea
+    id: source
+    attributes:
+      label: Reputable source (primary Tolkien or scholarship; book, chapter, page if known)
+      description: No fan fiction.
+    validations: { required: true }

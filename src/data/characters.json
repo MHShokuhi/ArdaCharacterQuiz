@@ -1,0 +1,3184 @@
+[
+  {
+    "slug": "feanor",
+    "name": {
+      "en": "Fëanor",
+      "fa": "فئانور"
+    },
+    "title": {
+      "en": "Maker of the Silmarils, Son of the Þerindë, The Spirit of Fire",
+      "fa": "سازنده‌ی سیلماریل‌ها، پسر ثرینده، روح آتش"
+    },
+    "kind": "elf",
+    "houseColors": ["#0b3d91", "#d4af37"],
+    "crest": "silmaril",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "shadowTwin": "morgoth",
+    "flawedTwin": true,
+    "vector": [2, 2, 2, 2, 0, 2, -2, 1, 2, -2, -1, -2],
+    "fame": 1,
+    "ardaUrl": "https://arda.ir/feanor/"
+  },
+  {
+    "slug": "morgoth",
+    "name": {
+      "en": "Morgoth",
+      "fa": "مورگوت"
+    },
+    "title": {
+      "en": "The Dark Lord, Lord of Men, King of the World",
+      "fa": "فرمانروای تاریکی، فرمانروای آدمیان، شاه جهان"
+    },
+    "kind": "vala",
+    "houseColors": ["#111111", "#8b0000"],
+    "crest": "eye",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "shadowTwin": "feanor",
+    "flawedTwin": true,
+    "vector": [2, -1, 2, 2, -2, 2, -2, -1, 0, -2, 2, -2],
+    "fame": 1,
+    "ardaUrl": "https://arda.ir/morgoth/"
+  },
+  {
+    "slug": "sauron",
+    "name": {
+      "en": "Sauron",
+      "fa": "سائورون"
+    },
+    "title": {
+      "en": "The Dark Lord, The Lord of the Rings, King of Men, Lord of the World, Ring-maker",
+      "fa": "فرمانروای تاریکی، فرمانروای حلقه‌ها، پادشاه آدمیان، فرمانروای جهان، حلقه‌ساز"
+    },
+    "kind": "maia",
+    "houseColors": ["#111111", "#8b0000"],
+    "crest": "eye",
+    "era": "third-age",
+    "firstAge": true,
+    "matchable": true,
+    "vector": [2, 0, 2, 2, -2, 2, -2, 0, 1, -2, 2, -2],
+    "fame": 1,
+    "ardaUrl": "https://arda.ir/sauron/"
+  },
+  {
+    "slug": "saruman",
+    "name": {
+      "en": "Saruman",
+      "fa": "سارومان"
+    },
+    "title": {
+      "en": "Lord of Isengard",
+      "fa": "فرمانروای ایزنگارد"
+    },
+    "kind": "maia",
+    "houseColors": ["#f5f5f5", "#444444"],
+    "crest": "tower",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "shadowTwin": "gandalf",
+    "flawedTwin": true,
+    "vector": [2, -1, 2, 2, -1, 2, -2, -1, -1, -2, 2, -2],
+    "fame": 1,
+    "ardaUrl": "https://arda.ir/saruman/"
+  },
+  {
+    "slug": "gandalf",
+    "name": {
+      "en": "Gandalf",
+      "fa": "گندالف"
+    },
+    "title": {
+      "en": "Guardian of the Third Age, The Grey, The White, White Rider, White Pilgrim",
+      "fa": "حافظ دوران سوم، خاکستری، سفید، سوار سفید، زائر سفید"
+    },
+    "kind": "maia",
+    "houseColors": ["#808080", "#f5f5f5"],
+    "crest": "star",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "shadowTwin": "saruman",
+    "vector": [-1, 1, 0, -1, 2, 2, 2, 2, 1, 2, 1, 1],
+    "fame": 1,
+    "ardaUrl": "https://arda.ir/gandalf/"
+  },
+  {
+    "slug": "radagast",
+    "name": {
+      "en": "Radagast",
+      "fa": "راداگاست"
+    },
+    "title": {
+      "en": "The Brown, The Bird-tamer, The Simple, The Fool",
+      "fa": "قهوه‌ای، رام کننده پرندگان، ساده، احمق"
+    },
+    "kind": "maia",
+    "houseColors": ["#6b4226", "#5a7d3c"],
+    "crest": "leaf",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [-1, 0, 1, 2, 1, 2, 2, 1, 0, 2, -1, 2],
+    "fame": 0.95,
+    "ardaUrl": "https://arda.ir/radagast/"
+  },
+  {
+    "slug": "melian",
+    "name": {
+      "en": "Melian",
+      "fa": "ملیان"
+    },
+    "title": {
+      "en": "The Maia, Queen of Doriath",
+      "fa": "مایا، شهبانوی دوریات"
+    },
+    "kind": "maia",
+    "houseColors": ["#1b3a5c", "#a8c4e0"],
+    "crest": "tree",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "vector": [0, 1, -1, 0, 1, 2, 2, 2, 0, 2, 0, 2],
+    "fame": 1,
+    "ardaUrl": "https://arda.ir/melian/"
+  },
+  {
+    "slug": "finwe",
+    "name": {
+      "en": "Finwë",
+      "fa": "فینوه"
+    },
+    "title": {
+      "en": "King of the Noldor",
+      "fa": "شاه نولدور"
+    },
+    "kind": "elf",
+    "houseColors": ["#274c77", "#e8e8e8"],
+    "crest": "crown",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "vector": [1, 1, 0, 1, 0, 1, 1, 2, 0, 1, 0, 0],
+    "fame": 0.7,
+    "ardaUrl": "https://arda.ir/finwe/"
+  },
+  {
+    "slug": "miriel",
+    "name": {
+      "en": "Míriel",
+      "fa": "میریل"
+    },
+    "title": {
+      "en": "Queen of the Noldor",
+      "fa": "ملکه نولدور"
+    },
+    "kind": "elf",
+    "houseColors": ["#274c77", "#e8e8e8"],
+    "crest": "flower",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "vector": [0, 0, 2, 1, 0, 1, 1, 1, 0, 2, 0, 0],
+    "fame": 0.55,
+    "ardaUrl": "https://arda.ir/miriel/"
+  },
+  {
+    "slug": "nerdanel",
+    "name": {
+      "en": "Nerdanel",
+      "fa": "نردانل"
+    },
+    "title": {
+      "en": "The spouse of Fëanor",
+      "fa": "همسر فئانور"
+    },
+    "kind": "elf",
+    "houseColors": ["#0b3d91", "#d4af37"],
+    "crest": "hammer",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "vector": [0, 1, 2, 1, 1, 1, 1, 2, 1, 2, -1, -1],
+    "fame": 0.55,
+    "ardaUrl": "https://arda.ir/nerdanel/"
+  },
+  {
+    "slug": "maedhros",
+    "name": {
+      "en": "Maedhros",
+      "fa": "مایدروس"
+    },
+    "title": {
+      "en": "Lord of Himring, Eldest of the Sons of Fëanor",
+      "fa": "فرمانروای هیمرینگ، پسر ارشد فئانور"
+    },
+    "kind": "elf",
+    "houseColors": ["#0b3d91", "#d4af37"],
+    "crest": "silmaril",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "shadowTwin": "feanor",
+    "flawedTwin": true,
+    "vector": [1, 2, 0, 1, -1, 0, -1, 2, 1, -1, 0, -1],
+    "fame": 0.8,
+    "ardaUrl": "https://arda.ir/maedhros/"
+  },
+  {
+    "slug": "maglor",
+    "name": {
+      "en": "Maglor",
+      "fa": "ماگلور"
+    },
+    "title": {
+      "en": "Minstrel, Second son of Fëanor",
+      "fa": "حنیاگر، پسر دوم فئانور"
+    },
+    "kind": "elf",
+    "houseColors": ["#0b3d91", "#d4af37"],
+    "crest": "harp",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "vector": [1, 2, 1, 1, -1, 1, -1, 1, 0, -1, 0, 0],
+    "fame": 0.9,
+    "ardaUrl": "https://arda.ir/maglor/"
+  },
+  {
+    "slug": "celegorm",
+    "name": {
+      "en": "Celegorm",
+      "fa": "کله‌گورم"
+    },
+    "title": {
+      "en": "Lord of Himlad, Third Son of Fëanor",
+      "fa": "فرمانروای هیملاد، پسر سوم فئانور"
+    },
+    "kind": "elf",
+    "houseColors": ["#0b3d91", "#d4af37"],
+    "crest": "bow",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "flawedTwin": true,
+    "vector": [1, 2, 0, 1, 0, 1, -2, 1, 1, -1, 1, 1],
+    "fame": 0.55,
+    "ardaUrl": "https://arda.ir/celegorm/"
+  },
+  {
+    "slug": "caranthir",
+    "name": {
+      "en": "Caranthir",
+      "fa": "کارانتیر"
+    },
+    "title": {
+      "en": "Lord of Thargelion, Fourth son of Fëanor",
+      "fa": "فرمانروای تارگلیون، پسر چهارم فئانور"
+    },
+    "kind": "elf",
+    "houseColors": ["#0b3d91", "#d4af37"],
+    "crest": "gem",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "flawedTwin": true,
+    "vector": [1, 2, 1, 1, 0, 0, -2, 1, 1, -1, -1, 0],
+    "fame": 0.55,
+    "ardaUrl": "https://arda.ir/caranthir/"
+  },
+  {
+    "slug": "curufin",
+    "name": {
+      "en": "Curufin",
+      "fa": "کوروفین"
+    },
+    "title": {
+      "en": "The Crafty, Lord of Himlad",
+      "fa": "کاردان، فرمانروای هیملاد"
+    },
+    "kind": "elf",
+    "houseColors": ["#0b3d91", "#d4af37"],
+    "crest": "gem",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "flawedTwin": true,
+    "vector": [1, 2, 2, 1, 0, 2, -2, 1, 0, -1, 2, -1],
+    "fame": 0.55,
+    "ardaUrl": "https://arda.ir/curufin/"
+  },
+  {
+    "slug": "amrod",
+    "name": {
+      "en": "Amrod",
+      "fa": "آمرود"
+    },
+    "title": {
+      "en": "Sixth son of Fëanor, One of the twin sons of Fëanor",
+      "fa": "ششمین فرزند فئانور، یکی از پسران دوقلوی فئانور"
+    },
+    "kind": "elf",
+    "houseColors": ["#0b3d91", "#d4af37"],
+    "crest": "flame",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "vector": [1, 2, 0, 0, 0, 0, -1, 2, 2, -1, -1, 1],
+    "fame": 0.55,
+    "ardaUrl": "https://arda.ir/amrod/"
+  },
+  {
+    "slug": "amras",
+    "name": {
+      "en": "Amras",
+      "fa": "آمراس"
+    },
+    "title": {
+      "en": "Youngest Son of Fëanor",
+      "fa": "جوان‌ترین پسر فئانور"
+    },
+    "kind": "elf",
+    "houseColors": ["#0b3d91", "#d4af37"],
+    "crest": "flame",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "vector": [1, 2, 0, 0, 0, 0, -1, 2, 2, -1, -1, 1],
+    "fame": 0.55,
+    "ardaUrl": "https://arda.ir/amras/"
+  },
+  {
+    "slug": "celebrimbor",
+    "name": {
+      "en": "Celebrimbor",
+      "fa": "کله‌بریمبور"
+    },
+    "title": {
+      "en": "Lord of Eregion, Maker of the Rings of Power",
+      "fa": "فرمانروای اره‌گیون، سازنده حلقه‌های قدرت"
+    },
+    "kind": "elf",
+    "houseColors": ["#0b3d91", "#d4af37"],
+    "crest": "ring",
+    "era": "second-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [1, 0, 2, 1, 1, 2, 1, 1, 0, 0, -1, -2],
+    "fame": 0.9,
+    "ardaUrl": "https://arda.ir/celebrimbor/"
+  },
+  {
+    "slug": "fingolfin",
+    "name": {
+      "en": "Fingolfin",
+      "fa": "فین‌گولفین"
+    },
+    "title": {
+      "en": "King of the Noldor (during Finwë's self-exile), High King of the Noldor, King of the North",
+      "fa": "شاه نولدور (در زمان تبعید خودخواسته فینوه)، شاه برین نولدور، شاه شمال"
+    },
+    "kind": "elf",
+    "houseColors": ["#1b1b1b", "#c0c0c0"],
+    "crest": "crown",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "flawedTwin": false,
+    "shadowTwin": "feanor",
+    "vector": [1, 1, 0, 1, -1, 0, 1, 2, 2, 1, -2, 0],
+    "fame": 0.8,
+    "ardaUrl": "https://arda.ir/fingolfin/"
+  },
+  {
+    "slug": "fingon",
+    "name": {
+      "en": "Fingon",
+      "fa": "فین‌گون"
+    },
+    "title": {
+      "en": "High King of the Noldor",
+      "fa": "شاه برین نولدور"
+    },
+    "kind": "elf",
+    "houseColors": ["#1b1b1b", "#c0c0c0"],
+    "crest": "crown",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "vector": [1, 1, 0, -1, 1, 0, 1, 2, 2, 2, -1, 0],
+    "fame": 0.7,
+    "ardaUrl": "https://arda.ir/fingon/"
+  },
+  {
+    "slug": "turgon",
+    "name": {
+      "en": "Turgon",
+      "fa": "تورگون"
+    },
+    "title": {
+      "en": "King of Gondolin, High King of the Noldor (in name only)",
+      "fa": "شاه گوندولین، شاه برین نولدور (فقط اسماً)"
+    },
+    "kind": "elf",
+    "houseColors": ["#c9a227", "#1b3a5c"],
+    "crest": "tower",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "shadowTwin": "maeglin",
+    "vector": [1, 1, 1, 1, 0, 1, 1, 2, 1, -1, 1, -2],
+    "fame": 0.8,
+    "ardaUrl": "https://arda.ir/turgon/"
+  },
+  {
+    "slug": "idril",
+    "name": {
+      "en": "Idril Celebrindal",
+      "fa": "ایدریل کله‌بریندال"
+    },
+    "title": {
+      "en": "Princess of Gondolin, Lady of Havens of Sirion, the Far-Sighted",
+      "fa": "شاهزاده گوندولین، بانوی بندرگاه‌های سیریون، تیزبین"
+    },
+    "kind": "elf",
+    "houseColors": ["#c9a227", "#1b3a5c"],
+    "crest": "star",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "vector": [0, 0, 1, 0, 1, 1, 1, 2, 1, 1, 1, 0],
+    "fame": 0.8,
+    "ardaUrl": "https://arda.ir/idril/"
+  },
+  {
+    "slug": "earendil",
+    "name": {
+      "en": "Eärendil",
+      "fa": "ائارندیل"
+    },
+    "title": {
+      "en": "The Mariner",
+      "fa": "دریانورد"
+    },
+    "kind": "half-elf",
+    "houseColors": ["#1b3a5c", "#c9a227"],
+    "crest": "star",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "vector": [1, 1, 1, 0, 2, 1, 2, 2, 2, 1, -1, 0],
+    "fame": 0.85,
+    "ardaUrl": "https://arda.ir/earendil/"
+  },
+  {
+    "slug": "elwing",
+    "name": {
+      "en": "Elwing",
+      "fa": "الوینگ"
+    },
+    "title": {
+      "en": "The White",
+      "fa": "سفید"
+    },
+    "kind": "half-elf",
+    "houseColors": ["#1b3a5c", "#c9a227"],
+    "crest": "star",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "vector": [0, 1, 0, 0, 1, 0, 2, 2, 1, 1, 0, 1],
+    "fame": 0.8,
+    "ardaUrl": "https://arda.ir/elwing/"
+  },
+  {
+    "slug": "aredhel",
+    "name": {
+      "en": "Aredhel",
+      "fa": "آره‌دل"
+    },
+    "title": {
+      "en": "Ar-Feiniel",
+      "fa": "آر-فینیل"
+    },
+    "kind": "elf",
+    "houseColors": ["#1b1b1b", "#c0c0c0"],
+    "crest": "horse",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "flawedTwin": true,
+    "vector": [1, -1, 1, 1, 0, 1, 0, 0, 1, -1, 0, 2],
+    "fame": 0.65,
+    "ardaUrl": "https://arda.ir/aredhel/"
+  },
+  {
+    "slug": "maeglin",
+    "name": {
+      "en": "Maeglin",
+      "fa": "مایگلین"
+    },
+    "title": {
+      "en": "Lómion, Chief of House of the Mole in Gondolin",
+      "fa": "لومیون، سرکرده خاندان کورموش در گوندولین"
+    },
+    "kind": "elf",
+    "houseColors": ["#c9a227", "#1b1b1b"],
+    "crest": "hammer",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "flawedTwin": true,
+    "vector": [1, -1, 1, 1, -1, 1, -2, -2, 1, -1, 2, -2],
+    "fame": 0.7,
+    "ardaUrl": "https://arda.ir/maeglin/"
+  },
+  {
+    "slug": "glorfindel",
+    "name": {
+      "en": "Glorfindel",
+      "fa": "گلورفیندل"
+    },
+    "title": {
+      "en": "Chief of House of the Golden Flower in Gondolin",
+      "fa": "سرکرده خانگیان گل طلایی در گوندولین"
+    },
+    "kind": "elf",
+    "houseColors": ["#c9a227", "#1b3a5c"],
+    "crest": "flower",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "vector": [1, 1, 0, 0, 1, 2, 1, 2, 2, 1, -1, 0],
+    "fame": 0.84,
+    "ardaUrl": "https://arda.ir/glorfindel/"
+  },
+  {
+    "slug": "ecthelion",
+    "name": {
+      "en": "Ecthelion",
+      "fa": "اکتلیون"
+    },
+    "title": {
+      "en": "Lord of the Fountains",
+      "fa": "فرمانروای فواره‌ها"
+    },
+    "kind": "elf",
+    "houseColors": ["#c9a227", "#1b3a5c"],
+    "crest": "wave",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "vector": [0, 1, 0, 0, 0, 1, 1, 2, 2, 1, -1, 0],
+    "fame": 0.7,
+    "ardaUrl": "https://arda.ir/ecthelion/"
+  },
+  {
+    "slug": "finarfin",
+    "name": {
+      "en": "Finarfin",
+      "fa": "فینارفین"
+    },
+    "title": {
+      "en": "King of the Noldor in Aman",
+      "fa": "شاه نولدور در آمان"
+    },
+    "kind": "elf",
+    "houseColors": ["#f5f5f5", "#274c77"],
+    "crest": "crown",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "vector": [0, 0, 1, 0, 1, 1, 1, 1, 1, 2, 0, 0],
+    "fame": 0.7,
+    "ardaUrl": "https://arda.ir/finarfin/"
+  },
+  {
+    "slug": "finrod-felagund",
+    "name": {
+      "en": "Finrod Felagund",
+      "fa": "فین‌رود فلاگوند"
+    },
+    "title": {
+      "en": "King of Nargothrond",
+      "fa": "شاه نارگوتروند"
+    },
+    "kind": "elf",
+    "houseColors": ["#f5f5f5", "#274c77"],
+    "crest": "ring",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "vector": [1, 2, 1, -1, 1, 2, 1, 2, 1, 1, 0, -1],
+    "fame": 0.8,
+    "ardaUrl": "https://arda.ir/finrod-felagund/"
+  },
+  {
+    "slug": "angrod",
+    "name": {
+      "en": "Angrod",
+      "fa": "آنگرود"
+    },
+    "title": {
+      "en": "Brother to Finrod and Galadriel",
+      "fa": "برادر فین‌رود و گالادریل"
+    },
+    "kind": "elf",
+    "houseColors": ["#f5f5f5", "#274c77"],
+    "crest": "sword",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "vector": [0, 1, 0, 0, 1, 0, 1, 2, 1, 1, 0, 0],
+    "fame": 0.55,
+    "ardaUrl": "https://arda.ir/angrod/"
+  },
+  {
+    "slug": "aegnor",
+    "name": {
+      "en": "Aegnor",
+      "fa": "آیگنور"
+    },
+    "title": {
+      "en": "Youngest son of Finarfin",
+      "fa": "جوان‌ترین پسر فینارفین"
+    },
+    "kind": "elf",
+    "houseColors": ["#f5f5f5", "#274c77"],
+    "crest": "flame",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "vector": [0, 1, 0, 0, 1, 0, 1, 2, 1, 1, 0, 0],
+    "fame": 0.55,
+    "ardaUrl": "https://arda.ir/aegnor/"
+  },
+  {
+    "slug": "orodreth",
+    "name": {
+      "en": "Orodreth",
+      "fa": "اورودرت"
+    },
+    "title": {
+      "en": "King of Nargothrond, Lord of Narog",
+      "fa": "شاه نارگوتروند، فرمانروای ناروگ"
+    },
+    "kind": "elf",
+    "houseColors": ["#f5f5f5", "#274c77"],
+    "crest": "crown",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "vector": [0, -1, 0, 1, 0, 0, 1, 1, -1, 1, 0, -1],
+    "fame": 0.5,
+    "ardaUrl": "https://arda.ir/orodreth-of-nargothrond/"
+  },
+  {
+    "slug": "finduilas",
+    "name": {
+      "en": "Finduilas",
+      "fa": "فین‌دویلاس"
+    },
+    "title": {
+      "en": "Faelivrin",
+      "fa": "فای‌لیورین"
+    },
+    "kind": "elf",
+    "houseColors": ["#f5f5f5", "#274c77"],
+    "crest": "flower",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "vector": [0, 1, 0, -1, -1, 0, 1, 1, 1, 1, -1, 0],
+    "fame": 0.7,
+    "ardaUrl": "https://arda.ir/finduilas-of-nargothrond/"
+  },
+  {
+    "slug": "galadriel",
+    "name": {
+      "en": "Galadriel",
+      "fa": "گالادریل"
+    },
+    "title": {
+      "en": "Lady of Lórien, Lady of the Wood, Lady of the Galadhrim, Mistress of Magic",
+      "fa": "بانوی لورین، بانوی بیشه، بانوی گالادریم، بانوی جادوپیشه"
+    },
+    "kind": "elf",
+    "houseColors": ["#c9a227", "#f5f5f5"],
+    "crest": "star",
+    "era": "third-age",
+    "firstAge": true,
+    "matchable": true,
+    "vector": [1, 1, 1, 0, 1, 2, 1, 1, 1, 0, 1, 1],
+    "fame": 0.8,
+    "ardaUrl": "https://arda.ir/galadriel/"
+  },
+  {
+    "slug": "celeborn",
+    "name": {
+      "en": "Celeborn",
+      "fa": "کله‌بورن"
+    },
+    "title": {
+      "en": "Lord of the Galadhrim, Lord of Lórien, The Wise",
+      "fa": "فرمانروای گالادریم، فرمانروای لورین، خردمند"
+    },
+    "kind": "elf",
+    "houseColors": ["#c9a227", "#f5f5f5"],
+    "crest": "tree",
+    "era": "third-age",
+    "firstAge": true,
+    "matchable": true,
+    "vector": [0, 0, 1, -1, 1, 1, 1, 2, 0, 1, 0, 1],
+    "fame": 0.95,
+    "ardaUrl": "https://arda.ir/celeborn/"
+  },
+  {
+    "slug": "gil-galad",
+    "name": {
+      "en": "Gil-galad",
+      "fa": "گیل-گالاد"
+    },
+    "title": {
+      "en": "Ereinion, High King of the Elves of the West, King of the Noldor",
+      "fa": "ارینیون، شاه برین الف‌ها در غرب، شاه نولدور"
+    },
+    "kind": "elf",
+    "houseColors": ["#f5f5f5", "#c9a227"],
+    "crest": "spear",
+    "era": "second-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [1, 1, 0, 0, 1, 1, 1, 2, 2, 1, 0, 0],
+    "fame": 0.95,
+    "ardaUrl": "https://arda.ir/gil-galad/"
+  },
+  {
+    "slug": "elwe-thingol",
+    "name": {
+      "en": "Elwë Singollo",
+      "fa": "الوه سینگولو"
+    },
+    "title": {
+      "en": "Greycloak, Thingol, The Hidden King, King of Doriath, Lord of Beleriand",
+      "fa": "کبودردا، تین‌گول، شاه پنهان، شاه دوریات، فرمانروای بلریاند"
+    },
+    "kind": "elf",
+    "houseColors": ["#1b3a5c", "#a8c4e0"],
+    "crest": "crown",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "shadowTwin": "feanor",
+    "vector": [1, 1, 0, 1, 0, 1, 0, 1, 1, -1, 1, 0],
+    "fame": 1,
+    "ardaUrl": "https://arda.ir/elwe-singollo/"
+  },
+  {
+    "slug": "luthien",
+    "name": {
+      "en": "Lúthien Tinúviel",
+      "fa": "لوتین تینوویل"
+    },
+    "title": {
+      "en": "Princess of Doriath, Lady of Tol Galen",
+      "fa": "شاه‌دخت دوریات، بانوی تول گالن"
+    },
+    "kind": "elf",
+    "houseColors": ["#1b3a5c", "#a8c4e0"],
+    "crest": "nightingale",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "vector": [0, 0, 1, -1, 2, 0, 2, 2, 2, 1, 1, 2],
+    "fame": 0.9,
+    "ardaUrl": "https://arda.ir/luthien-tinuviel/"
+  },
+  {
+    "slug": "dior",
+    "name": {
+      "en": "Dior",
+      "fa": "دیور"
+    },
+    "title": {
+      "en": "Eluchíl, Aranel, Thingol's Heir, King of Doriath, Peredhel",
+      "fa": "الوخیل، آرانل، وارث تین‌گول، شاه دوریات، پره‌دهیل"
+    },
+    "kind": "half-elf",
+    "houseColors": ["#1b3a5c", "#a8c4e0"],
+    "crest": "crown",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "vector": [0, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 1],
+    "fame": 0.7,
+    "ardaUrl": "https://arda.ir/dior/"
+  },
+  {
+    "slug": "beren",
+    "name": {
+      "en": "Beren",
+      "fa": "برن"
+    },
+    "title": {
+      "en": "Camlost, Erchamion, Lord of Tol Galen, The Renowned",
+      "fa": "کاملوست، ارخامیون، فرمانروای تول گالن، نیک‌آوازه"
+    },
+    "kind": "mortal",
+    "houseColors": ["#3a5a40", "#c9a227"],
+    "crest": "ring",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "vector": [1, 1, 0, 1, 1, 0, 1, 2, 2, 1, 1, 2],
+    "fame": 0.8,
+    "ardaUrl": "https://arda.ir/beren/"
+  },
+  {
+    "slug": "barahir",
+    "name": {
+      "en": "Barahir",
+      "fa": "باراهیر"
+    },
+    "title": {
+      "en": "The rescuer of Finrod Felagund",
+      "fa": "نجات دهنده فین رود فلاگوند"
+    },
+    "kind": "mortal",
+    "houseColors": ["#3a5a40", "#c9a227"],
+    "crest": "ring",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "vector": [0, 1, 0, 0, -1, 0, 1, 2, 1, 1, 1, 1],
+    "fame": 0.7,
+    "ardaUrl": "https://arda.ir/barahir/"
+  },
+  {
+    "slug": "beor",
+    "name": {
+      "en": "Bëor",
+      "fa": "بئور"
+    },
+    "title": {
+      "en": "The Old",
+      "fa": "کهن‌سال"
+    },
+    "kind": "mortal",
+    "houseColors": ["#3a5a40", "#c9a227"],
+    "crest": "tree",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "vector": [0, 0, 0, 0, 1, 1, 1, 2, 1, 1, -1, 0],
+    "fame": 0.55,
+    "ardaUrl": "https://arda.ir/balan/"
+  },
+  {
+    "slug": "huan",
+    "name": {
+      "en": "Huan",
+      "fa": "هوآن"
+    },
+    "title": {
+      "en": "The Hound of Valinor",
+      "fa": "سگ شکاری والینور"
+    },
+    "kind": "beast",
+    "houseColors": ["#d4af37", "#1b1b1b"],
+    "crest": "wolf",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "vector": [0, 1, 0, 0, 1, 0, 2, 2, 2, 1, 0, 2],
+    "fame": 0.7,
+    "ardaUrl": "https://arda.ir/huan/"
+  },
+  {
+    "slug": "mablung",
+    "name": {
+      "en": "Mablung",
+      "fa": "مابلونگ"
+    },
+    "title": {
+      "en": "of the Heavy Hand, The Hunter",
+      "fa": "قوی‌پنجه، شکارچی"
+    },
+    "kind": "elf",
+    "houseColors": ["#1b3a5c", "#a8c4e0"],
+    "crest": "bow",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "vector": [0, 1, 0, 0, 1, -1, 1, 2, 1, 1, -1, 1],
+    "fame": 0.7,
+    "ardaUrl": "https://arda.ir/mablung-of-the-heavy-hand/"
+  },
+  {
+    "slug": "hurin-thalion",
+    "name": {
+      "en": "Húrin Thalion",
+      "fa": "هورین تالیون"
+    },
+    "title": {
+      "en": "The Steadfast, The last Lord of Dor-lómin",
+      "fa": "ثابت‌قدم، آخرین فرمانروای دور-لومین"
+    },
+    "kind": "mortal",
+    "houseColors": ["#5a3d1b", "#9c9c9c"],
+    "crest": "sword",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "shadowTwin": "turin-turambar",
+    "flawedTwin": true,
+    "vector": [1, 2, 0, 1, -2, 0, -1, 2, 2, -1, -1, 0],
+    "fame": 0.8,
+    "ardaUrl": "https://arda.ir/hurin-of-the-first-age/"
+  },
+  {
+    "slug": "morwen",
+    "name": {
+      "en": "Morwen Eledhwen",
+      "fa": "مورون الدون"
+    },
+    "title": {
+      "en": "Elfsheen, Lady of Dor-lómin",
+      "fa": "درخشش الفی، بانوی دور-لومین"
+    },
+    "kind": "mortal",
+    "houseColors": ["#5a3d1b", "#9c9c9c"],
+    "crest": "flower",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "vector": [0, 1, 0, 1, -1, 0, 1, 2, 1, -1, 0, 0],
+    "fame": 0.7,
+    "ardaUrl": "https://arda.ir/morwen/"
+  },
+  {
+    "slug": "huor",
+    "name": {
+      "en": "Huor",
+      "fa": "هور"
+    },
+    "title": {
+      "en": "Brother of Húrin, Father of Tuor",
+      "fa": "برادر هورین، پدر تور"
+    },
+    "kind": "mortal",
+    "houseColors": ["#5a3d1b", "#9c9c9c"],
+    "crest": "sword",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "vector": [0, 1, 0, -1, 1, 0, 1, 2, 2, 1, -1, 0],
+    "fame": 0.7,
+    "ardaUrl": "https://arda.ir/huor/"
+  },
+  {
+    "slug": "rian",
+    "name": {
+      "en": "Rían",
+      "fa": "ریان"
+    },
+    "title": {
+      "en": "Wife of Huor, Mother of Tuor",
+      "fa": "همسر هور، مادر تور"
+    },
+    "kind": "mortal",
+    "houseColors": ["#5a3d1b", "#9c9c9c"],
+    "crest": "flower",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "vector": [0, 0, 0, 1, -1, 0, 0, 2, 1, 1, -1, 1],
+    "fame": 0.55,
+    "ardaUrl": "https://arda.ir/rian/"
+  },
+  {
+    "slug": "turin-turambar",
+    "name": {
+      "en": "Túrin Turambar",
+      "fa": "تورین تورامبار"
+    },
+    "title": {
+      "en": "Bane of Glaurung, The Black Sword, Agarwaen, Lord of Dor-Cúarthol, Captain of the Gaurwaith",
+      "fa": "بلای جان گلائرونگ، سیه‌تیغ، آگارواین، فرمانروای دور-کوئارتول، فرمانده گائوروایت"
+    },
+    "kind": "mortal",
+    "houseColors": ["#5a3d1b", "#8b0000"],
+    "crest": "sword",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "shadowTwin": "maedhros",
+    "flawedTwin": true,
+    "vector": [1, 1, 0, 1, -2, 0, -2, 0, 2, -2, -1, 0],
+    "fame": 0.8,
+    "ardaUrl": "https://arda.ir/turin-turambar/"
+  },
+  {
+    "slug": "nienor",
+    "name": {
+      "en": "Nienor Níniel",
+      "fa": "نیه‌نور نی‌نیل"
+    },
+    "title": {
+      "en": "Maid of Tears, Mourning",
+      "fa": "بانوی اشک‌ها، ماتم"
+    },
+    "kind": "mortal",
+    "houseColors": ["#5a3d1b", "#9c9c9c"],
+    "crest": "flower",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "vector": [0, 0, 0, 1, -2, 0, 1, 1, 1, 1, 0, 0],
+    "fame": 0.75,
+    "ardaUrl": "https://arda.ir/nienor/"
+  },
+  {
+    "slug": "gwindor",
+    "name": {
+      "en": "Gwindor",
+      "fa": "گویندور"
+    },
+    "title": {
+      "en": "Prince of Nargothrond",
+      "fa": "شاهزاده نارگوتروند"
+    },
+    "kind": "elf",
+    "houseColors": ["#1b1b1b", "#c0c0c0"],
+    "crest": "sword",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "vector": [0, 1, 0, -1, -1, 0, 1, 2, 2, 1, -1, 0],
+    "fame": 0.7,
+    "ardaUrl": "https://arda.ir/encyclopediaofarda/"
+  },
+  {
+    "slug": "beleg-strongbow",
+    "name": {
+      "en": "Beleg Cúthalion",
+      "fa": "به‌لگ کوتالیون"
+    },
+    "title": {
+      "en": "the Archer",
+      "fa": "کمانگیر"
+    },
+    "kind": "elf",
+    "houseColors": ["#1b3a5c", "#a8c4e0"],
+    "crest": "bow",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "vector": [-1, 2, 0, 0, 1, -1, 1, 2, 2, 2, -1, 2],
+    "fame": 0.7,
+    "ardaUrl": "https://arda.ir/beleg-strongbow/"
+  },
+  {
+    "slug": "mim",
+    "name": {
+      "en": "Mim",
+      "fa": "میم"
+    },
+    "title": {
+      "en": "Petty-dwarf",
+      "fa": "دورف خُرد"
+    },
+    "kind": "dwarf",
+    "houseColors": ["#444444", "#c9a227"],
+    "crest": "gem",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "flawedTwin": true,
+    "vector": [1, 0, 1, 1, -1, 0, -2, -2, 0, -1, 1, -2],
+    "fame": 0.7,
+    "ardaUrl": "https://arda.ir/encyclopediaofarda/"
+  },
+  {
+    "slug": "saeros",
+    "name": {
+      "en": "Saeros",
+      "fa": "سایروس"
+    },
+    "title": {
+      "en": "Orgol",
+      "fa": "اورگول"
+    },
+    "kind": "elf",
+    "houseColors": ["#1b3a5c", "#a8c4e0"],
+    "crest": "scroll",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": false,
+    "flawedTwin": true,
+    "vector": [1, -1, 0, 0, 0, 0, -2, -1, 0, -1, 0, -1],
+    "ardaUrl": "https://arda.ir/saeros/"
+  },
+  {
+    "slug": "glaurung",
+    "name": {
+      "en": "Glaurung",
+      "fa": "گلائرونگ"
+    },
+    "title": {
+      "en": "Father of Dragons, Great Worm, Worm of Morgoth, The Golden, Dragon-king of Nargothrond",
+      "fa": "پدر اژدهایان، کرم بزرگ، کرم مورگوت، زرین، اژدهاشاه نارگوتروند"
+    },
+    "kind": "dragon",
+    "houseColors": ["#8b0000", "#1b1b1b"],
+    "crest": "dragon",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "flawedTwin": true,
+    "vector": [1, 0, 0, 1, -2, 1, -2, 0, 1, -2, 2, -1],
+    "fame": 0.7,
+    "ardaUrl": "https://arda.ir/glaurung/"
+  },
+  {
+    "slug": "tuor",
+    "name": {
+      "en": "Tuor",
+      "fa": "تور"
+    },
+    "title": {
+      "en": "Lord of the House of the Wing",
+      "fa": "فرمانروای خانگیان بال"
+    },
+    "kind": "mortal",
+    "houseColors": ["#c9a227", "#1b3a5c"],
+    "crest": "ship",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "vector": [1, 1, 0, 0, 2, 0, 1, 2, 2, 1, -1, 1],
+    "fame": 0.8,
+    "ardaUrl": "https://arda.ir/tuor/"
+  },
+  {
+    "slug": "galdor",
+    "name": {
+      "en": "Galdor",
+      "fa": "گالدور"
+    },
+    "title": {
+      "en": "Son of Hador, Lord of Dor-lómin, Father of Húrin and Huor",
+      "fa": "پسر هادور، فرمانروای دور-لومین، پدر هورین و هور"
+    },
+    "kind": "mortal",
+    "houseColors": ["#5a3d1b", "#9c9c9c"],
+    "crest": "sword",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "vector": [0, 0, 0, 0, 1, 0, 1, 2, 2, 1, -1, 0],
+    "fame": 0.55,
+    "ardaUrl": "https://arda.ir/galdor-of-dor-lomin/"
+  },
+  {
+    "slug": "galdor-of-havens",
+    "name": {
+      "en": "Galdor of the Havens",
+      "fa": "گالدور اهل بندرگاه"
+    },
+    "title": {
+      "en": "Messenger of Círdan",
+      "fa": "فرستاده‌ی کیردان"
+    },
+    "kind": "elf",
+    "houseColors": ["#5a3d1b", "#9c9c9c"],
+    "crest": "ship",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [0, 0, 0, 0, 1, 0, 1, 2, 1, 1, 0, 0],
+    "fame": 0.55,
+    "ardaUrl": "https://arda.ir/galdor-of-havens/"
+  },
+  {
+    "slug": "hador",
+    "name": {
+      "en": "Hador",
+      "fa": "هادور"
+    },
+    "title": {
+      "en": "The Golden-haired, Lord of Dor-lómin",
+      "fa": "زرین‌سر، فرمانروای دور-لومین"
+    },
+    "kind": "mortal",
+    "houseColors": ["#5a3d1b", "#9c9c9c"],
+    "crest": "crown",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "vector": [0, 1, 0, 0, 0, 0, 1, 2, 2, 1, -1, 0],
+    "fame": 0.7,
+    "ardaUrl": "https://arda.ir/hador/"
+  },
+  {
+    "slug": "earendur",
+    "name": {
+      "en": "Eärendur",
+      "fa": "ائارندور"
+    },
+    "title": {
+      "en": "Last King of a united North-kingdom",
+      "fa": "آخرین شاه قلمرو متحد شمالی"
+    },
+    "kind": "mortal",
+    "houseColors": ["#274c77", "#e8e8e8"],
+    "crest": "crown",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": false,
+    "vector": [1, 0, 0, 1, 0, 0, 0, 0, 1, -1, 0, 0],
+    "ardaUrl": "https://arda.ir/earendur/"
+  },
+  {
+    "slug": "elros",
+    "name": {
+      "en": "Elros Tar-Minyatur",
+      "fa": "الروس تار-مینیاتور"
+    },
+    "title": {
+      "en": "King of Númenor",
+      "fa": "شاه نومه‌نور"
+    },
+    "kind": "half-elf",
+    "houseColors": ["#274c77", "#e8e8e8"],
+    "crest": "crown",
+    "era": "second-age",
+    "firstAge": true,
+    "matchable": true,
+    "vector": [1, 1, 1, 0, 0, 1, 1, 2, 1, 0, 0, 0],
+    "fame": 0.7,
+    "ardaUrl": "https://arda.ir/elros-tar-minyatur/"
+  },
+  {
+    "slug": "elrond",
+    "name": {
+      "en": "Elrond",
+      "fa": "الروند"
+    },
+    "title": {
+      "en": "Lord of Rivendell, Half-elven",
+      "fa": "فرمانروای ریوندل، نیم‌الف"
+    },
+    "kind": "half-elf",
+    "houseColors": ["#1b3a5c", "#c9a227"],
+    "crest": "scroll",
+    "era": "third-age",
+    "firstAge": true,
+    "matchable": true,
+    "vector": [0, 1, 0, 0, 1, 2, 1, 2, 1, 1, 0, 1],
+    "fame": 1,
+    "ardaUrl": "https://arda.ir/elrond/"
+  },
+  {
+    "slug": "amandil",
+    "name": {
+      "en": "Amandil",
+      "fa": "آماندیل"
+    },
+    "title": {
+      "en": "Lord of Andúnië",
+      "fa": "فرمانروای آندونیه"
+    },
+    "kind": "mortal",
+    "houseColors": ["#274c77", "#e8e8e8"],
+    "crest": "ship",
+    "era": "second-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [1, 2, 0, 0, 1, 1, 1, 2, 2, 1, 1, 0],
+    "fame": 0.5,
+    "ardaUrl": "https://arda.ir/amandil/"
+  },
+  {
+    "slug": "silmarien",
+    "name": {
+      "en": "Silmariën",
+      "fa": "سیلمارین"
+    },
+    "title": {
+      "en": "Daughter of Tar-Elendil, Mother of Valandil, Given the Ring of Barahir",
+      "fa": "دختر تار-الندیل، مادر والاندیل، دریافت‌کننده حلقه‌ی باراهیر"
+    },
+    "kind": "mortal",
+    "houseColors": ["#274c77", "#e8e8e8"],
+    "crest": "ring",
+    "era": "second-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [0, 1, 0, 0, 1, 1, 1, 2, 1, 1, 0, 0],
+    "fame": 0.55,
+    "ardaUrl": "https://arda.ir/encyclopediaofarda/"
+  },
+  {
+    "slug": "aldarion",
+    "name": {
+      "en": "Aldarion",
+      "fa": "آلداریون"
+    },
+    "title": {
+      "en": "King of Númenor, Great Captain, Lord of the Ships and Havens of Númenor, Master of the Forests",
+      "fa": "شاه نومه‌نور، فرمانروای بزرگ، فرمانده ناوگان و بندرگاه‌های نومه‌نور، ارباب جنگل‌ها"
+    },
+    "kind": "mortal",
+    "houseColors": ["#274c77", "#e8e8e8"],
+    "crest": "ship",
+    "era": "second-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [1, 0, 2, 0, 1, 2, 1, 1, 1, -1, 0, 0],
+    "fame": 0.55,
+    "ardaUrl": "https://arda.ir/aldarion/"
+  },
+  {
+    "slug": "erendis",
+    "name": {
+      "en": "Erendis",
+      "fa": "ارندیس"
+    },
+    "title": {
+      "en": "Queen of Númenor, Elestirnë",
+      "fa": "ملکه نومه‌نور، الستیرنه"
+    },
+    "kind": "mortal",
+    "houseColors": ["#274c77", "#e8e8e8"],
+    "crest": "star",
+    "era": "second-age",
+    "firstAge": false,
+    "matchable": true,
+    "flawedTwin": true,
+    "vector": [0, -1, -1, 1, -1, 0, 1, 1, 0, -1, 0, 2],
+    "fame": 0.55,
+    "ardaUrl": "https://arda.ir/erendis/"
+  },
+  {
+    "slug": "elendil",
+    "name": {
+      "en": "Elendil",
+      "fa": "الندیل"
+    },
+    "title": {
+      "en": "The Fair, Great King, High King, King of all the Dúnedain, King of Arnor, King of Gondor, King of the Southern Realm, Lord of Arnor and Gondor, The Tall, Voronda (Q)",
+      "fa": "خوب‌رو، شاه بزرگ، شاه برین، پادشاه تمام دونه‌داین، شاه آرنور، شاه گوندور، شاه قلمرو جنوبی، فرمانروای آرنور و گوندور، بلندبالا، ووروندا"
+    },
+    "kind": "mortal",
+    "houseColors": ["#274c77", "#c9a227"],
+    "crest": "tree",
+    "era": "second-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [1, 2, 0, -1, 1, 1, 1, 2, 2, 1, 0, 0],
+    "fame": 0.95,
+    "ardaUrl": "https://arda.ir/elendil/"
+  },
+  {
+    "slug": "isildur",
+    "name": {
+      "en": "Isildur",
+      "fa": "ایسیلدور"
+    },
+    "title": {
+      "en": "Great King, High King, King of all the Dúnedain, King of Arnor, King of Gondor, King of the Southern Realm, Lord of Arnor and Gondor",
+      "fa": "شاه بزرگ، شاه برین، شاه  تمام دونه‌داین، پادشاه آرنور، پادشاه گوندور، شاه قلمرو جنوبی، فرمانروای آرنور و گوندور"
+    },
+    "kind": "mortal",
+    "houseColors": ["#274c77", "#c9a227"],
+    "crest": "ring",
+    "era": "second-age",
+    "firstAge": false,
+    "matchable": true,
+    "flawedTwin": true,
+    "vector": [1, 1, 0, 1, 0, 0, -1, 1, 1, -2, 1, 1],
+    "fame": 0.95,
+    "ardaUrl": "https://arda.ir/isildur/"
+  },
+  {
+    "slug": "anarion",
+    "name": {
+      "en": "Anárion",
+      "fa": "آناریون"
+    },
+    "title": {
+      "en": "King of Gondor, The younger brother of Isildur",
+      "fa": "شاه گوندورِ، برادر کوچک ایسیلدور"
+    },
+    "kind": "mortal",
+    "houseColors": ["#c9a227", "#274c77"],
+    "crest": "tree",
+    "era": "second-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [1, 1, 0, -1, 0, 1, 1, 2, 1, 1, 0, 0],
+    "fame": 0.9,
+    "ardaUrl": "https://arda.ir/anarion-2/"
+  },
+  {
+    "slug": "ar-pharazon",
+    "name": {
+      "en": "Ar-Pharazôn",
+      "fa": "آر-فارازون"
+    },
+    "title": {
+      "en": "King of Númenor, King of Men, King of the Sea, King of Kings",
+      "fa": "شاه نومه‌نور، پادشاه آدمیان، پادشاه دریا، شاه شاهان"
+    },
+    "kind": "mortal",
+    "houseColors": ["#c9a227", "#274c77"],
+    "crest": "crown",
+    "era": "second-age",
+    "firstAge": false,
+    "matchable": true,
+    "flawedTwin": true,
+    "vector": [2, -1, 0, 1, -2, 0, -2, 0, 1, -2, 0, -2],
+    "fame": 0.9,
+    "ardaUrl": "https://arda.ir/ar-pharazon/"
+  },
+  {
+    "slug": "aragorn",
+    "name": {
+      "en": "Aragorn",
+      "fa": "آراگورن"
+    },
+    "title": {
+      "en": "Chieftain of the Dúnedain, High King of the Dúnedain, King of Gondor and Arnor, King of the West, Lord of the Westlands",
+      "fa": "سرکرده دونه‌داین، شاه برین دونه‌داین، شاه گوندور و آرنور، شاه غرب، فرمانروای سرزمین‌های غربی"
+    },
+    "kind": "mortal",
+    "houseColors": ["#1b1b1b", "#c9a227"],
+    "crest": "sword",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [1, 1, 0, 0, 2, 1, 2, 2, 2, 2, 0, 1],
+    "fame": 1,
+    "ardaUrl": "https://arda.ir/aragorn-elessar/"
+  },
+  {
+    "slug": "frodo",
+    "name": {
+      "en": "Frodo Baggins",
+      "fa": "فرودو بگینز"
+    },
+    "title": {
+      "en": "The Ring-bearer",
+      "fa": "حامل حلقه"
+    },
+    "kind": "hobbit",
+    "houseColors": ["#3a5a40", "#e8e8e8"],
+    "crest": "star",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [-1, 1, 0, -1, 2, 0, 2, 2, 2, 2, -1, 1],
+    "fame": 1,
+    "ardaUrl": "https://arda.ir/encyclopediaofarda/"
+  },
+  {
+    "slug": "samwise-gamgee",
+    "name": {
+      "en": "Samwise Gamgee",
+      "fa": "سم‌وایز گمجی"
+    },
+    "title": {
+      "en": "Mayor of Michel Delving, Ring-Bearer (for a short time)",
+      "fa": "شهردار میکل دلوینگ، حامل حلقه (برای زمانی کوتاه)"
+    },
+    "kind": "hobbit",
+    "houseColors": ["#3a5a40", "#e8e8e8"],
+    "crest": "flower",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [-1, 2, 1, -1, 2, 0, 2, 2, 2, 2, -1, 2],
+    "fame": 1,
+    "ardaUrl": "https://arda.ir/encyclopediaofarda/"
+  },
+  {
+    "slug": "merry-brandybuck",
+    "name": {
+      "en": "Meriadoc Brandybuck",
+      "fa": "مریادوک برندی‌باک"
+    },
+    "title": {
+      "en": "Master of Buckland, Knight of Rohan, Esquire of Théoden",
+      "fa": "ارباب باکلند، سلحشور روهان، آجودان تئودن"
+    },
+    "kind": "hobbit",
+    "houseColors": ["#5a7d3c", "#e8e8e8"],
+    "crest": "horse",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [-1, 1, 0, -1, 1, 1, 1, 1, 1, 1, 0, 1],
+    "fame": 1,
+    "ardaUrl": "https://arda.ir/meriadoc-merry-brandybuck/"
+  },
+  {
+    "slug": "pippin-took",
+    "name": {
+      "en": "Peregrin Took",
+      "fa": "پره‌گرین توک"
+    },
+    "title": {
+      "en": "Thain, Guard of the Citadel",
+      "fa": "تاین، نگهبان ارگ"
+    },
+    "kind": "hobbit",
+    "houseColors": ["#274c77", "#e8e8e8"],
+    "crest": "tree",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [0, 1, 0, -1, 1, 0, 1, 1, 1, 0, -1, 1],
+    "fame": 1,
+    "ardaUrl": "https://arda.ir/peregrin-%e2%80%98pippin%e2%80%99-took-i/"
+  },
+  {
+    "slug": "bilbo-baggins",
+    "name": {
+      "en": "Bilbo Baggins",
+      "fa": "بیل‌بو بگینز"
+    },
+    "title": {
+      "en": "The Magnificent",
+      "fa": "شکوهمند"
+    },
+    "kind": "hobbit",
+    "houseColors": ["#3a5a40", "#e8e8e8"],
+    "crest": "ring",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [0, 0, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1],
+    "fame": 1,
+    "ardaUrl": "https://arda.ir/bilbo-baggins/"
+  },
+  {
+    "slug": "gollum",
+    "name": {
+      "en": "Gollum",
+      "fa": "گولوم"
+    },
+    "title": {
+      "en": "Sméagol",
+      "fa": "سمه‌آگول"
+    },
+    "kind": "hobbit",
+    "houseColors": ["#1b1b1b", "#3a5a40"],
+    "crest": "ring",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "flawedTwin": true,
+    "vector": [2, 1, -1, 2, -1, 0, -2, 0, -1, -2, 2, -1],
+    "fame": 1,
+    "ardaUrl": "https://arda.ir/encyclopediaofarda/"
+  },
+  {
+    "slug": "tom-bombadil",
+    "name": {
+      "en": "Tom Bombadil",
+      "fa": "تام بامبادیل"
+    },
+    "title": {
+      "en": "The Eldest, Master, Forn, Iarwain Ben-adar, Orald",
+      "fa": "پیرترین، ارباب، فورن، یاروین بن آدار، اورالد"
+    },
+    "kind": "other",
+    "houseColors": ["#c9a227", "#3a5a40"],
+    "crest": "flower",
+    "era": "mythic",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [0, 0, -1, 1, 1, 1, 2, 1, 1, 0, -1, 2],
+    "fame": 0.84,
+    "ardaUrl": "https://arda.ir/tom-bombadil/"
+  },
+  {
+    "slug": "legolas",
+    "name": {
+      "en": "Legolas Greenleaf",
+      "fa": "لگولاس سبز برگ"
+    },
+    "title": {
+      "en": "Prince of Woodland Realm",
+      "fa": "شاهزاده قلمرو جنگلی"
+    },
+    "kind": "elf",
+    "houseColors": ["#c9a227", "#5a7d3c"],
+    "crest": "bow",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [0, 1, 1, -1, 1, 1, 1, 1, 2, 1, -1, 2],
+    "fame": 1,
+    "ardaUrl": "https://arda.ir/legolas/"
+  },
+  {
+    "slug": "thranduil",
+    "name": {
+      "en": "Thranduil",
+      "fa": "تراندویل"
+    },
+    "title": {
+      "en": "King of the Silvan Elves in northern Mirkwood",
+      "fa": "شاه الف‌های جنگلی در سیاه‌بیشه شمالی"
+    },
+    "kind": "elf",
+    "houseColors": ["#c9a227", "#1b3a5c"],
+    "crest": "crown",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [1, 0, 0, 1, 0, 1, -1, 1, 1, -1, 0, 1],
+    "fame": 0.95,
+    "ardaUrl": "https://arda.ir/thranduil/"
+  },
+  {
+    "slug": "arwen",
+    "name": {
+      "en": "Arwen Undómiel",
+      "fa": "آرون آندومیل"
+    },
+    "title": {
+      "en": "Evenstar, Lady of Rivendell, Queen of Elves and Men, Queen of Gondor and Arnor",
+      "fa": "ستاره شامگاهی، بانوی ریوندل، ملکه الف‌ها و آدم‌ها، شهبانوی گوندور و آرنور"
+    },
+    "kind": "half-elf",
+    "houseColors": ["#1b3a5c", "#c9a227"],
+    "crest": "star",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [0, 1, 0, 0, 2, 0, 1, 2, 1, 1, 0, 1],
+    "fame": 1,
+    "ardaUrl": "https://arda.ir/arwen/"
+  },
+  {
+    "slug": "elladan",
+    "name": {
+      "en": "Elladan",
+      "fa": "الادان"
+    },
+    "title": {
+      "en": "Twin son of Elrond",
+      "fa": "پسر دوقلوی الروند"
+    },
+    "kind": "half-elf",
+    "houseColors": ["#1b3a5c", "#c9a227"],
+    "crest": "sword",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [0, 1, 0, 0, 1, 0, 1, 2, 2, 1, -1, 0],
+    "fame": 0.84,
+    "ardaUrl": "https://arda.ir/elladan/"
+  },
+  {
+    "slug": "elrohir",
+    "name": {
+      "en": "Elrohir",
+      "fa": "الروهیر"
+    },
+    "title": {
+      "en": "Twin son of Elrond",
+      "fa": "پسر دوقلوی الروند"
+    },
+    "kind": "half-elf",
+    "houseColors": ["#1b3a5c", "#c9a227"],
+    "crest": "sword",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [0, 1, 0, 0, 1, 0, 1, 2, 2, 1, -1, 0],
+    "fame": 0.84,
+    "ardaUrl": "https://arda.ir/elrohir/"
+  },
+  {
+    "slug": "haldir",
+    "name": {
+      "en": "Haldir",
+      "fa": "هالدیر"
+    },
+    "title": {
+      "en": "of Lórien",
+      "fa": "اهل لورین"
+    },
+    "kind": "elf",
+    "houseColors": ["#c9a227", "#f5f5f5"],
+    "crest": "bow",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, -1, 2],
+    "fame": 0.95,
+    "ardaUrl": "https://arda.ir/haldir/"
+  },
+  {
+    "slug": "treebeard",
+    "name": {
+      "en": "Treebeard",
+      "fa": "چوب‌ریش"
+    },
+    "title": {
+      "en": "Fangorn, The Old Ent",
+      "fa": "فنگورن، انت پیر"
+    },
+    "kind": "ent",
+    "houseColors": ["#3a5a40", "#5a3d1b"],
+    "crest": "tree",
+    "era": "mythic",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [0, 0, -1, 1, 0, 2, 1, 1, 1, 1, -1, 2],
+    "fame": 1,
+    "ardaUrl": "https://arda.ir/treebeard/"
+  },
+  {
+    "slug": "bard",
+    "name": {
+      "en": "Bard the Bowman",
+      "fa": "بارد کماندار"
+    },
+    "title": {
+      "en": "Bowman, Dragon-shooter, King of Dale",
+      "fa": "کماندار، اژدها-شکار، پادشاه دیل"
+    },
+    "kind": "mortal",
+    "houseColors": ["#1b3a5c", "#9c9c9c"],
+    "crest": "bow",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [1, 1, -1, 0, 1, 0, 1, 2, 2, 1, 0, 0],
+    "fame": 1,
+    "ardaUrl": "https://arda.ir/bard-i/"
+  },
+  {
+    "slug": "thorin-oakenshield",
+    "name": {
+      "en": "Thorin Oakenshield",
+      "fa": "تورین سپربلوط"
+    },
+    "title": {
+      "en": "King of Durin's Folk, King under the Mountain",
+      "fa": "شاه قوم دورین، شاه زیر کوه"
+    },
+    "kind": "dwarf",
+    "houseColors": ["#444444", "#c9a227"],
+    "crest": "mountain",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "flawedTwin": true,
+    "vector": [1, 2, 1, 1, 0, 0, -1, 2, 2, -1, -1, -2],
+    "fame": 1,
+    "ardaUrl": "https://arda.ir/thorin-ii-oakenshield/"
+  },
+  {
+    "slug": "gloin",
+    "name": {
+      "en": "Glóin",
+      "fa": "گلوین"
+    },
+    "title": {
+      "en": "Father of Gimli",
+      "fa": "پدر گیملی"
+    },
+    "kind": "dwarf",
+    "houseColors": ["#444444", "#c9a227"],
+    "crest": "gem",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [0, 1, 0, -1, 0, 0, 1, 2, 1, 1, 0, -2],
+    "fame": 0.95,
+    "ardaUrl": "https://arda.ir/gloin/"
+  },
+  {
+    "slug": "gimli",
+    "name": {
+      "en": "Gimli",
+      "fa": "گیملی"
+    },
+    "title": {
+      "en": "Lord of the Glittering Caves",
+      "fa": "فرمانروای غارهای درخشان"
+    },
+    "kind": "dwarf",
+    "houseColors": ["#444444", "#c9a227"],
+    "crest": "axe",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [0, 1, 1, -1, 1, 0, 0, 2, 2, 0, -1, -1],
+    "fame": 1,
+    "ardaUrl": "https://arda.ir/gimli/"
+  },
+  {
+    "slug": "oin",
+    "name": {
+      "en": "Óin",
+      "fa": "اوین"
+    },
+    "title": {
+      "en": "Member of Thorin and Company",
+      "fa": "عضو گروه تورین و شرکا"
+    },
+    "kind": "dwarf",
+    "houseColors": ["#444444", "#c9a227"],
+    "crest": "axe",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [0, 0, 0, -1, 0, 1, 1, 2, 1, 1, 0, -2],
+    "fame": 0.95,
+    "ardaUrl": "https://arda.ir/oin-son-of-groin/"
+  },
+  {
+    "slug": "balin",
+    "name": {
+      "en": "Balin",
+      "fa": "بالین"
+    },
+    "title": {
+      "en": "Member of Thorin and Company, Lord of Moria",
+      "fa": "عضو گروه تورین و شرکا، فرمانروای موریا"
+    },
+    "kind": "dwarf",
+    "houseColors": ["#444444", "#c9a227"],
+    "crest": "mountain",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [1, 1, 0, 1, 0, 1, 0, 2, 1, 1, 0, -2],
+    "fame": 0.95,
+    "ardaUrl": "https://arda.ir/balin/"
+  },
+  {
+    "slug": "dwalin",
+    "name": {
+      "en": "Dwalin",
+      "fa": "دوالین"
+    },
+    "title": {
+      "en": "Member of Thorin and Company",
+      "fa": "عضو گروه تورین و شرکا"
+    },
+    "kind": "dwarf",
+    "houseColors": ["#444444", "#c9a227"],
+    "crest": "axe",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [0, 1, 0, -1, 0, 0, 0, 2, 1, 1, -1, -2],
+    "fame": 0.95,
+    "ardaUrl": "https://arda.ir/dwalin/"
+  },
+  {
+    "slug": "bifur",
+    "name": {
+      "en": "Bifur",
+      "fa": "بیفور"
+    },
+    "title": {
+      "en": "Member of Thorin and Company",
+      "fa": "عضو گروه تورین و شرکا"
+    },
+    "kind": "dwarf",
+    "houseColors": ["#444444", "#c9a227"],
+    "crest": "axe",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [-1, 0, 0, -1, 0, 0, 1, 1, 1, 1, 0, -1],
+    "fame": 0.95,
+    "ardaUrl": "https://arda.ir/bifur/"
+  },
+  {
+    "slug": "bofur",
+    "name": {
+      "en": "Bofur",
+      "fa": "بوفور"
+    },
+    "title": {
+      "en": "Member of Thorin and Company",
+      "fa": "عضو گروه تورین و شرکا"
+    },
+    "kind": "dwarf",
+    "houseColors": ["#444444", "#c9a227"],
+    "crest": "hammer",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [-1, 0, 0, -1, 0, 0, 1, 1, 1, 1, 0, -1],
+    "fame": 0.95,
+    "ardaUrl": "https://arda.ir/bofur/"
+  },
+  {
+    "slug": "bombur",
+    "name": {
+      "en": "Bombur",
+      "fa": "بومبور"
+    },
+    "title": {
+      "en": "Member of Thorin and Company",
+      "fa": "عضو گروه تورین و شرکا"
+    },
+    "kind": "dwarf",
+    "houseColors": ["#444444", "#c9a227"],
+    "crest": "axe",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [0, 0, 0, -1, 0, 0, 1, 1, 0, 1, 0, -1],
+    "fame": 0.6,
+    "ardaUrl": "https://arda.ir/bombur/"
+  },
+  {
+    "slug": "fili",
+    "name": {
+      "en": "Fíli",
+      "fa": "فیلی"
+    },
+    "title": {
+      "en": "Young Member of Thorin and Company",
+      "fa": "عضو جوان گروه تورین و شرکا"
+    },
+    "kind": "dwarf",
+    "houseColors": ["#444444", "#c9a227"],
+    "crest": "sword",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [1, 1, 0, 0, 1, 0, 1, 2, 1, 1, 0, -1],
+    "fame": 0.95,
+    "ardaUrl": "https://arda.ir/fili/"
+  },
+  {
+    "slug": "kili",
+    "name": {
+      "en": "Kíli",
+      "fa": "کیلی"
+    },
+    "title": {
+      "en": "Young Member of Thorin and Company",
+      "fa": "عضو جوان گروه تورین و شرکا"
+    },
+    "kind": "dwarf",
+    "houseColors": ["#444444", "#c9a227"],
+    "crest": "bow",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [1, 1, 0, 0, 1, 0, 1, 2, 2, 1, 0, -1],
+    "fame": 0.95,
+    "ardaUrl": "https://arda.ir/kili/"
+  },
+  {
+    "slug": "ori",
+    "name": {
+      "en": "Ori",
+      "fa": "اوری"
+    },
+    "title": {
+      "en": "Member of Thorin and Company",
+      "fa": "عضو گروه تورین و شرکا"
+    },
+    "kind": "dwarf",
+    "houseColors": ["#444444", "#c9a227"],
+    "crest": "scroll",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [-1, 0, 1, -1, 0, 2, 1, 1, 1, 1, 0, -1],
+    "fame": 0.65,
+    "ardaUrl": "https://arda.ir/ori/"
+  },
+  {
+    "slug": "nori",
+    "name": {
+      "en": "Nori",
+      "fa": "نوری"
+    },
+    "title": {
+      "en": "Member of Thorin and Company",
+      "fa": "عضو گروه تورین و شرکا"
+    },
+    "kind": "dwarf",
+    "houseColors": ["#444444", "#c9a227"],
+    "crest": "axe",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [-1, 0, 0, -1, 0, 0, 1, 1, 1, 1, 0, -1],
+    "fame": 0.95,
+    "ardaUrl": "https://arda.ir/nori/"
+  },
+  {
+    "slug": "dori",
+    "name": {
+      "en": "Dori",
+      "fa": "دوری"
+    },
+    "title": {
+      "en": "Member of Thorin and Company",
+      "fa": "عضو گروه تورین و شرکا"
+    },
+    "kind": "dwarf",
+    "houseColors": ["#444444", "#c9a227"],
+    "crest": "hammer",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [-1, 0, 0, -1, 0, 0, 1, 2, 1, 1, 0, -1],
+    "fame": 0.95,
+    "ardaUrl": "https://arda.ir/dori/"
+  },
+  {
+    "slug": "dain-ironfoot",
+    "name": {
+      "en": "Dáin Ironfoot",
+      "fa": "داین پاآهنین"
+    },
+    "title": {
+      "en": "Lord of the Iron Hills, King of Durin's Folk, King under the Mountain",
+      "fa": "فرمانروای تپه‌های آهن، شاه قوم دورین، شاه زیر کوه"
+    },
+    "kind": "dwarf",
+    "houseColors": ["#444444", "#8b0000"],
+    "crest": "crown",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [1, 1, 0, -1, -1, 0, 0, 2, 2, 0, -1, -2],
+    "fame": 0.95,
+    "ardaUrl": "https://arda.ir/dain-ii-ironfoot/"
+  },
+  {
+    "slug": "azog",
+    "name": {
+      "en": "Azog",
+      "fa": "آزوگ"
+    },
+    "title": {
+      "en": "the Goblin",
+      "fa": "گابلین"
+    },
+    "kind": "orc",
+    "houseColors": ["#1b1b1b", "#8b0000"],
+    "crest": "axe",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "flawedTwin": true,
+    "vector": [1, 0, 0, 1, -1, 0, -2, -1, 1, -2, -1, -1],
+    "fame": 0.85,
+    "ardaUrl": "https://arda.ir/azog/"
+  },
+  {
+    "slug": "boromir",
+    "name": {
+      "en": "Boromir",
+      "fa": "بورومیر"
+    },
+    "title": {
+      "en": "The Bold, High Warden of the White Tower",
+      "fa": "شجاع، سرنگهبان برج سپید"
+    },
+    "kind": "mortal",
+    "houseColors": ["#f5f5f5", "#274c77"],
+    "crest": "horn",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "flawedTwin": true,
+    "shadowTwin": "turin-turambar",
+    "vector": [1, 1, 0, 1, 0, -1, 0, 2, 2, -1, -2, -1],
+    "fame": 1,
+    "ardaUrl": "https://arda.ir/boromir/"
+  },
+  {
+    "slug": "faramir",
+    "name": {
+      "en": "Faramir",
+      "fa": "فارامیر"
+    },
+    "title": {
+      "en": "Steward of Gondor, Prince of Ithilien, Lord of Emyn Arnen",
+      "fa": "کارگزار گوندور، امیر ایتیلین، فرمانروای امین آرنن"
+    },
+    "kind": "mortal",
+    "houseColors": ["#f5f5f5", "#274c77"],
+    "crest": "tree",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "shadowTwin": "turin-turambar",
+    "vector": [0, 1, 0, 0, 1, 1, 2, 1, 2, 1, -1, 1],
+    "fame": 1,
+    "ardaUrl": "https://arda.ir/faramir-son-of-denethor-ii/"
+  },
+  {
+    "slug": "denethor",
+    "name": {
+      "en": "Denethor II",
+      "fa": "دنه‌تور دوم"
+    },
+    "title": {
+      "en": "Ruling Steward",
+      "fa": "کارگزار حکمران"
+    },
+    "kind": "mortal",
+    "houseColors": ["#f5f5f5", "#1b1b1b"],
+    "crest": "tower",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "flawedTwin": true,
+    "shadowTwin": "saruman",
+    "vector": [1, 1, 0, 1, -2, 1, -1, 0, 0, -1, 1, -1],
+    "fame": 0.9,
+    "ardaUrl": "https://arda.ir/denethor-ii/"
+  },
+  {
+    "slug": "imrahil",
+    "name": {
+      "en": "Imrahil",
+      "fa": "ایمراهیل"
+    },
+    "title": {
+      "en": "Prince of Dol Amroth",
+      "fa": "امیر دول آمروت"
+    },
+    "kind": "mortal",
+    "houseColors": ["#f5f5f5", "#1b3a5c"],
+    "crest": "ship",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [1, 1, 0, -1, 1, 0, 1, 2, 1, 1, -1, 0],
+    "fame": 0.84,
+    "ardaUrl": "https://arda.ir/imrahil/"
+  },
+  {
+    "slug": "finduilas-gondor",
+    "name": {
+      "en": "Finduilas",
+      "fa": "فین‌دویلاس"
+    },
+    "title": {
+      "en": "A noble lady of Dol Amroth",
+      "fa": "بانوی نجیب دول آمروت"
+    },
+    "kind": "mortal",
+    "houseColors": ["#f5f5f5", "#1b3a5c"],
+    "crest": "flower",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [0, 0, 0, -1, 0, 0, 1, 1, 0, 2, -1, 0],
+    "fame": 0.55,
+    "ardaUrl": "https://arda.ir/finduilas-of-dol-amroth/"
+  },
+  {
+    "slug": "mouth-of-sauron",
+    "name": {
+      "en": "Mouth of Sauron",
+      "fa": "زبان سائورون"
+    },
+    "title": {
+      "en": "Lieutenant of the Tower of Barad-dûr, The Messenger",
+      "fa": "نایب برج باراد-دور، پیک"
+    },
+    "kind": "mortal",
+    "houseColors": ["#111111", "#8b0000"],
+    "crest": "eye",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "flawedTwin": true,
+    "vector": [1, 1, 0, 1, -1, 1, -2, 2, 0, -1, 2, -1],
+    "fame": 0.95,
+    "ardaUrl": "https://arda.ir/mouth-of-sauron/"
+  },
+  {
+    "slug": "grima-wormtongue",
+    "name": {
+      "en": "Gríma Wormtongue",
+      "fa": "گریما مارزبان"
+    },
+    "title": {
+      "en": "Son of Galmód",
+      "fa": "پسر گالمود"
+    },
+    "kind": "mortal",
+    "houseColors": ["#3a5a40", "#444444"],
+    "crest": "scroll",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "flawedTwin": true,
+    "vector": [1, -1, 0, 1, -1, 0, -2, -2, -1, -1, 2, -1],
+    "fame": 0.5,
+    "ardaUrl": "https://arda.ir/grima-wormtongue/"
+  },
+  {
+    "slug": "eorl",
+    "name": {
+      "en": "Eorl the Young",
+      "fa": "ائورل جوان"
+    },
+    "title": {
+      "en": "Lord of the Éothéod, King of Rohan",
+      "fa": "فرمانروای ائوتئود، شاه روهان"
+    },
+    "kind": "mortal",
+    "houseColors": ["#3a5a40", "#c9a227"],
+    "crest": "horse",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [1, 2, 0, 0, 1, 0, 1, 2, 2, 1, -1, 1],
+    "fame": 0.55,
+    "ardaUrl": "https://arda.ir/eorl/"
+  },
+  {
+    "slug": "theoden",
+    "name": {
+      "en": "Théoden",
+      "fa": "تئودن"
+    },
+    "title": {
+      "en": "Ednew, The Renowned, King of Rohan",
+      "fa": "ادنیو، احیاشده، شاه روهان"
+    },
+    "kind": "mortal",
+    "houseColors": ["#3a5a40", "#c9a227"],
+    "crest": "horse",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [0, 1, 0, 0, 1, 0, 1, 1, 2, 1, -1, 1],
+    "fame": 1,
+    "ardaUrl": "https://arda.ir/theoden/"
+  },
+  {
+    "slug": "eomer",
+    "name": {
+      "en": "Éomer",
+      "fa": "ائومر"
+    },
+    "title": {
+      "en": "Éadig, King of Rohan",
+      "fa": "ائادیگ، شاه روهان"
+    },
+    "kind": "mortal",
+    "houseColors": ["#3a5a40", "#c9a227"],
+    "crest": "horse",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [1, 1, 0, 0, 1, -1, 0, 1, 2, 0, -2, 1],
+    "fame": 1,
+    "ardaUrl": "https://arda.ir/eomer/"
+  },
+  {
+    "slug": "eowyn",
+    "name": {
+      "en": "Éowyn",
+      "fa": "ائووین"
+    },
+    "title": {
+      "en": "Dernhelm, Lady of the Shield-arm, White Lady of Rohan",
+      "fa": "درن‌هلم، بانوی سپردست، بانوی سفید روهان"
+    },
+    "kind": "mortal",
+    "houseColors": ["#3a5a40", "#f5f5f5"],
+    "crest": "sword",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [1, 0, 0, 1, -1, 0, 0, -1, 2, -1, 0, 2],
+    "fame": 0.9,
+    "ardaUrl": "https://arda.ir/eowyn/"
+  },
+  {
+    "slug": "witch-king",
+    "name": {
+      "en": "Witch-king of Angmar",
+      "fa": "شاه جادوپیشه آنگمار"
+    },
+    "title": {
+      "en": "King of Angmar, Lord of Minas Morgul",
+      "fa": "شاه آنگمار، فرمانروای میناس مورگول"
+    },
+    "kind": "wraith",
+    "houseColors": ["#111111", "#8b0000"],
+    "crest": "crown",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "flawedTwin": true,
+    "vector": [1, 1, 0, 1, -2, 1, -2, 2, 1, -2, 1, -2],
+    "fame": 1,
+    "ardaUrl": "https://arda.ir/witch-king-of-angmar/"
+  },
+  {
+    "slug": "khamul",
+    "name": {
+      "en": "Khamul",
+      "fa": "خامول"
+    },
+    "title": {
+      "en": "The Black Easterling, Shadow of the East",
+      "fa": "شرقی سیاه، سایه شرق"
+    },
+    "kind": "wraith",
+    "houseColors": ["#111111", "#8b0000"],
+    "crest": "eye",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "flawedTwin": true,
+    "vector": [1, 1, 0, 1, -1, 1, -2, 2, 1, -1, 0, -1],
+    "fame": 0.55,
+    "ardaUrl": "https://arda.ir/khamul/"
+  },
+  {
+    "slug": "manwe",
+    "name": {
+      "en": "Manwë",
+      "fa": "مانوه"
+    },
+    "title": {
+      "en": "High King of Arda, Lord of the Breath of Arda, Vicegerent of Eru",
+      "fa": "شاه برین آردا، خداوند دم و بازدم آردا، نایب ارو"
+    },
+    "kind": "vala",
+    "houseColors": ["#1b3a5c", "#c9a227"],
+    "crest": "eagle",
+    "era": "mythic",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [0, 1, 0, 2, 2, 2, 2, 2, 1, 2, -1, 1],
+    "fame": 0.7,
+    "ardaUrl": "https://arda.ir/manwe/"
+  },
+  {
+    "slug": "varda",
+    "name": {
+      "en": "Varda",
+      "fa": "واردا"
+    },
+    "title": {
+      "en": "Elentári, Queen of the Valar, Queen of the Stars, Lady of the Stars",
+      "fa": "النتاری، شهبانوی والار، شهبانوی ستارگان، بانوی ستارگان"
+    },
+    "kind": "vala",
+    "houseColors": ["#1b1b1b", "#e8e8e8"],
+    "crest": "star",
+    "era": "mythic",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [1, 0, 2, 1, 2, 1, 2, 1, 1, 1, 0, 0],
+    "fame": 0.7,
+    "ardaUrl": "https://arda.ir/varda-elentari/"
+  },
+  {
+    "slug": "ulmo",
+    "name": {
+      "en": "Ulmo",
+      "fa": "اولمو"
+    },
+    "title": {
+      "en": "Dweller in the Deep, King of the Sea, Lord of Waters",
+      "fa": "ساکن اعماق، شاه دریا، فرمانروای آب‌ها"
+    },
+    "kind": "vala",
+    "houseColors": ["#1b3a5c", "#6fa3d9"],
+    "crest": "wave",
+    "era": "mythic",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [0, 0, 0, 2, 1, 1, 2, 1, 1, 1, 0, 2],
+    "fame": 0.55,
+    "ardaUrl": "https://arda.ir/ulmo/"
+  },
+  {
+    "slug": "aule",
+    "name": {
+      "en": "Aulë",
+      "fa": "آئوله"
+    },
+    "title": {
+      "en": "The Great Smith, Maker, Friend of the Noldor",
+      "fa": "آهنگر بزرگ، سازنده، دوست نولدور"
+    },
+    "kind": "vala",
+    "houseColors": ["#5a3d1b", "#9c9c9c"],
+    "crest": "hammer",
+    "era": "mythic",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [1, 0, 2, 1, 1, 1, 1, 1, 1, 2, -1, -2],
+    "fame": 0.7,
+    "ardaUrl": "https://arda.ir/aule/"
+  },
+  {
+    "slug": "yavanna",
+    "name": {
+      "en": "Yavanna",
+      "fa": "یاوانا"
+    },
+    "title": {
+      "en": "The Queen of the Earth",
+      "fa": "شهبانوی زمین"
+    },
+    "kind": "vala",
+    "houseColors": ["#3a5a40", "#5a7d3c"],
+    "crest": "tree",
+    "era": "mythic",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [1, 0, 1, 1, 1, 1, 2, 1, 0, 1, -1, 2],
+    "fame": 0.7,
+    "ardaUrl": "https://arda.ir/yavanna/"
+  },
+  {
+    "slug": "orome",
+    "name": {
+      "en": "Oromë",
+      "fa": "اورومه"
+    },
+    "title": {
+      "en": "The Huntsman of the Valar",
+      "fa": "شکارچی والار"
+    },
+    "kind": "vala",
+    "houseColors": ["#3a5a40", "#c9a227"],
+    "crest": "horn",
+    "era": "mythic",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [1, 0, 0, 1, 1, 1, 1, 1, 2, 1, -1, 2],
+    "fame": 0.55,
+    "ardaUrl": "https://arda.ir/orome/"
+  },
+  {
+    "slug": "mandos",
+    "name": {
+      "en": "Mandos",
+      "fa": "ماندوس"
+    },
+    "title": {
+      "en": "The Judge, The Just",
+      "fa": "حکم‌دهنده، دادگر"
+    },
+    "kind": "vala",
+    "houseColors": ["#1b1b1b", "#4a4a4a"],
+    "crest": "scroll",
+    "era": "mythic",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [0, 1, 0, 1, -1, 2, 0, 1, 1, 1, 0, 0],
+    "fame": 0.7,
+    "ardaUrl": "https://arda.ir/mandos/"
+  },
+  {
+    "slug": "lorien-vala",
+    "name": {
+      "en": "Lórien",
+      "fa": "لورین"
+    },
+    "title": {
+      "en": "Irmo",
+      "fa": "ایرمو"
+    },
+    "kind": "vala",
+    "houseColors": ["#4a3a6b", "#a8c4e0"],
+    "crest": "moon",
+    "era": "mythic",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [-1, 0, 0, 1, 1, 1, 1, 1, 0, 1, 0, 1],
+    "fame": 0.4,
+    "ardaUrl": "https://arda.ir/irmo/"
+  },
+  {
+    "slug": "tulkas",
+    "name": {
+      "en": "Tulkas",
+      "fa": "تولکاس"
+    },
+    "title": {
+      "en": "Strongest of the Valar",
+      "fa": "زورمندترین والار"
+    },
+    "kind": "vala",
+    "houseColors": ["#8b0000", "#c9a227"],
+    "crest": "sun",
+    "era": "mythic",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [1, 0, 0, -1, 1, -1, 1, 1, 2, 0, -1, 0],
+    "fame": 0.55,
+    "ardaUrl": "https://arda.ir/tulkas/"
+  },
+  {
+    "slug": "este",
+    "name": {
+      "en": "Estë",
+      "fa": "استه"
+    },
+    "title": {
+      "en": "the Gentle",
+      "fa": "مهربان"
+    },
+    "kind": "vala",
+    "houseColors": ["#4a3a6b", "#a8c4e0"],
+    "crest": "leaf",
+    "era": "mythic",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [0, 0, 0, 1, 1, 0, 2, 1, 0, 2, 0, 1],
+    "fame": 0.4,
+    "ardaUrl": "https://arda.ir/este/"
+  },
+  {
+    "slug": "vaire",
+    "name": {
+      "en": "Vairë",
+      "fa": "وایره"
+    },
+    "title": {
+      "en": "The weaver of storied webs",
+      "fa": "بافنده پرده‌های نگارین"
+    },
+    "kind": "vala",
+    "houseColors": ["#1b1b1b", "#4a4a4a"],
+    "crest": "scroll",
+    "era": "mythic",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [0, 1, 1, 1, -1, 1, 1, 1, 0, 1, 0, 0],
+    "fame": 0.4,
+    "ardaUrl": "https://arda.ir/vaire/"
+  },
+  {
+    "slug": "vana",
+    "name": {
+      "en": "Vána",
+      "fa": "وانا"
+    },
+    "title": {
+      "en": "The spouse of Oromë",
+      "fa": "همسر اورومه"
+    },
+    "kind": "vala",
+    "houseColors": ["#3a5a40", "#c9a227"],
+    "crest": "flower",
+    "era": "mythic",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [-1, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 2],
+    "fame": 0.4,
+    "ardaUrl": "https://arda.ir/vana/"
+  },
+  {
+    "slug": "nienna",
+    "name": {
+      "en": "Nienna",
+      "fa": "نیه‌نا"
+    },
+    "title": {
+      "en": "The lady of tears",
+      "fa": "بانوی اشک‌ها"
+    },
+    "kind": "vala",
+    "houseColors": ["#3a3a5c", "#a8c4e0"],
+    "crest": "flower",
+    "era": "mythic",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [0, 0, 0, 1, 0, 0, 2, 1, 0, 2, 0, 0],
+    "fame": 0.55,
+    "ardaUrl": "https://arda.ir/nienna/"
+  },
+  {
+    "slug": "nessa",
+    "name": {
+      "en": "Nessa",
+      "fa": "نسا"
+    },
+    "title": {
+      "en": "The spouse of Tulkas",
+      "fa": "همسر تولکاس"
+    },
+    "kind": "vala",
+    "houseColors": ["#3a5a40", "#5a7d3c"],
+    "crest": "leaf",
+    "era": "mythic",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [0, 0, 0, 1, 1, 0, 1, 1, 0, 1, 0, 2],
+    "fame": 0.4,
+    "ardaUrl": "https://arda.ir/nessa/"
+  },
+  {
+    "slug": "eonwe",
+    "name": {
+      "en": "Eönwë",
+      "fa": "ائون‌وه"
+    },
+    "title": {
+      "en": "The herald of Manwë",
+      "fa": "چاووش مانوه"
+    },
+    "kind": "maia",
+    "houseColors": ["#274c77", "#c9a227"],
+    "crest": "spear",
+    "era": "mythic",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [1, 1, 0, 0, 1, 1, 1, 1, 2, 1, -1, 0],
+    "fame": 0.4,
+    "ardaUrl": "https://arda.ir/eonwe/"
+  },
+  {
+    "slug": "ilmare",
+    "name": {
+      "en": "Ilmarë",
+      "fa": "ایلماره"
+    },
+    "title": {
+      "en": "The handmaid of Varda",
+      "fa": "خدمتکار واردا"
+    },
+    "kind": "maia",
+    "houseColors": ["#274c77", "#c9a227"],
+    "crest": "star",
+    "era": "mythic",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [0, 0, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0],
+    "fame": 0.4,
+    "ardaUrl": "https://arda.ir/ilmare/"
+  },
+  {
+    "slug": "osse",
+    "name": {
+      "en": "Ossë",
+      "fa": "اوسه"
+    },
+    "title": {
+      "en": "The Maia of the coastlands",
+      "fa": "مایای سرزمین‌های ساحلی"
+    },
+    "kind": "maia",
+    "houseColors": ["#1b3a5c", "#6fa3d9"],
+    "crest": "wave",
+    "era": "mythic",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 0, 2],
+    "fame": 0.4,
+    "ardaUrl": "https://arda.ir/osse/"
+  },
+  {
+    "slug": "uinen",
+    "name": {
+      "en": "Uinen",
+      "fa": "اوئی‌نن"
+    },
+    "title": {
+      "en": "The Lady of the Seas",
+      "fa": "بانوی دریاها"
+    },
+    "kind": "maia",
+    "houseColors": ["#1b3a5c", "#6fa3d9"],
+    "crest": "wave",
+    "era": "mythic",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [0, 0, 0, 1, 1, 0, 2, 1, 0, 1, 0, 2],
+    "fame": 0.4,
+    "ardaUrl": "https://arda.ir/uinen/"
+  },
+  {
+    "slug": "salmar",
+    "name": {
+      "en": "Salmar",
+      "fa": "سالمار"
+    },
+    "title": {
+      "en": "Spirit of Ulmo, Maker of the Ulumúri",
+      "fa": "روح اولمو، سازنده‌ی اولوموری"
+    },
+    "kind": "maia",
+    "houseColors": ["#1b3a5c", "#6fa3d9"],
+    "crest": "wave",
+    "era": "mythic",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [0, 0, 1, 0, 1, 1, 1, 1, 0, 1, 0, 0],
+    "fame": 0.4,
+    "ardaUrl": "https://arda.ir/encyclopediaofarda/"
+  },
+  {
+    "slug": "arien",
+    "name": {
+      "en": "Arien",
+      "fa": "آری‌ین"
+    },
+    "title": {
+      "en": "The Maia of the Sun",
+      "fa": "مایای خورشید"
+    },
+    "kind": "maia",
+    "houseColors": ["#c9a227", "#1b1b1b"],
+    "crest": "sun",
+    "era": "mythic",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0],
+    "fame": 0.4,
+    "ardaUrl": "https://arda.ir/arien/"
+  },
+  {
+    "slug": "tilion",
+    "name": {
+      "en": "Tilion",
+      "fa": "تیلیون"
+    },
+    "title": {
+      "en": "The steersman of the Moon",
+      "fa": "هدایت کننده ماه"
+    },
+    "kind": "maia",
+    "houseColors": ["#4a4a4a", "#a8c4e0"],
+    "crest": "moon",
+    "era": "mythic",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [0, 0, 0, 1, 0, 0, 1, 1, 0, 1, 0, 0],
+    "fame": 0.4,
+    "ardaUrl": "https://arda.ir/tilion/"
+  },
+  {
+    "slug": "alatar",
+    "name": {
+      "en": "Alatar",
+      "fa": "آلاتار"
+    },
+    "title": {
+      "en": "Blue Wizard",
+      "fa": "جادوگر آبی"
+    },
+    "kind": "maia",
+    "houseColors": ["#1b3a5c", "#274c77"],
+    "crest": "star",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0],
+    "fame": 0.4,
+    "ardaUrl": "https://arda.ir/alatar/"
+  },
+  {
+    "slug": "pallando",
+    "name": {
+      "en": "Pallando",
+      "fa": "پالاندو"
+    },
+    "title": {
+      "en": "Blue Wizard",
+      "fa": "جادوگر آبی"
+    },
+    "kind": "maia",
+    "houseColors": ["#1b3a5c", "#274c77"],
+    "crest": "star",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0],
+    "fame": 0.4,
+    "ardaUrl": "https://arda.ir/pallando/"
+  },
+  {
+    "slug": "durins-bane",
+    "name": {
+      "en": "Durin's Bane",
+      "fa": "بلای جان دورین"
+    },
+    "title": {
+      "en": "Balrog of Moria",
+      "fa": "بالروگ موریا"
+    },
+    "kind": "maia",
+    "houseColors": ["#111111", "#8b0000"],
+    "crest": "flame",
+    "era": "mythic",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [1, 0, 0, 1, -2, 0, -2, 0, 1, -2, 0, -2],
+    "flawedTwin": true,
+    "fame": 0.95,
+    "ardaUrl": "https://arda.ir/durin%e2%80%99s-bane/"
+  },
+  {
+    "slug": "gothmog",
+    "name": {
+      "en": "Gothmog",
+      "fa": "گوتموگ"
+    },
+    "title": {
+      "en": "Lord of Balrogs, High-captain of Angband",
+      "fa": "فرمانروای بالروگ‌ها، سرفرمانده آنگباند"
+    },
+    "kind": "maia",
+    "houseColors": ["#111111", "#8b0000"],
+    "crest": "flame",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "vector": [1, 0, 0, 0, -2, 0, -2, 1, 1, -2, 0, -1],
+    "flawedTwin": true,
+    "fame": 0.6,
+    "ardaUrl": "https://arda.ir/gothmog/"
+  },
+  {
+    "slug": "thuringwethil",
+    "name": {
+      "en": "Thuringwethil",
+      "fa": "تورینگ‌وتیل"
+    },
+    "title": {
+      "en": "Vampire messenger of Sauron",
+      "fa": "پیام‌رسان خون‌آشام سائورون"
+    },
+    "kind": "maia",
+    "houseColors": ["#111111", "#8b0000"],
+    "crest": "moon",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "vector": [1, 0, 0, 1, -1, 1, -2, 1, 0, -1, 2, 0],
+    "flawedTwin": true,
+    "fame": 0.4,
+    "ardaUrl": "https://arda.ir/thuringwethil/"
+  },
+  {
+    "slug": "ungoliant",
+    "name": {
+      "en": "Ungoliant",
+      "fa": "اونگولیانت"
+    },
+    "title": {
+      "en": "Ancient ally of Melkor",
+      "fa": "یاور قدیمی ملکور"
+    },
+    "kind": "other",
+    "houseColors": ["#111111", "#8b0000"],
+    "crest": "spider",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "vector": [1, 0, 0, 1, -2, 0, -2, -1, 1, -2, 1, -1],
+    "flawedTwin": true,
+    "fame": 0.8,
+    "ardaUrl": "https://arda.ir/ungoliant/"
+  },
+  {
+    "slug": "cirion",
+    "name": {
+      "en": "Cirion",
+      "fa": "کیریون"
+    },
+    "title": {
+      "en": "Ruling Steward of Gondor",
+      "fa": "کارگزار حکمران گوندور"
+    },
+    "kind": "mortal",
+    "houseColors": ["#f5f5f5", "#274c77"],
+    "crest": "tower",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [0, 1, -1, -1, 1, 1, 1, 2, 1, 1, 0, 0],
+    "fame": 0.55,
+    "ardaUrl": "https://arda.ir/cirion/"
+  },
+  {
+    "slug": "smaug",
+    "name": {
+      "en": "Smaug",
+      "fa": "اسماگ"
+    },
+    "title": {
+      "en": "The Golden, The Dreadful, Chiefest and Greatest of Calamities, The Mighty, The Impenetrable, Your Magnificence",
+      "fa": "طلایی، مخوف، عظیم، بزرگترین و مهیب‌ترین آفت‌ها، توانا، نفوذناپذیر، عالیجناب باشکوه"
+    },
+    "kind": "dragon",
+    "houseColors": ["#8b0000", "#c9a227"],
+    "crest": "dragon",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [2, -1, 0, 2, -1, 0, -2, 0, 1, -2, 1, -1],
+    "fame": 1,
+    "ardaUrl": "https://arda.ir/smaug/"
+  },
+  {
+    "slug": "shelob",
+    "name": {
+      "en": "Shelob",
+      "fa": "شیلاب"
+    },
+    "title": {
+      "en": "The Great, Her Ladyship, The Watcher",
+      "fa": "بزرگ، بانوی محترم، نگهبان"
+    },
+    "kind": "other",
+    "houseColors": ["#111111", "#4a4a4a"],
+    "crest": "spider",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [1, -1, 0, 1, -1, -1, -2, 0, 1, -1, 1, 0],
+    "fame": 0.7,
+    "ardaUrl": "https://arda.ir/encyclopediaofarda/"
+  },
+  {
+    "slug": "cirdan",
+    "name": {
+      "en": "Círdan",
+      "fa": "گیردان"
+    },
+    "title": {
+      "en": "The Shipwright, Guardian of the Third Ring, Lord of the Havens",
+      "fa": "کشتی‌ساز، حافظ سومین حلقه، فرمانروای بندرگاه‌ها"
+    },
+    "kind": "elf",
+    "houseColors": ["#f5f5f5", "#1b3a5c"],
+    "crest": "ship",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "vector": [-1, 1, 2, -1, 1, 2, 2, 2, 1, 2, 0, 0],
+    "fame": 0.8,
+    "ardaUrl": "https://arda.ir/cirdan-the-shipwright/"
+  },
+  {
+    "slug": "helm-hammerhand",
+    "name": {
+      "en": "Helm Hammerhand",
+      "fa": "هلم پتک‌مشت"
+    },
+    "title": {
+      "en": "King of Rohan",
+      "fa": "شاه روهان"
+    },
+    "kind": "mortal",
+    "houseColors": ["#3a5a40", "#c9a227"],
+    "crest": "hammer",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [1, 1, -1, -1, -1, 0, -1, 2, 2, 0, 0, 0],
+    "fame": 0.55,
+    "ardaUrl": "https://arda.ir/helm-hammerhand/"
+  },
+  {
+    "slug": "carcharoth",
+    "name": {
+      "en": "Carcharoth",
+      "fa": "کارخاروت"
+    },
+    "title": {
+      "en": "Anfauglir, Wolf of Angband",
+      "fa": "آنفائوگلیر، گرگ آنگباند"
+    },
+    "kind": "other",
+    "houseColors": ["#111111", "#8b0000"],
+    "crest": "wolf",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "vector": [1, -1, 0, 1, -1, -1, -2, 1, 2, -2, 0, 0],
+    "fame": 0.7,
+    "ardaUrl": "https://arda.ir/carcharoth/"
+  },
+  {
+    "slug": "beorn",
+    "name": {
+      "en": "Beorn",
+      "fa": "بئورن"
+    },
+    "title": {
+      "en": "The Skin-changer of the Vales of Anduin",
+      "fa": "تغییرشکل‌دهنده اهل دره‌های آندوین"
+    },
+    "kind": "mortal",
+    "houseColors": ["#5a3d1b", "#3a5a40"],
+    "crest": "tree",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [-1, 0, 0, 1, 1, 0, 1, 1, 2, 1, -1, 2],
+    "fame": 1,
+    "ardaUrl": "https://arda.ir/beorn/"
+  },
+  {
+    "slug": "bolg",
+    "name": {
+      "en": "Bolg",
+      "fa": "بولگ"
+    },
+    "title": {
+      "en": "Son of Azog",
+      "fa": "پسر آزوگ"
+    },
+    "kind": "orc",
+    "houseColors": ["#1b1b1b", "#8b0000"],
+    "crest": "sword",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [1, -1, 0, -1, -1, 0, -2, 1, 1, -1, -1, -1],
+    "fame": 0.55,
+    "ardaUrl": "https://arda.ir/bolg/"
+  },
+  {
+    "slug": "durin-i",
+    "name": {
+      "en": "Durin I",
+      "fa": "دورین یکم"
+    },
+    "title": {
+      "en": "The Deathless, King of Durin's Folk, King of Khazad-dûm",
+      "fa": "بی‌مرگ، شاه قوم دورین، شاه خزد-دوم"
+    },
+    "kind": "dwarf",
+    "houseColors": ["#444444", "#c9a227"],
+    "crest": "mountain",
+    "era": "first-age",
+    "firstAge": true,
+    "matchable": true,
+    "vector": [1, 1, 2, 0, 1, 1, 1, 2, 1, 1, 0, -2],
+    "fame": 0.7,
+    "ardaUrl": "https://arda.ir/durin-i-the-deathless/"
+  },
+  {
+    "slug": "thrain-ii",
+    "name": {
+      "en": "Thráin II",
+      "fa": "تراین دوم"
+    },
+    "title": {
+      "en": "King of Durin's Folk",
+      "fa": "شاه قوم دورین"
+    },
+    "kind": "dwarf",
+    "houseColors": ["#444444", "#c9a227"],
+    "crest": "crown",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [1, 1, 1, 1, -1, 0, -1, 2, 1, 1, 0, -2],
+    "fame": 0.55,
+    "ardaUrl": "https://arda.ir/thrain-ii/"
+  },
+  {
+    "slug": "castamir",
+    "name": {
+      "en": "Castamir",
+      "fa": "کاستامیر"
+    },
+    "title": {
+      "en": "The Usurper of Gondor",
+      "fa": "غاصب گوندور"
+    },
+    "kind": "mortal",
+    "houseColors": ["#c9a227", "#274c77"],
+    "crest": "ship",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [2, -1, 0, 0, -1, 0, -1, 1, 2, -2, 0, 0],
+    "fame": 0.4,
+    "ardaUrl": "https://arda.ir/castamir/"
+  },
+  {
+    "slug": "tar-ancalime",
+    "name": {
+      "en": "Tar-Ancalimë",
+      "fa": "تار-آنکالیمه"
+    },
+    "title": {
+      "en": "Emerwen Aranel, Ruling Queen of Númenor",
+      "fa": "امروِن آرانل، نخستین ملکه حکمران نومه‌نور"
+    },
+    "kind": "mortal",
+    "houseColors": ["#274c77", "#e8e8e8"],
+    "crest": "crown",
+    "era": "second-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [1, 1, 0, 0, 1, 1, 1, 2, 1, -1, 0, 0],
+    "fame": 0.4,
+    "ardaUrl": "https://arda.ir/tar-ancalime/"
+  },
+  {
+    "slug": "shagrat",
+    "name": {
+      "en": "Shagrat",
+      "fa": "شاگرات"
+    },
+    "title": {
+      "en": "Commander of the Tower of Cirith Ungol",
+      "fa": "فرمانده برج کیریت اونگول"
+    },
+    "kind": "orc",
+    "houseColors": ["#1b1b1b", "#8b0000"],
+    "crest": "sword",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [1, 1, 0, 1, -1, 0, -2, 2, 1, 0, -1, -1],
+    "fame": 0.55,
+    "ardaUrl": "https://arda.ir/encyclopediaofarda/"
+  },
+  {
+    "slug": "lotho-sackville-baggins",
+    "name": {
+      "en": "Lotho Sackville-Baggins",
+      "fa": "لوتو سکویل-بگینز"
+    },
+    "title": {
+      "en": "Pimple",
+      "fa": "آبله‌رو"
+    },
+    "kind": "hobbit",
+    "houseColors": ["#3a5a40", "#e8e8e8"],
+    "crest": "leaf",
+    "era": "third-age",
+    "firstAge": false,
+    "matchable": true,
+    "vector": [1, -1, 0, 1, -1, 0, -2, 1, 0, -1, 1, -1],
+    "fame": 0.55,
+    "ardaUrl": "https://arda.ir/pimple/"
+  }
+]

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+.vite/
+.DS_Store
+*.local
+*.log
+.env
+.env.*
+!.env.example
+public/robots.txt
+public/sitemap.xml

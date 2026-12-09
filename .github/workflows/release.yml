@@ -1,0 +1,41 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+        env:
+          VITE_SITE_URL: ${{ secrets.VITE_SITE_URL || 'https://quiz.example.com' }}
+      - name: Lint
+        run: npm run lint
+      - name: Check formatting
+        run: npm run format:check
+      - name: Package static site
+        run: |
+          cd dist
+          tar -czf ../arda-character-quiz-${{ github.ref_name }}.tar.gz .
+          zip -r ../arda-character-quiz-${{ github.ref_name }}.zip .
+          cd ..
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          generate_release_notes: true
+          files: |
+            arda-character-quiz-*.tar.gz
+            arda-character-quiz-*.zip

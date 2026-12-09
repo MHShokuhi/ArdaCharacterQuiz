@@ -1,0 +1,134 @@
+[
+  {
+    "id": "ambition_vs_contentment",
+    "nameEn": "Ambition vs. Contentment",
+    "nameFa": "جاه‌طلبی در برابر قناعت",
+    "positiveEn": "Ambition",
+    "positiveFa": "جاه‌طلبی",
+    "negativeEn": "Contentment",
+    "negativeFa": "قناعت",
+    "descriptionEn": "Drive to create greatness, rule, or possess what is rare, versus being satisfied with a simple, sufficient life.",
+    "descriptionFa": "انگیزه‌ی دستیابی به بزرگی، فرمانروایی یا صاحب چیزهای نادر بودن، در برابر خرسندی و قناعت به یک زندگی ساده و کافی."
+  },
+  {
+    "id": "oath_vs_adaptability",
+    "nameEn": "Oath-bound Fidelity vs. Adaptability",
+    "nameFa": "پایبندی به عهد و پیمان در برابر سازگاری",
+    "positiveEn": "Oath-bound fidelity",
+    "positiveFa": "پایبندی به عهد و پیمان",
+    "negativeEn": "Adaptability",
+    "negativeFa": "سازگاری",
+    "descriptionEn": "Keeping a vow to the letter at any cost and rigid duty, versus bending to circumstance and revising commitments.",
+    "descriptionFa": "وفاداریِ بی‌چون‌وچرا به پیمان به هر بها و پایبندی سخت‌گیرانه به وظیفه، در برابر انعطاف‌پذیری در برابر شرایط و بازنگری در تعهدها."
+  },
+  {
+    "id": "craft_vs_preservation",
+    "nameEn": "Craft / Creation vs. Preservation",
+    "nameFa": "آفرینش در برابر حفظ و بازسازی",
+    "positiveEn": "Craft / Creation",
+    "positiveFa": "آفرینش و صنعت",
+    "negativeEn": "Preservation",
+    "negativeFa": "حفظ و بازسازی",
+    "descriptionEn": "Making new things and reshaping the world, versus guarding and restoring what already exists.",
+    "descriptionFa": "ساختن چیزهای تازه و دگرگون کردن جهان، در برابر پاسداری و بازسازیِ آنچه از پیش وجود دارد."
+  },
+  {
+    "id": "solitude_vs_fellowship",
+    "nameEn": "Solitude vs. Fellowship",
+    "nameFa": "خلوت‌گزینی در برابر دوستی و همبستگی",
+    "positiveEn": "Solitude",
+    "positiveFa": "خلوت‌گزینی",
+    "negativeEn": "Fellowship",
+    "negativeFa": "دوستی و همبستگی",
+    "descriptionEn": "Self-reliance, secrecy, and working alone, versus trusting a bond, sharing burdens, and building community.",
+    "descriptionFa": "اتکا به خود، رازداری و تنهایی، در برابر اعتماد به هم‌پیمانان، شریک شدن در بار مسئولیت‌ها و ساختن جمع."
+  },
+  {
+    "id": "hope_vs_doom",
+    "nameEn": "Hope (Estel) vs. Doom / Fatalism",
+    "nameFa": "امید (استل) در برابر تقدیر و سرنوشت‌گرایی",
+    "positiveEn": "Hope (Estel)",
+    "positiveFa": "امید (استل)",
+    "negativeEn": "Doom / Fatalism",
+    "negativeFa": "تقدیر و سرنوشت‌گرایی",
+    "descriptionEn": "Believing in deliverance and acting as if the future can change, versus accepting a known tragic fate.",
+    "descriptionFa": "امید به رهایی و تلاش با این باور که آینده تغییرپذیر است، در برابر تن دادن به سرنوشتی تلخ و از پیش رقم‌خورده."
+  },
+  {
+    "id": "lore_vs_action",
+    "nameEn": "Lore / Curiosity vs. Action",
+    "nameFa": "دانش و کنجکاوی در برابر عمل",
+    "positiveEn": "Lore / Curiosity",
+    "positiveFa": "دانش و کنجکاوی",
+    "negativeEn": "Action",
+    "negativeFa": "عمل",
+    "descriptionEn": "Seeking knowledge, memory, song, and understanding, versus preferring to act, fight, and change things directly.",
+    "descriptionFa": "جست‌وجوی دانش، تاریخ، نغمه و شناخت، در برابر ترجیح عمل مستقیم، نبرد و اقدام فوری."
+  },
+  {
+    "id": "mercy_vs_vengeance",
+    "nameEn": "Mercy vs. Vengeance",
+    "nameFa": "رحمت در برابر انتقام",
+    "positiveEn": "Mercy",
+    "positiveFa": "رحمت و بخشش",
+    "negativeEn": "Vengeance",
+    "negativeFa": "انتقام",
+    "descriptionEn": "Forgiveness and restraint toward enemies, versus retribution, blood-feud, and the insistence that a wrong be answered.",
+    "descriptionFa": "بخشش و خویشتن‌داری در قبال دشمن، در برابر انتقام، خون‌خواهی و پافشاری بر تلافی بدی."
+  },
+  {
+    "id": "loyalty_vs_independence",
+    "nameEn": "Loyalty vs. Independence",
+    "nameFa": "وفاداری در برابر استقلال",
+    "positiveEn": "Loyalty",
+    "positiveFa": "وفاداری",
+    "negativeEn": "Independence",
+    "negativeFa": "استقلال",
+    "descriptionEn": "Faithfulness to kin, lord, friend, or kingdom, versus self-direction and refusal to be bound.",
+    "descriptionFa": "وفاداری به خویشان، سرور، دوستان یا قلمرو، در برابر استقلال رأی و سر باز زدن از قیدوبند."
+  },
+  {
+    "id": "courage_vs_prudence",
+    "nameEn": "Courage vs. Prudence",
+    "nameFa": "شجاعت در برابر احتیاط",
+    "positiveEn": "Courage",
+    "positiveFa": "شجاعت",
+    "negativeEn": "Prudence",
+    "negativeFa": "احتیاط",
+    "descriptionEn": "Boldness, willingness to risk all, and daring the impossible, versus caution, planning, and refusing reckless risk.",
+    "descriptionFa": "دلیری، آمادگی برای به خطر انداختن همه‌چیز و روبه‌رو شدن با ناممکن‌ها، در برابر احتیاط، دوراندیشی و پرهیز از خطرها و بی‌احتیاطی."
+  },
+  {
+    "id": "humility_vs_pride",
+    "nameEn": "Humility vs. Pride",
+    "nameFa": "فروتنی در برابر غرور",
+    "positiveEn": "Humility",
+    "positiveFa": "فروتنی",
+    "negativeEn": "Pride",
+    "negativeFa": "غرور",
+    "descriptionEn": "Serving without needing to be first, accepting help, and knowing one's limits, versus self-regard, independence of spirit, and the refusal to bow.",
+    "descriptionFa": "خدمت بی‌چشمداشت برای پیش‌افتادن، پذیرش کمک و شناخت حد و مرز خود، در برابر غرور، روحیه‌ی سرکش و سر فرود نیاوردن در برابر دیگران."
+  },
+  {
+    "id": "guile_vs_candour",
+    "nameEn": "Guile vs. Candour",
+    "nameFa": "ترفند در برابر صراحت",
+    "positiveEn": "Guile",
+    "positiveFa": "ترفند",
+    "negativeEn": "Candour",
+    "negativeFa": "صراحت",
+    "descriptionEn": "Reaching an end by concealment, disguise, indirection and carefully chosen words, versus saying what you mean and acting in the open.",
+    "descriptionFa": "رسیدن به هدف از راه پنهان‌کاری، تغییر چهره، کنایه و گزینش حساب‌شده‌ی کلمات، در برابر گفتن آنچه در دل داریم و عمل در آشکار."
+  },
+  {
+    "id": "nature_vs_stone",
+    "nameEn": "Nature vs. Stone and Forge",
+    "nameFa": "طبیعت در برابر سنگ و کوره",
+    "positiveEn": "Nature",
+    "positiveFa": "طبیعت",
+    "negativeEn": "Stone and Forge",
+    "negativeFa": "سنگ و کوره",
+    "descriptionEn": "Love of living, growing and elemental things (forest, field, sea, beasts), versus love of what is mined, built and forged (halls, cities, metal, fire).",
+    "descriptionFa": "دلبستگی به چیزهای زنده و رویشی و عنصری (جنگل، مزرعه، دریا، جانوران)، در برابر دلبستگی به آنچه کنده، ساخته و آهنگری می‌شود (تالار، شهر، فلز، آتش)."
+  }
+]
