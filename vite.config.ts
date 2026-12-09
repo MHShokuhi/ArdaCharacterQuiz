@@ -55,6 +55,20 @@ export default defineConfig(({ mode }) => {
           copyFileSync(resolve(process.cwd(), 'src/fonts/OFL.txt'), resolve(out, 'OFL.txt'));
         },
       },
+      {
+        name: 'preload-fonts',
+        apply: 'build',
+        enforce: 'post',
+        generateBundle(_options, bundle) {
+          const index = bundle['index.html'];
+          if (!index || index.type !== 'asset') return;
+          const links = Object.keys(bundle)
+            .filter((file) => file.endsWith('.woff2'))
+            .map((file) => `<link rel="preload" href="./${file}" as="font" type="font/woff2" crossorigin />`)
+            .join('\n    ');
+          if (links) index.source = String(index.source).replace('</head>', `  ${links}\n  </head>`);
+        },
+      },
     ],
     build: {
       outDir: 'dist',

@@ -12,6 +12,7 @@ import { t, interpolate, type Lang } from './i18n';
 import { toFaDigits } from './i18n/numbers';
 import { buildShareUrl, readAnswersFromHash } from './core/share';
 import { renderCardPng, downloadBlob, drawCard, ensureCardFonts, type CardLang, type CardSize } from './canvas/card';
+import { html } from './security/html';
 
 // ---------------------------------------------------------------------------
 // state
@@ -87,7 +88,7 @@ function applyChrome(): void {
 function render(): void {
   applyChrome();
   headerHost.replaceChildren(renderHeader());
-  app.innerHTML = '';
+  app.replaceChildren();
   if (state.screen === 'intro') app.appendChild(renderIntro());
   else if (state.screen === 'quiz') app.appendChild(renderQuiz());
   else app.appendChild(renderResult());
@@ -97,7 +98,8 @@ function render(): void {
 function renderHeader(): HTMLElement {
   const header = el('header', 'site-header');
   const brand = el('div', 'brand');
-  brand.innerHTML = `<span class="brand-mark" aria-hidden="true">✦</span><span class="brand-name">${S().appTitle}</span>`;
+  brand.innerHTML = html`<span class="brand-mark" aria-hidden="true">✦</span
+    ><span class="brand-name">${S().appTitle}</span>`;
   header.appendChild(brand);
   const langBtn = el('button', 'lang-toggle');
   langBtn.type = 'button';
@@ -120,10 +122,16 @@ function renderHeader(): HTMLElement {
 function renderFooter(): HTMLElement {
   const footer = el('footer', 'site-footer');
   const fa = state.lang === 'fa';
-  footer.innerHTML = `
-    <p class="footer-note">${S().matchNote}</p>
-    <p class="footer-meta">${escapeHtml(S().appTitle)} · ${numText(MATCHABLE_CHARACTERS.length)} ${fa ? 'شخصیت قابل تطبیق' : 'matchable characters'} · ${numText(AXES.length)} ${fa ? 'محور' : 'axes'} · MIT</p>
-    <div class="footer-center"><a class="arda-logo" href="https://arda.ir/" target="_blank" rel="noopener noreferrer"><img src="${footerLogo}" width="44" height="44" alt="${fa ? 'وب‌گاه آردا' : 'Arda.ir'}" loading="lazy" /></a></div>`;
+  footer.innerHTML = html` <p class="footer-note">${S().matchNote}</p>
+    <p class="footer-meta">
+      ${S().appTitle} · ${numText(MATCHABLE_CHARACTERS.length)} ${fa ? 'شخصیت قابل تطبیق' : 'matchable characters'} ·
+      ${numText(AXES.length)} ${fa ? 'محور' : 'axes'} · MIT
+    </p>
+    <div class="footer-center">
+      <a class="arda-logo" href="https://arda.ir/" target="_blank" rel="noopener noreferrer"
+        ><img src="${footerLogo}" width="44" height="44" alt="${fa ? 'وب‌گاه آردا' : 'Arda.ir'}" loading="lazy"
+      /></a>
+    </div>`;
   return footer;
 }
 
@@ -138,8 +146,7 @@ function numText(n: number | string): string {
 
 function renderIntro(): HTMLElement {
   const sec = el('section', 'intro card');
-  sec.innerHTML = `
-    <h1>${S().appTitle}</h1>
+  sec.innerHTML = html` <h1>${S().appTitle}</h1>
     <p class="subtitle">${S().appSubtitle}</p>
     <p class="lead">${interpolate(S().intro, { count: numText(MATCHABLE_CHARACTERS.length) })}</p>
     <p class="privacy">${S().introPrivacy}</p>`;
@@ -164,11 +171,20 @@ function renderQuiz(): HTMLElement {
 
   const progressWrap = el('div', 'progress-wrap');
   const pct = Math.round(((state.step + 1) / total) * 100);
-  progressWrap.innerHTML = `
-    <div class="progress-label" id="quiz-progress-label">${numText(interpolate(S().progress, { n: state.step + 1, total }))}</div>
-    <div class="progress" role="progressbar" aria-labelledby="quiz-progress-label" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${state.step + 1}">
-      <div class="progress-bar" style="width:${pct}%"></div>
+  progressWrap.innerHTML = html` <div class="progress-label" id="quiz-progress-label">
+      ${numText(interpolate(S().progress, { n: state.step + 1, total }))}
+    </div>
+    <div
+      class="progress"
+      role="progressbar"
+      aria-labelledby="quiz-progress-label"
+      aria-valuemin="0"
+      aria-valuemax="${total}"
+      aria-valuenow="${state.step + 1}"
+    >
+      <div class="progress-bar"></div>
     </div>`;
+  progressWrap.querySelector<HTMLElement>('.progress-bar')?.style.setProperty('width', `${pct}%`);
   sec.appendChild(progressWrap);
 
   const qEl = el('fieldset', 'question');
@@ -442,8 +458,7 @@ function matchCard(m: NonNullable<MatchOutput['primary']>, label: string, primar
   const kind = s.kindLabels[c.kind] ?? c.kind;
 
   const head = el('div', 'match-head');
-  head.innerHTML = `
-    <span class="match-badge">${label}</span>
+  head.innerHTML = html` <span class="match-badge">${label}</span>
     <span class="match-sim">${s.similarity}: ${fmtSimPct(Math.round(m.similarity * 100), state.lang === 'fa')}</span>`;
   card.appendChild(head);
 
@@ -460,7 +475,7 @@ function matchCard(m: NonNullable<MatchOutput['primary']>, label: string, primar
   p.textContent = title;
   card.appendChild(p);
   const meta = el('p', 'match-meta');
-  meta.innerHTML = `<span>${escapeHtml(s.era)}: ${escapeHtml(era)}</span> · <span>${escapeHtml(s.kind)}: ${escapeHtml(kind)}</span>`;
+  meta.innerHTML = html`<span>${s.era}: ${era}</span> · <span>${s.kind}: ${kind}</span>`;
   card.appendChild(meta);
 
   // why matched (only on primary)
@@ -515,7 +530,7 @@ function renderBreakdown(out: MatchOutput): HTMLElement {
     const poles = el('div', 'axis-poles');
     const neg = state.lang === 'fa' ? axis.negativeFa : axis.negativeEn;
     const pos = state.lang === 'fa' ? axis.positiveFa : axis.positiveEn;
-    poles.innerHTML = `<span>${escapeHtml(neg)}</span><span>${escapeHtml(pos)}</span>`;
+    poles.innerHTML = html`<span>${neg}</span><span>${pos}</span>`;
     const numbers = el('div', 'axis-numbers');
     numbers.textContent = `${youLabel} ${numText(u)} · ${characterLabel} ${numText(c)}`;
     row.appendChild(name);
@@ -526,7 +541,8 @@ function renderBreakdown(out: MatchOutput): HTMLElement {
   });
   wrap.appendChild(list);
   const legend = el('p', 'axis-legend');
-  legend.innerHTML = `<span class="dot user"></span> ${state.lang === 'fa' ? 'شما' : 'You'} · <span class="dot char"></span> ${state.lang === 'fa' ? 'شخصیت' : 'Character'}`;
+  legend.innerHTML = html`<span class="dot user"></span> ${state.lang === 'fa' ? 'شما' : 'You'} ·
+    <span class="dot char"></span> ${state.lang === 'fa' ? 'شخصیت' : 'Character'}`;
   wrap.appendChild(legend);
   return wrap;
 }
@@ -784,10 +800,6 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, className?: string): 
   const e = document.createElement(tag);
   if (className) e.className = className;
   return e;
-}
-
-function escapeHtml(s: string): string {
-  return s.replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]!);
 }
 
 let toastTimer: number | undefined;

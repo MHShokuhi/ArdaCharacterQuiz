@@ -15,6 +15,11 @@
   font-display: swap;
 }
 
+.noscript-note {
+  padding: 2rem;
+  text-align: center;
+}
+
 :root {
   --bg: #0a1310;
   --bg-2: #0f1c16;
