@@ -8,180 +8,180 @@ Runs: 200,000 uniform answer sets
 
 | Rank | Character               | Slug                      | Fame |  Share |  1 in |
 | ---: | ----------------------- | ------------------------- | ---: | -----: | ----: |
-|    1 | Éowyn                   | `eowyn`                   | 0.90 | 3.174% |    32 |
-|    2 | Galadriel               | `galadriel`               | 1.00 | 2.947% |    34 |
-|    3 | Orodreth                | `orodreth`                | 0.50 | 2.440% |    41 |
-|    4 | Elwë Singollo           | `elwe-thingol`            | 1.00 | 2.228% |    45 |
-|    5 | Peregrin Took           | `pippin-took`             | 1.00 | 2.147% |    47 |
-|    6 | Bilbo Baggins           | `bilbo-baggins`           | 1.00 | 2.139% |    47 |
-|    7 | Nienor Níniel           | `nienor`                  | 0.75 | 2.071% |    48 |
-|    8 | Meriadoc Brandybuck     | `merry-brandybuck`        | 1.00 | 2.048% |    49 |
-|    9 | Shelob                  | `shelob`                  | 0.70 | 1.969% |    51 |
-|   10 | Aredhel                 | `aredhel`                 | 0.65 | 1.948% |    51 |
-|   11 | Thranduil               | `thranduil`               | 0.95 | 1.936% |    52 |
-|   12 | Maglor                  | `maglor`                  | 0.90 | 1.800% |    56 |
-|   13 | Mim                     | `mim`                     | 0.70 | 1.795% |    56 |
-|   14 | Isildur                 | `isildur`                 | 0.95 | 1.742% |    57 |
-|   15 | Bifur                   | `bifur`                   | 0.95 | 1.690% |    59 |
-|   16 | Celeborn                | `celeborn`                | 0.95 | 1.575% |    63 |
-|   17 | Erendis                 | `erendis`                 | 0.55 | 1.572% |    64 |
-|   18 | Gríma Wormtongue        | `grima-wormtongue`        | 0.50 | 1.570% |    64 |
-|   19 | Vána                    | `vana`                    | 0.40 | 1.552% |    64 |
-|   20 | Mandos                  | `mandos`                  | 0.70 | 1.550% |    65 |
-|   21 | Éomer                   | `eomer`                   | 1.00 | 1.533% |    65 |
-|   22 | Bombur                  | `bombur`                  | 0.60 | 1.528% |    65 |
-|   23 | Denethor II             | `denethor`                | 0.90 | 1.512% |    66 |
-|   24 | Celebrimbor             | `celebrimbor`             | 0.90 | 1.477% |    68 |
-|   25 | Míriel                  | `miriel`                  | 0.55 | 1.457% |    69 |
-|   26 | Lórien                  | `lorien-vala`             | 0.40 | 1.391% |    72 |
-|   27 | Treebeard               | `treebeard`               | 1.00 | 1.311% |    76 |
-|   28 | Barahir                 | `barahir`                 | 0.70 | 1.239% |    81 |
-|   29 | Arien                   | `arien`                   | 0.40 | 1.208% |    83 |
-|   30 | Yavanna                 | `yavanna`                 | 0.70 | 1.190% |    84 |
-|   31 | Gollum                  | `gollum`                  | 1.00 | 1.186% |    84 |
-|   32 | Ossë                    | `osse`                    | 0.40 | 1.122% |    89 |
-|   33 | Vairë                   | `vaire`                   | 0.40 | 1.115% |    90 |
-|   34 | Gimli                   | `gimli`                   | 1.00 | 1.108% |    90 |
-|   35 | Dior                    | `dior`                    | 0.70 | 1.028% |    97 |
-|   36 | Nessa                   | `nessa`                   | 0.40 | 1.020% |    98 |
-|   37 | Finarfin                | `finarfin`                | 0.70 | 1.016% |    98 |
-|   38 | Varda                   | `varda`                   | 0.70 | 0.972% |   103 |
-|   39 | Ilmarë                  | `ilmare`                  | 0.40 | 0.967% |   103 |
-|   40 | Morwen Eledhwen         | `morwen`                  | 0.70 | 0.962% |   104 |
-|   41 | Tulkas                  | `tulkas`                  | 0.55 | 0.961% |   104 |
-|   42 | Finwë                   | `finwe`                   | 0.70 | 0.955% |   105 |
-|   43 | Beorn                   | `beorn`                   | 1.00 | 0.911% |   110 |
-|   44 | Nienna                  | `nienna`                  | 0.55 | 0.906% |   110 |
-|   45 | Arwen Undómiel          | `arwen`                   | 1.00 | 0.894% |   112 |
-|   46 | Azog                    | `azog`                    | 0.85 | 0.887% |   113 |
-|   47 | Aldarion                | `aldarion`                | 0.55 | 0.847% |   118 |
-|   48 | Bard the Bowman         | `bard`                    | 1.00 | 0.819% |   122 |
-|   49 | Lotho Sackville-Baggins | `lotho-sackville-baggins` | 0.55 | 0.819% |   122 |
-|   50 | Finduilas               | `finduilas`               | 0.70 | 0.800% |   125 |
-|   51 | Idril Celebrindal       | `idril`                   | 0.80 | 0.799% |   125 |
-|   52 | Finduilas               | `finduilas-gondor`        | 0.55 | 0.774% |   129 |
-|   53 | Balin                   | `balin`                   | 0.95 | 0.771% |   130 |
-|   54 | Maeglin                 | `maeglin`                 | 0.70 | 0.765% |   131 |
-|   55 | Ori                     | `ori`                     | 0.65 | 0.745% |   134 |
-|   56 | Salmar                  | `salmar`                  | 0.40 | 0.737% |   136 |
-|   57 | Fíli                    | `fili`                    | 0.95 | 0.711% |   141 |
-|   58 | Bolg                    | `bolg`                    | 0.55 | 0.690% |   145 |
-|   59 | Legolas Greenleaf       | `legolas`                 | 1.00 | 0.672% |   149 |
-|   60 | Tom Bombadil            | `tom-bombadil`            | 0.84 | 0.655% |   153 |
-|   61 | Boromir                 | `boromir`                 | 1.00 | 0.635% |   157 |
-|   62 | Caranthir               | `caranthir`               | 0.55 | 0.623% |   161 |
-|   63 | Mouth of Sauron         | `mouth-of-sauron`         | 0.95 | 0.601% |   166 |
-|   64 | Rían                    | `rian`                    | 0.55 | 0.595% |   168 |
-|   65 | Théoden                 | `theoden`                 | 1.00 | 0.564% |   177 |
-|   66 | Turgon                  | `turgon`                  | 0.80 | 0.559% |   179 |
-|   67 | Celegorm                | `celegorm`                | 0.55 | 0.547% |   183 |
-|   68 | Haldir                  | `haldir`                  | 0.95 | 0.546% |   183 |
-|   69 | Tilion                  | `tilion`                  | 0.40 | 0.509% |   197 |
-|   70 | Melian                  | `melian`                  | 1.00 | 0.498% |   201 |
-|   71 | Aulë                    | `aule`                    | 0.70 | 0.494% |   202 |
-|   72 | Tar-Ancalimë            | `tar-ancalime`            | 0.40 | 0.487% |   206 |
-|   73 | Anárion                 | `anarion`                 | 0.90 | 0.485% |   206 |
-|   74 | Helm Hammerhand         | `helm-hammerhand`         | 0.55 | 0.483% |   207 |
-|   75 | Elrond                  | `elrond`                  | 1.00 | 0.457% |   219 |
-|   76 | Alatar                  | `alatar`                  | 0.40 | 0.428% |   234 |
-|   77 | Óin                     | `oin`                     | 0.95 | 0.394% |   254 |
-|   78 | Lúthien Tinúviel        | `luthien`                 | 0.90 | 0.392% |   255 |
-|   79 | Faramir                 | `faramir`                 | 1.00 | 0.382% |   262 |
-|   80 | Elros Tar-Minyatur      | `elros`                   | 0.70 | 0.374% |   267 |
-|   81 | Smaug                   | `smaug`                   | 1.00 | 0.360% |   277 |
-|   82 | Dwalin                  | `dwalin`                  | 0.95 | 0.358% |   279 |
-|   83 | Glóin                   | `gloin`                   | 0.95 | 0.340% |   295 |
-|   84 | Mablung                 | `mablung`                 | 0.70 | 0.340% |   295 |
-|   85 | Beren                   | `beren`                   | 0.80 | 0.331% |   302 |
-|   86 | Thráin II               | `thrain-ii`               | 0.55 | 0.330% |   303 |
-|   87 | Dori                    | `dori`                    | 0.95 | 0.320% |   313 |
-|   88 | Uinen                   | `uinen`                   | 0.40 | 0.318% |   314 |
-|   89 | Radagast                | `radagast`                | 0.95 | 0.314% |   319 |
-|   90 | Curufin                 | `curufin`                 | 0.55 | 0.292% |   342 |
-|   91 | Thuringwethil           | `thuringwethil`           | 0.40 | 0.289% |   346 |
-|   92 | Thorin Oakenshield      | `thorin-oakenshield`      | 1.00 | 0.281% |   356 |
-|   93 | Eönwë                   | `eonwe`                   | 0.40 | 0.267% |   374 |
-|   94 | Fingolfin               | `fingolfin`               | 0.80 | 0.247% |   406 |
-|   95 | Imrahil                 | `imrahil`                 | 0.84 | 0.239% |   418 |
-|   96 | Saruman                 | `saruman`                 | 1.00 | 0.239% |   418 |
-|   97 | Estë                    | `este`                    | 0.40 | 0.232% |   430 |
-|   98 | Maedhros                | `maedhros`                | 0.80 | 0.215% |   464 |
-|   99 | Dáin Ironfoot           | `dain-ironfoot`           | 0.95 | 0.204% |   490 |
-|  100 | Ungoliant               | `ungoliant`               | 0.80 | 0.202% |   494 |
-|  101 | Finrod Felagund         | `finrod-felagund`         | 0.80 | 0.201% |   498 |
-|  102 | Shagrat                 | `shagrat`                 | 0.55 | 0.201% |   498 |
-|  103 | Cirion                  | `cirion`                  | 0.55 | 0.199% |   503 |
-|  104 | Carcharoth              | `carcharoth`              | 0.70 | 0.185% |   539 |
-|  105 | Galdor of the Havens    | `galdor-of-havens`        | 0.55 | 0.178% |   563 |
-|  106 | Durin's Bane            | `durins-bane`             | 0.95 | 0.174% |   575 |
-|  107 | Castamir                | `castamir`                | 0.40 | 0.167% |   601 |
-|  108 | Oromë                   | `orome`                   | 0.55 | 0.164% |   610 |
-|  109 | Ulmo                    | `ulmo`                    | 0.55 | 0.161% |   619 |
-|  110 | Elwing                  | `elwing`                  | 0.80 | 0.142% |   707 |
-|  111 | Bëor                    | `beor`                    | 0.55 | 0.134% |   749 |
-|  112 | Durin I                 | `durin-i`                 | 0.70 | 0.132% |   758 |
-|  113 | Elendil                 | `elendil`                 | 0.95 | 0.127% |   791 |
-|  114 | Amras                   | `amras`                   | 0.55 | 0.113% |   881 |
-|  115 | Kíli                    | `kili`                    | 0.95 | 0.110% |   913 |
-|  116 | Nerdanel                | `nerdanel`                | 0.55 | 0.107% |   930 |
-|  117 | Glorfindel              | `glorfindel`              | 0.84 | 0.101% |   990 |
-|  118 | Túrin Turambar          | `turin-turambar`          | 0.80 | 0.096% |  1042 |
-|  119 | Ar-Pharazôn             | `ar-pharazon`             | 0.90 | 0.094% |  1064 |
-|  120 | Gandalf                 | `gandalf`                 | 1.00 | 0.093% |  1070 |
-|  121 | Húrin Thalion           | `hurin-thalion`           | 0.80 | 0.085% |  1170 |
-|  122 | Gothmog                 | `gothmog`                 | 0.60 | 0.069% |  1439 |
-|  123 | Aegnor                  | `aegnor`                  | 0.55 | 0.065% |  1538 |
-|  124 | Manwë                   | `manwe`                   | 0.70 | 0.060% |  1653 |
-|  125 | Galdor                  | `galdor`                  | 0.55 | 0.057% |  1754 |
-|  126 | Amandil                 | `amandil`                 | 0.50 | 0.056% |  1770 |
-|  127 | Silmariën               | `silmarien`               | 0.55 | 0.053% |  1869 |
-|  128 | Beleg Cúthalion         | `beleg-strongbow`         | 0.70 | 0.052% |  1942 |
-|  129 | Glaurung                | `glaurung`                | 0.70 | 0.051% |  1961 |
-|  130 | Gil-galad               | `gil-galad`               | 0.95 | 0.045% |  2198 |
-|  131 | Ecthelion               | `ecthelion`               | 0.70 | 0.043% |  2326 |
-|  132 | Fingon                  | `fingon`                  | 0.70 | 0.034% |  2899 |
-|  133 | Morgoth                 | `morgoth`                 | 1.00 | 0.034% |  2941 |
-|  134 | Elladan                 | `elladan`                 | 0.84 | 0.034% |  2985 |
-|  135 | Círdan                  | `cirdan`                  | 0.80 | 0.032% |  3175 |
-|  136 | Gwindor                 | `gwindor`                 | 0.70 | 0.032% |  3175 |
-|  137 | Fëanor                  | `feanor`                  | 1.00 | 0.030% |  3333 |
-|  138 | Hador                   | `hador`                   | 0.70 | 0.027% |  3704 |
-|  139 | Khamul                  | `khamul`                  | 0.55 | 0.025% |  4000 |
-|  140 | Eärendil                | `earendil`                | 0.85 | 0.024% |  4167 |
-|  141 | Aragorn                 | `aragorn`                 | 1.00 | 0.022% |  4545 |
-|  142 | Witch-king of Angmar    | `witch-king`              | 1.00 | 0.021% |  4762 |
-|  143 | Sauron                  | `sauron`                  | 1.00 | 0.011% |  9091 |
-|  144 | Tuor                    | `tuor`                    | 0.80 | 0.009% | 11765 |
-|  145 | Frodo Baggins           | `frodo`                   | 1.00 | 0.006% | 15385 |
-|  146 | Eorl the Young          | `eorl`                    | 0.55 | 0.005% | 22222 |
-|  147 | Huan                    | `huan`                    | 0.70 | 0.005% | 22222 |
-|  148 | Samwise Gamgee          | `samwise-gamgee`          | 1.00 | 0.004% | 25000 |
-|  149 | Huor                    | `huor`                    | 0.70 | 0.003% | 33333 |
-|  150 | Amrod                   | `amrod`                   | 0.55 | 0.000% | never |
-|  151 | Angrod                  | `angrod`                  | 0.55 | 0.000% | never |
-|  152 | Bofur                   | `bofur`                   | 0.95 | 0.000% | never |
-|  153 | Elrohir                 | `elrohir`                 | 0.84 | 0.000% | never |
-|  154 | Nori                    | `nori`                    | 0.95 | 0.000% | never |
-|  155 | Pallando                | `pallando`                | 0.40 | 0.000% | never |
+|    1 | Éowyn                   | `eowyn`                   | 0.90 | 3.077% |    32 |
+|    2 | Gollum                  | `gollum`                  | 0.80 | 2.145% |    47 |
+|    3 | Bilbo Baggins           | `bilbo-baggins`           | 0.90 | 2.142% |    47 |
+|    4 | Gandalf                 | `gandalf`                 | 1.00 | 2.010% |    50 |
+|    5 | Galadriel               | `galadriel`               | 0.80 | 1.972% |    51 |
+|    6 | Lúthien Tinúviel        | `luthien`                 | 0.90 | 1.908% |    52 |
+|    7 | Radagast                | `radagast`                | 0.75 | 1.876% |    53 |
+|    8 | Morgoth                 | `morgoth`                 | 1.00 | 1.807% |    55 |
+|    9 | Saruman                 | `saruman`                 | 0.95 | 1.757% |    57 |
+|   10 | Maeglin                 | `maeglin`                 | 0.70 | 1.750% |    57 |
+|   11 | Fëanor                  | `feanor`                  | 1.00 | 1.705% |    59 |
+|   12 | Treebeard               | `treebeard`               | 1.00 | 1.651% |    61 |
+|   13 | Gríma Wormtongue        | `grima-wormtongue`        | 0.50 | 1.633% |    61 |
+|   14 | Celebrimbor             | `celebrimbor`             | 0.90 | 1.609% |    62 |
+|   15 | Yavanna                 | `yavanna`                 | 0.70 | 1.581% |    63 |
+|   16 | Varda                   | `varda`                   | 0.70 | 1.576% |    63 |
+|   17 | Melian                  | `melian`                  | 0.90 | 1.502% |    67 |
+|   18 | Celeborn                | `celeborn`                | 0.95 | 1.469% |    68 |
+|   19 | Isildur                 | `isildur`                 | 0.95 | 1.456% |    69 |
+|   20 | Legolas Greenleaf       | `legolas`                 | 1.00 | 1.444% |    69 |
+|   21 | Éomer                   | `eomer`                   | 1.00 | 1.438% |    70 |
+|   22 | Nienor Níniel           | `nienor`                  | 0.75 | 1.299% |    77 |
+|   23 | Beorn                   | `beorn`                   | 1.00 | 1.285% |    78 |
+|   24 | Aredhel                 | `aredhel`                 | 0.65 | 1.248% |    80 |
+|   25 | Gil-galad               | `gil-galad`               | 0.95 | 1.204% |    83 |
+|   26 | Míriel                  | `miriel`                  | 0.55 | 1.183% |    85 |
+|   27 | Samwise Gamgee          | `samwise-gamgee`          | 1.00 | 1.177% |    85 |
+|   28 | Mouth of Sauron         | `mouth-of-sauron`         | 0.95 | 1.107% |    90 |
+|   29 | Beren                   | `beren`                   | 0.80 | 1.099% |    91 |
+|   30 | Barahir                 | `barahir`                 | 0.70 | 1.099% |    91 |
+|   31 | Maglor                  | `maglor`                  | 0.90 | 1.093% |    91 |
+|   32 | Erendis                 | `erendis`                 | 0.55 | 1.087% |    92 |
+|   33 | Smaug                   | `smaug`                   | 1.00 | 1.083% |    92 |
+|   34 | Aulë                    | `aule`                    | 0.70 | 1.073% |    93 |
+|   35 | Shelob                  | `shelob`                  | 0.70 | 1.022% |    98 |
+|   36 | Curufin                 | `curufin`                 | 0.55 | 0.997% |   100 |
+|   37 | Frodo Baggins           | `frodo`                   | 1.00 | 0.997% |   100 |
+|   38 | Boromir                 | `boromir`                 | 1.00 | 0.967% |   103 |
+|   39 | Arwen Undómiel          | `arwen`                   | 1.00 | 0.951% |   105 |
+|   40 | Aragorn                 | `aragorn`                 | 1.00 | 0.920% |   109 |
+|   41 | Orodreth                | `orodreth`                | 0.50 | 0.912% |   110 |
+|   42 | Mandos                  | `mandos`                  | 0.70 | 0.902% |   111 |
+|   43 | Vána                    | `vana`                    | 0.40 | 0.895% |   112 |
+|   44 | Gimli                   | `gimli`                   | 1.00 | 0.874% |   114 |
+|   45 | Nienna                  | `nienna`                  | 0.55 | 0.847% |   118 |
+|   46 | Tom Bombadil            | `tom-bombadil`            | 0.85 | 0.831% |   120 |
+|   47 | Turgon                  | `turgon`                  | 0.80 | 0.823% |   122 |
+|   48 | Bard the Bowman         | `bard`                    | 1.00 | 0.795% |   126 |
+|   49 | Círdan                  | `cirdan`                  | 0.80 | 0.776% |   129 |
+|   50 | Thorin Oakenshield      | `thorin-oakenshield`      | 1.00 | 0.711% |   141 |
+|   51 | Balin                   | `balin`                   | 0.95 | 0.710% |   141 |
+|   52 | Denethor II             | `denethor`                | 0.90 | 0.701% |   143 |
+|   53 | Celegorm                | `celegorm`                | 0.55 | 0.693% |   144 |
+|   54 | Thranduil               | `thranduil`               | 0.95 | 0.693% |   144 |
+|   55 | Aldarion                | `aldarion`                | 0.55 | 0.678% |   147 |
+|   56 | Beleg Cúthalion         | `beleg-strongbow`         | 0.70 | 0.662% |   151 |
+|   57 | Finrod Felagund         | `finrod-felagund`         | 0.80 | 0.657% |   152 |
+|   58 | Mim                     | `mim`                     | 0.50 | 0.645% |   155 |
+|   59 | Finwë                   | `finwe`                   | 0.70 | 0.630% |   159 |
+|   60 | Nori                    | `nori`                    | 0.65 | 0.622% |   161 |
+|   61 | Idril Celebrindal       | `idril`                   | 0.80 | 0.617% |   162 |
+|   62 | Meriadoc Brandybuck     | `merry-brandybuck`        | 1.00 | 0.611% |   164 |
+|   63 | Elwë Singollo           | `elwe-thingol`            | 1.00 | 0.601% |   166 |
+|   64 | Elrond                  | `elrond`                  | 1.00 | 0.597% |   168 |
+|   65 | Fingolfin               | `fingolfin`               | 0.80 | 0.591% |   169 |
+|   66 | Witch-king of Angmar    | `witch-king`              | 1.00 | 0.572% |   175 |
+|   67 | Sauron                  | `sauron`                  | 1.00 | 0.571% |   175 |
+|   68 | Manwë                   | `manwe`                   | 0.70 | 0.565% |   177 |
+|   69 | Vairë                   | `vaire`                   | 0.40 | 0.554% |   181 |
+|   70 | Faramir                 | `faramir`                 | 1.00 | 0.552% |   181 |
+|   71 | Peregrin Took           | `pippin-took`             | 1.00 | 0.543% |   184 |
+|   72 | Morwen Eledhwen         | `morwen`                  | 0.70 | 0.539% |   186 |
+|   73 | Ossë                    | `osse`                    | 0.40 | 0.490% |   204 |
+|   74 | Nessa                   | `nessa`                   | 0.40 | 0.487% |   205 |
+|   75 | Caranthir               | `caranthir`               | 0.55 | 0.471% |   212 |
+|   76 | Finarfin                | `finarfin`                | 0.70 | 0.464% |   216 |
+|   77 | Glóin                   | `gloin`                   | 0.95 | 0.451% |   222 |
+|   78 | Bolg                    | `bolg`                    | 0.55 | 0.449% |   223 |
+|   79 | Carcharoth              | `carcharoth`              | 0.70 | 0.449% |   223 |
+|   80 | Azog                    | `azog`                    | 0.85 | 0.436% |   229 |
+|   81 | Thráin II               | `thrain-ii`               | 0.55 | 0.429% |   233 |
+|   82 | Amrod                   | `amrod`                   | 0.55 | 0.417% |   240 |
+|   83 | Bofur                   | `bofur`                   | 0.95 | 0.415% |   241 |
+|   84 | Tulkas                  | `tulkas`                  | 0.55 | 0.407% |   246 |
+|   85 | Óin                     | `oin`                     | 0.95 | 0.398% |   251 |
+|   86 | Ulmo                    | `ulmo`                    | 0.55 | 0.394% |   253 |
+|   87 | Elendil                 | `elendil`                 | 0.95 | 0.388% |   258 |
+|   88 | Bifur                   | `bifur`                   | 0.95 | 0.374% |   267 |
+|   89 | Húrin Thalion           | `hurin-thalion`           | 0.80 | 0.366% |   273 |
+|   90 | Estë                    | `este`                    | 0.40 | 0.365% |   274 |
+|   91 | Rían                    | `rian`                    | 0.55 | 0.357% |   280 |
+|   92 | Ori                     | `ori`                     | 0.65 | 0.332% |   301 |
+|   93 | Dáin Ironfoot           | `dain-ironfoot`           | 0.95 | 0.326% |   307 |
+|   94 | Helm Hammerhand         | `helm-hammerhand`         | 0.55 | 0.324% |   309 |
+|   95 | Alatar                  | `alatar`                  | 0.40 | 0.310% |   322 |
+|   96 | Uinen                   | `uinen`                   | 0.40 | 0.303% |   329 |
+|   97 | Angrod                  | `angrod`                  | 0.55 | 0.299% |   334 |
+|   98 | Tar-Ancalimë            | `tar-ancalime`            | 0.40 | 0.298% |   336 |
+|   99 | Amras                   | `amras`                   | 0.55 | 0.298% |   336 |
+|  100 | Lórien                  | `lorien-vala`             | 0.40 | 0.295% |   339 |
+|  101 | Oromë                   | `orome`                   | 0.55 | 0.295% |   340 |
+|  102 | Arien                   | `arien`                   | 0.40 | 0.291% |   344 |
+|  103 | Túrin Turambar          | `turin-turambar`          | 0.80 | 0.287% |   348 |
+|  104 | Finduilas               | `finduilas`               | 0.70 | 0.286% |   349 |
+|  105 | Fíli                    | `fili`                    | 0.90 | 0.283% |   353 |
+|  106 | Anárion                 | `anarion`                 | 0.90 | 0.282% |   355 |
+|  107 | Finduilas               | `finduilas-gondor`        | 0.55 | 0.281% |   356 |
+|  108 | Durin I                 | `durin-i`                 | 0.70 | 0.281% |   357 |
+|  109 | Lotho Sackville-Baggins | `lotho-sackville-baggins` | 0.55 | 0.278% |   360 |
+|  110 | Nerdanel                | `nerdanel`                | 0.55 | 0.266% |   375 |
+|  111 | Ungoliant               | `ungoliant`               | 0.80 | 0.266% |   375 |
+|  112 | Ar-Pharazôn             | `ar-pharazon`             | 0.90 | 0.256% |   391 |
+|  113 | Glorfindel              | `glorfindel`              | 0.90 | 0.247% |   405 |
+|  114 | Haldir                  | `haldir`                  | 0.95 | 0.244% |   411 |
+|  115 | Eärendil                | `earendil`                | 0.85 | 0.238% |   420 |
+|  116 | Bombur                  | `bombur`                  | 0.60 | 0.235% |   425 |
+|  117 | Durin's Bane            | `durins-bane`             | 1.00 | 0.227% |   442 |
+|  118 | Aegnor                  | `aegnor`                  | 0.55 | 0.222% |   451 |
+|  119 | Dwalin                  | `dwalin`                  | 0.95 | 0.221% |   454 |
+|  120 | Castamir                | `castamir`                | 0.40 | 0.214% |   468 |
+|  121 | Dori                    | `dori`                    | 0.95 | 0.212% |   472 |
+|  122 | Elros Tar-Minyatur      | `elros`                   | 0.70 | 0.200% |   499 |
+|  123 | Kíli                    | `kili`                    | 0.95 | 0.194% |   514 |
+|  124 | Elwing                  | `elwing`                  | 0.80 | 0.186% |   536 |
+|  125 | Shagrat                 | `shagrat`                 | 0.55 | 0.181% |   551 |
+|  126 | Imrahil                 | `imrahil`                 | 0.84 | 0.177% |   565 |
+|  127 | Théoden                 | `theoden`                 | 1.00 | 0.168% |   595 |
+|  128 | Glaurung                | `glaurung`                | 0.70 | 0.166% |   604 |
+|  129 | Mablung                 | `mablung`                 | 0.70 | 0.161% |   623 |
+|  130 | Maedhros                | `maedhros`                | 0.80 | 0.160% |   627 |
+|  131 | Thuringwethil           | `thuringwethil`           | 0.40 | 0.154% |   647 |
+|  132 | Pallando                | `pallando`                | 0.40 | 0.150% |   664 |
+|  133 | Amandil                 | `amandil`                 | 0.50 | 0.148% |   676 |
+|  134 | Elladan                 | `elladan`                 | 0.84 | 0.148% |   676 |
+|  135 | Dior                    | `dior`                    | 0.70 | 0.142% |   707 |
+|  136 | Fingon                  | `fingon`                  | 0.70 | 0.136% |   738 |
+|  137 | Elrohir                 | `elrohir`                 | 0.84 | 0.111% |   901 |
+|  138 | Ilmarë                  | `ilmare`                  | 0.40 | 0.108% |   922 |
+|  139 | Huan                    | `huan`                    | 0.75 | 0.100% |  1000 |
+|  140 | Salmar                  | `salmar`                  | 0.40 | 0.093% |  1075 |
+|  141 | Eönwë                   | `eonwe`                   | 0.40 | 0.084% |  1198 |
+|  142 | Tuor                    | `tuor`                    | 0.80 | 0.078% |  1282 |
+|  143 | Gwindor                 | `gwindor`                 | 0.70 | 0.068% |  1471 |
+|  144 | Gothmog                 | `gothmog`                 | 0.70 | 0.059% |  1695 |
+|  145 | Cirion                  | `cirion`                  | 0.60 | 0.059% |  1709 |
+|  146 | Galdor of the Havens    | `galdor-of-havens`        | 0.55 | 0.045% |  2198 |
+|  147 | Tilion                  | `tilion`                  | 0.40 | 0.036% |  2778 |
+|  148 | Eorl the Young          | `eorl`                    | 0.55 | 0.024% |  4255 |
+|  149 | Khamul                  | `khamul`                  | 0.55 | 0.022% |  4444 |
+|  150 | Galdor                  | `galdor`                  | 0.55 | 0.022% |  4545 |
+|  151 | Bëor                    | `beor`                    | 0.55 | 0.017% |  5714 |
+|  152 | Ecthelion               | `ecthelion`               | 0.70 | 0.015% |  6667 |
+|  153 | Hador                   | `hador`                   | 0.70 | 0.006% | 18182 |
+|  154 | Silmariën               | `silmarien`               | 0.55 | 0.005% | 22222 |
+|  155 | Huor                    | `huor`                    | 0.70 | 0.002% | 66667 |
 
-Top: Éowyn 3.174%
-Bottom: Pallando 0.000%
-Characters at 0%: 6
-Below 0.1%: 38
-Below 0.25%: 62
-Below 0.5%: 86
-Top 10 share: 23.1%
-Top 20 share: 39.9%
-Entropy: 6.533 bits
-Effective cast: 92.6
+Top: Éowyn 3.077%
+Bottom: Huor 0.002%
+Characters at 0%: 0
+Below 0.1%: 16
+Below 0.25%: 43
+Below 0.5%: 83
+Top 10 share: 20.4%
+Top 20 share: 36.1%
+Entropy: 6.758 bits
+Effective cast: 108.2
 Familiarity margin: 0.02
-Average similarity loss from best match: 0.003
+Average similarity loss from best match: 0.004
 
 ## Reading the table
 
 - These are shares over synthetic answer patterns, not a claim about which characters real users resemble or prefer. The uniform sampler gives unusual and central profiles equal weight; people do not answer uniformly.
-- Six characters receive no wins in this run. They are identical-vector characters with equal fame, so the deterministic slug tie-break always prefers the same one in each group; this is a structural limit of the current vectors, not evidence about real users. The exact-profile test confirms 149 of 155 characters win when the answers reproduce their own vector; the six misses are exactly these characters.
-- The familiarity cap improves some well-known matches, but cannot make every famous character common without letting fame override a meaningful personality-score gap. For example, Aragorn is still rare in this stress test; changing that responsibly would require evidence about actual responses or reviewing the character/question vectors, not simply widening the cap.
+- No character is structurally unreachable in this run: there are no identical-vector groups among matchable characters (the dataset test enforces this), so every character wins at least some synthetic profiles. The exact-profile test confirms 149 of 155 characters win when the answers reproduce their own vector (familiarity selection included).
+- The familiarity cap improves some well-known matches, but cannot make every famous character common without letting fame override a meaningful personality-score gap. Changing that responsibly would require evidence about actual responses or reviewing the character/question vectors, not simply widening the cap.
 - The average similarity loss from the raw top match is 0.003, below the 0.02 maximum. The primary is deterministic; identical answers always return the same character.
 
 Reproduce with:

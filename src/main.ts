@@ -18,7 +18,7 @@ import { html } from './security/html';
 // state
 // ---------------------------------------------------------------------------
 
-type Screen = 'intro' | 'quiz' | 'result';
+type Screen = 'intro' | 'quiz' | 'review' | 'result';
 
 const state = {
   lang: initialLang(),
@@ -91,6 +91,7 @@ function render(): void {
   app.replaceChildren();
   if (state.screen === 'intro') app.appendChild(renderIntro());
   else if (state.screen === 'quiz') app.appendChild(renderQuiz());
+  else if (state.screen === 'review') app.appendChild(renderReview());
   else app.appendChild(renderResult());
   footerHost.replaceChildren(renderFooter());
 }
@@ -240,6 +241,13 @@ function renderQuiz(): HTMLElement {
   });
   nav.appendChild(back);
 
+  const review = el('button', 'btn');
+  review.type = 'button';
+  review.id = 'quiz-review';
+  review.textContent = S().review;
+  review.addEventListener('click', openReview);
+  nav.appendChild(review);
+
   const isLast = state.step === total - 1;
   const complete = allAnswered();
   const next = el('button', 'btn btn-primary');
@@ -248,7 +256,8 @@ function renderQuiz(): HTMLElement {
   next.textContent = isLast || complete ? S().finish : S().next;
   next.addEventListener('click', () => {
     if (isLast || allAnswered()) {
-      tryFinish();
+      if (allAnswered()) openReview();
+      else tryFinish();
       return;
     }
     if (!state.answers.has(q.id)) {
@@ -280,6 +289,77 @@ function renderQuiz(): HTMLElement {
     warn.appendChild(dismiss);
     sec.appendChild(warn);
   }
+  return sec;
+}
+
+function openReview(): void {
+  state.screen = 'review';
+  render();
+  document.querySelector<HTMLElement>('.review-title')?.focus({ preventScroll: true });
+  window.scrollTo({ top: 0 });
+}
+
+function renderReview(): HTMLElement {
+  const s = S();
+  const sec = el('section', 'review card');
+  const heading = el('h1', 'review-title');
+  heading.tabIndex = -1;
+  heading.textContent = s.reviewTitle;
+  sec.appendChild(heading);
+
+  const answered = QUESTIONS.filter((q) => state.answers.has(q.id)).length;
+  const hint = el('p', 'review-hint');
+  hint.textContent = interpolate(s.reviewHint, {
+    answered: numText(answered),
+    total: numText(QUESTIONS.length),
+  });
+  sec.appendChild(hint);
+
+  const list = el('div', 'review-list');
+  QUESTIONS.forEach((q, i) => {
+    const value = state.answers.get(q.id);
+    const item = el('button', 'review-item' + (value === undefined ? ' unanswered' : ''));
+    item.type = 'button';
+    item.dataset.index = String(i);
+
+    const num = el('span', 'review-num');
+    num.textContent = numText(i + 1);
+    const text = el('span', 'review-q');
+    text.textContent = state.lang === 'fa' ? q.text.fa : q.text.en;
+    const answer = el('span', 'review-a');
+    const opt = value === undefined ? undefined : LIKERT.find((o) => o.value === value);
+    answer.textContent =
+      value === undefined ? s.reviewUnanswered : opt ? (state.lang === 'fa' ? opt.labelFa : opt.labelEn) : '';
+    const edit = el('span', 'review-edit');
+    edit.textContent = s.reviewEdit;
+
+    item.append(num, text, answer, edit);
+    item.addEventListener('click', () => {
+      state.step = i;
+      state.screen = 'quiz';
+      render();
+      focusQuestion();
+      window.scrollTo({ top: 0 });
+    });
+    list.appendChild(item);
+  });
+  sec.appendChild(list);
+
+  const nav = el('div', 'quiz-nav');
+  const back = el('button', 'btn');
+  back.type = 'button';
+  back.textContent = s.reviewBack;
+  back.addEventListener('click', () => {
+    state.screen = 'quiz';
+    render();
+    focusQuestion();
+  });
+  const finish = el('button', 'btn btn-primary');
+  finish.type = 'button';
+  finish.textContent = s.finish;
+  finish.addEventListener('click', tryFinish);
+  nav.append(back, finish);
+  sec.appendChild(nav);
   return sec;
 }
 

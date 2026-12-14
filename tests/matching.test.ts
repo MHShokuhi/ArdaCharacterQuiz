@@ -239,6 +239,14 @@ describe('similarity metrics', () => {
     expect(s).toBeGreaterThanOrEqual(0);
     expect(s).toBeLessThanOrEqual(1);
   });
+  it('hybrid extremity prior favours the more extreme archetype at equal shape', () => {
+    // Zero user: Pearson term ties (0 variance), Euclidean favours the nearer
+    // [1,0], but the norm prior favouring [2,0] outweighs it.
+    const nearer = similarity([0, 0], [1, 0], { metric: 'hybrid' });
+    const extreme = similarity([0, 0], [2, 0], { metric: 'hybrid' });
+    expect(extreme).toBeGreaterThan(nearer);
+    expect(extreme).toBeLessThanOrEqual(1);
+  });
   it('euclidean max range', () => {
     expect(FULL_RANGE).toBe(4);
   });
@@ -558,6 +566,16 @@ describe('findIconicCompanion', () => {
   it('excludes the given slugs (primary, shadow)', () => {
     const ranked = [result('primary', 0.9, 1), result('known', 0.89, 0.95)];
     expect(findIconicCompanion(ranked, ['primary'])?.character.slug).toBe('known');
+  });
+
+  it('excludes before slicing, so the pool still holds N candidates', () => {
+    const ranked = [
+      result('primary', 0.9, 1),
+      ...Array.from({ length: 9 }, (_, i) => result(`x${i}`, 0.89 - i * 0.01, 0.4)),
+      result('tenth', 0.8, 1),
+    ];
+    // 'tenth' is 11th by score but 10th after excluding the primary.
+    expect(findIconicCompanion(ranked, ['primary'])?.character.slug).toBe('tenth');
   });
 
   it('returns null when nothing in the top is well known', () => {

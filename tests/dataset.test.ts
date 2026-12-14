@@ -50,6 +50,10 @@ describe('characters', () => {
     expect(MATCHABLE_CHARACTERS.length).toBeLessThanOrEqual(160);
   });
   it('unique slugs', () => expect(slugs.size).toBe(CHARACTERS.length));
+  it('no two matchable characters share an identical vector', () => {
+    const keys = MATCHABLE_CHARACTERS.map((c) => c.vector.join(','));
+    expect(new Set(keys).size).toBe(keys.length);
+  });
   it('vector length + integer range', () => {
     for (const c of CHARACTERS) {
       expect(c.vector).toHaveLength(AXIS_COUNT);

@@ -18,6 +18,6 @@
     "types": ["vitest/globals", "node", "vite/client"],
     "outDir": "dist"
   },
-  "include": ["src", "tests", "scripts", "vite.config.ts"],
+  "include": ["src", "tests", "scripts", "vite.config.ts", "playwright.config.ts"],
   "exclude": ["node_modules", "dist"]
 }

@@ -3,14 +3,27 @@
  *
  * Builds a user vector in [-2, 2]^n, ranks matchable characters, and selects
  * the primary by familiarity among close matches.
- * Default `hybrid` score: 0.6 * Pearson correlation (normalised to 0..1)
- * + 0.4 * Euclidean similarity. `rankCharacters()` returns deterministic
+ * Default `hybrid` score: 0.8 * Pearson correlation (normalised to 0..1)
+ * + 0.2 * Euclidean similarity against a 1.5x de-attenuated user vector
+ * (Likert averaging shrinks user vectors toward 0; character archetypes are
+ * scored at full +-2 scale) + 0.25 * extremity prior (character norm as a
+ * fraction of the maximum), divided by the weight sum (1.25) so the score
+ * stays in [0, 1] without saturating ties at 1. The prior offsets the
+ * systematic penalty the magnitude terms place on extreme archetypes
+ * (heroes and villains scored with many +-2 traits), whose basins would
+ * otherwise be nearly unreachable. `rankCharacters()` returns deterministic
  * best-first order; `match()` moves the selected primary to the front.
  */
 import { MAX_SCORE } from './types';
 import type { Answer, AxisContribution, Character, MatchOutput, MatchResult, Metric, Question } from './types';
 
 export const FULL_RANGE = MAX_SCORE * 2; // width of [-2, 2]
+/** Hybrid metric: Pearson weight (Euclidean takes the remainder). */
+export const HYBRID_PEARSON_WEIGHT = 0.8;
+/** Hybrid metric: user-vector de-attenuation factor for the Euclidean term. */
+export const HYBRID_USER_STRETCH = 1.5;
+/** Hybrid metric: weight of the norm-proportional extremity prior. */
+export const HYBRID_EXTREMITY_WEIGHT = 0.25;
 /** Familiarity can only break matches within this similarity margin of the pool's top. */
 export const FAMILIARITY_MATCH_MARGIN = 0.02;
 
@@ -290,12 +303,21 @@ export function similarity(user: number[], character: number[], opts: ScoreOptio
       return centeredCosine(uw, cw, applyWeights(mean, w));
     }
     case 'hybrid': {
-      // 0.6 shape (Pearson, normalised to 0..1) + 0.4 magnitude (Euclidean).
+      // 0.8 shape (Pearson, normalised to 0..1) + 0.2 magnitude (Euclidean
+      // against the de-attenuated user vector) + extremity prior.
       // Do NOT use centered-cosine here: population centering made distinctive
       // characters unreachable (Aragorn 0.000%, Gandalf 0.005% in simulation).
       const pe = clamp((pearsonWeighted(u, c, w) + 1) / 2, 0, 1); // 0..1
-      const eu = clamp(1 - euclidean(uw, cw) / maxDist, 0, 1); // 0..1
-      return 0.6 * pe + 0.4 * eu;
+      const stretched = u.map((x) => clamp(x * HYBRID_USER_STRETCH, -MAX_SCORE, MAX_SCORE));
+      const eu = clamp(1 - euclidean(applyWeights(stretched, w), cw) / maxDist, 0, 1); // 0..1
+      const extremity = norm(c) / (Math.sqrt(dims) * FULL_RANGE);
+      const weightSum = HYBRID_PEARSON_WEIGHT + (1 - HYBRID_PEARSON_WEIGHT) + HYBRID_EXTREMITY_WEIGHT;
+      return clamp(
+        (HYBRID_PEARSON_WEIGHT * pe + (1 - HYBRID_PEARSON_WEIGHT) * eu + HYBRID_EXTREMITY_WEIGHT * extremity) /
+          weightSum,
+        0,
+        1,
+      );
     }
     default:
       throw new Error(`unknown metric: ${metric}`);
@@ -587,7 +609,7 @@ export function findShadowTwin(
 /**
  * Best-known character among the user's closest matches. This never affects
  * the primary: it is a second, familiar face for the result screen. Candidates
- * are the top `topN` by score, minus `excludeSlugs` (the primary and shadow).
+ * are the closest `topN` by score after removing `excludeSlugs` (the primary and shadow).
  * Highest fame wins; score then slug break ties. Returns null when the best
  * candidate is below `minFame`, so a deep-lore cast is not labelled "iconic".
  */
@@ -601,8 +623,8 @@ export function findIconicCompanion(
   const pool = ranked
     .slice()
     .sort((a, b) => (b.score !== a.score ? b.score - a.score : a.character.slug.localeCompare(b.character.slug)))
-    .slice(0, Math.max(0, topN))
-    .filter((r) => !excluded.has(r.character.slug));
+    .filter((r) => !excluded.has(r.character.slug))
+    .slice(0, Math.max(0, topN));
   let best: MatchResult | null = null;
   for (const r of pool) {
     if (!best) {

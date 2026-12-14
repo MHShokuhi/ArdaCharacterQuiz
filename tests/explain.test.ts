@@ -36,7 +36,7 @@ describe('explain', () => {
   it('explainMatch names shared poles in both languages', () => {
     const out = fullMatch(1);
     const shared = { axisId: 'mercy_vs_vengeance', user: 2, character: 2, alignment: 1, contribution: 1 };
-    const crafted = { ...out.primary, topReasons: [shared] };
+    const crafted = { ...out.primary, contributions: [shared], topReasons: [shared] };
     const ex = explainMatch(crafted, 3);
     expect(ex.en).toContain(axisName('mercy_vs_vengeance', 'en'));
     expect(ex.en).toContain('"Mercy"');
@@ -153,8 +153,20 @@ describe('explain', () => {
     const out = fullMatch(1);
     const shared = { axisId: 'mercy_vs_vengeance', user: 1, character: 1, alignment: 1, contribution: 0 };
     const conflict = { ...shared, axisId: 'craft_vs_preservation', character: -1, alignment: 0.5 };
-    const match = { ...out.primary, topReasons: [conflict, shared] };
+    const match = { ...out.primary, contributions: [conflict, shared], topReasons: [conflict, shared] };
     expect(sharedReasons(match, 3)).toEqual([shared]);
+  });
+  it('sharedReasons finds a shared axis ranked below the top three', () => {
+    const out = fullMatch(1);
+    const conflict = { axisId: 'craft_vs_preservation', user: 1, character: -1, alignment: 0.5, contribution: 0 };
+    const shared = { axisId: 'mercy_vs_vengeance', user: 1, character: 1, alignment: 1, contribution: 0 };
+    const match = {
+      ...out.primary,
+      contributions: [conflict, conflict, conflict, shared],
+      topReasons: [conflict, conflict, conflict],
+    };
+    expect(sharedReasons(match, 3)).toEqual([shared]);
+    expect(explainMatch(match, 3).en).not.toContain('no single axis lines up closely');
   });
   it('explainMatch rejects borderline alignment when poles conflict', () => {
     const out = fullMatch(1);

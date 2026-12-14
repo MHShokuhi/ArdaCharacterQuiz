@@ -25,6 +25,7 @@ Evidence path. The claims below are checkable; tests and CI check them. (Method 
 | Farsi correctness                     | `lang="fa"`, `dir="rtl"`, Vazirmatn OFL; i18n key parity; Farsi-presence; no emdash                                                                                                                     | `tests/i18n.test.ts`, `validate-data`                                                                                                 |
 | No emdash in our prose                | regex scan `[\u2014\u2013]` over strings                                                                                                                                                                | tests + `validate-data`                                                                                                               |
 | Shareable link round-trip             | `share.test.ts`; no server                                                                                                                                                                              | `npm test`                                                                                                                            |
+| Browser UI flows                      | intro -> quiz -> review -> result -> restart; review jump-to-question; incomplete-link resume; finish guard; clipboard fallback; language toggle/persistence; PNG card download                         | `npm run test:e2e` (Playwright, Chromium)                                                                                             |
 | Canvas card renders                   | `drawCard`; size map; shield; RTL; font load; PNG `toBlob`                                                                                                                                              | code review + manual browser check of `drawCard`; `tests/card.test.ts` covers font loading and text fitting; not pixel-snapshot in CI |
 | Canvas card text fitting              | `fitOneLine` one-line titles, min-font floor                                                                                                                                                            | `tests/card.test.ts`                                                                                                                  |
 | Zero compute                          | no runtime deps; no remote calls; static build                                                                                                                                                          | inspection + `npm run build`                                                                                                          |
@@ -41,11 +42,12 @@ Evidence path. The claims below are checkable; tests and CI check them. (Method 
 npm run typecheck
 npm run validate:data
 npm test
+npm run test:e2e   # Playwright; run `npx playwright install chromium` once
 npm run build
-npm run check   # all of the above
+npm run check      # typecheck + validate + test + lint + format + build (not e2e)
 ```
 
-CI runs `npm run check` on PRs and `pages.yml` before deploy. CI reads `VITE_SITE_URL` from the repository secret, falling back to `https://quiz.example.com`; local builds fall back to the same origin.
+CI runs `npm run check` on PRs and `pages.yml` before deploy. Local builds fall back to `https://quiz.example.com` when `VITE_SITE_URL` is unset; `pages.yml` and `release.yml` set `REQUIRE_SITE_URL=1`, so a publishing build fails without a real `VITE_SITE_URL` secret.
 
 ## Known limits
 

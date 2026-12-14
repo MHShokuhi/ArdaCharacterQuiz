@@ -31,10 +31,19 @@ export default defineConfig(({ mode }) => {
   // VITE_SITE_URL is optional locally: fall back to the project's published
   // origin so a plain `npm run build` never ships literal %VITE_SITE_URL%.
   // Publishing workflows set the real origin; production falls back to https://quiz.example.com.
-  const configured = (loadEnv(mode, process.cwd(), '').VITE_SITE_URL ?? '').trim();
+  const env = loadEnv(mode, process.cwd(), '');
+  // An explicit environment value wins over .env, so CI can force or clear it.
+  const configured = (process.env.VITE_SITE_URL ?? env.VITE_SITE_URL ?? '').trim();
   // An untouched .env.example copy still holds the placeholder; treat it as unset.
   const real = configured && !isPlaceholderSiteUrl(configured) ? configured : '';
   const site = normalizeSiteUrl(real || DEFAULT_SITE_URL);
+  // Publishing builds must not ship placeholder SEO. Local builds keep the fallback.
+  const requireSiteUrl = process.env.REQUIRE_SITE_URL === '1' || env.REQUIRE_SITE_URL === '1';
+  const host = new URL(site).hostname;
+  const placeholderHost = host.endsWith('.example') || host === 'example.com' || host.endsWith('.example.com');
+  if (requireSiteUrl && (!real || placeholderHost)) {
+    throw new Error(`VITE_SITE_URL must be the real published origin for this build (got '${configured || 'unset'}')`);
+  }
 
   return {
     base: './',

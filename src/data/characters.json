@@ -82,7 +82,7 @@
     "shadowTwin": "gandalf",
     "flawedTwin": true,
     "vector": [2, -1, 2, 2, -1, 2, -2, -1, -1, -2, 2, -2],
-    "fame": 1,
+    "fame": 0.95,
     "ardaUrl": "https://arda.ir/saruman/"
   },
   {
@@ -123,7 +123,7 @@
     "firstAge": false,
     "matchable": true,
     "vector": [-1, 0, 1, 2, 1, 2, 2, 1, 0, 2, -1, 2],
-    "fame": 0.95,
+    "fame": 0.75,
     "ardaUrl": "https://arda.ir/radagast/"
   },
   {
@@ -143,7 +143,7 @@
     "firstAge": true,
     "matchable": true,
     "vector": [0, 1, -1, 0, 1, 2, 2, 2, 0, 2, 0, 2],
-    "fame": 1,
+    "fame": 0.9,
     "ardaUrl": "https://arda.ir/melian/"
   },
   {
@@ -327,7 +327,7 @@
     "era": "first-age",
     "firstAge": true,
     "matchable": true,
-    "vector": [1, 2, 0, 0, 0, 0, -1, 2, 2, -1, -1, 1],
+    "vector": [1, 2, 0, 0, 0, 0, -1, 2, 2, -1, -1, 2],
     "fame": 0.55,
     "ardaUrl": "https://arda.ir/amrod/"
   },
@@ -347,7 +347,7 @@
     "era": "first-age",
     "firstAge": true,
     "matchable": true,
-    "vector": [1, 2, 0, 0, 0, 0, -1, 2, 2, -1, -1, 1],
+    "vector": [1, 2, 0, 0, 0, 0, 0, 2, 1, -1, -1, 1],
     "fame": 0.55,
     "ardaUrl": "https://arda.ir/amras/"
   },
@@ -553,7 +553,7 @@
     "firstAge": true,
     "matchable": true,
     "vector": [1, 1, 0, 0, 1, 2, 1, 2, 2, 1, -1, 0],
-    "fame": 0.84,
+    "fame": 0.9,
     "ardaUrl": "https://arda.ir/glorfindel/"
   },
   {
@@ -632,7 +632,7 @@
     "era": "first-age",
     "firstAge": true,
     "matchable": true,
-    "vector": [0, 1, 0, 0, 1, 0, 1, 2, 1, 1, 0, 0],
+    "vector": [0, 1, 0, 0, 1, 0, 1, 2, 1, 1, 1, 1],
     "fame": 0.55,
     "ardaUrl": "https://arda.ir/angrod/"
   },
@@ -652,7 +652,7 @@
     "era": "first-age",
     "firstAge": true,
     "matchable": true,
-    "vector": [0, 1, 0, 0, 1, 0, 1, 2, 1, 1, 0, 0],
+    "vector": [0, 2, 0, 0, 1, 0, 1, 2, 1, 1, 0, 0],
     "fame": 0.55,
     "ardaUrl": "https://arda.ir/aegnor/"
   },
@@ -752,7 +752,7 @@
     "era": "second-age",
     "firstAge": false,
     "matchable": true,
-    "vector": [1, 1, 0, 0, 1, 1, 1, 2, 2, 1, 0, 0],
+    "vector": [2, 1, 0, 0, 1, 1, 1, 2, 2, 1, 1, 0],
     "fame": 0.95,
     "ardaUrl": "https://arda.ir/gil-galad/"
   },
@@ -894,7 +894,7 @@
     "firstAge": true,
     "matchable": true,
     "vector": [0, 1, 0, 0, 1, 0, 2, 2, 2, 1, 0, 2],
-    "fame": 0.7,
+    "fame": 0.75,
     "ardaUrl": "https://arda.ir/huan/"
   },
   {
@@ -1099,7 +1099,7 @@
     "matchable": true,
     "flawedTwin": true,
     "vector": [1, 0, 1, 1, -1, 0, -2, -2, 0, -1, 1, -2],
-    "fame": 0.7,
+    "fame": 0.5,
     "ardaUrl": "https://arda.ir/encyclopediaofarda/"
   },
   {
@@ -1461,7 +1461,7 @@
     "era": "third-age",
     "firstAge": false,
     "matchable": true,
-    "vector": [1, 1, 0, 0, 2, 1, 2, 2, 2, 2, 0, 1],
+    "vector": [1, 1, 0, 0, 2, 2, 2, 2, 2, 2, 0, 1],
     "fame": 1,
     "ardaUrl": "https://arda.ir/aragorn-elessar/"
   },
@@ -1481,7 +1481,7 @@
     "era": "third-age",
     "firstAge": false,
     "matchable": true,
-    "vector": [-1, 1, 0, -1, 2, 0, 2, 2, 2, 2, -1, 1],
+    "vector": [-1, 1, 0, 1, 2, 1, 2, 2, 2, 2, -1, 0],
     "fame": 1,
     "ardaUrl": "https://arda.ir/encyclopediaofarda/"
   },
@@ -1562,7 +1562,7 @@
     "firstAge": false,
     "matchable": true,
     "vector": [0, 0, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1],
-    "fame": 1,
+    "fame": 0.9,
     "ardaUrl": "https://arda.ir/bilbo-baggins/"
   },
   {
@@ -1583,7 +1583,7 @@
     "matchable": true,
     "flawedTwin": true,
     "vector": [2, 1, -1, 2, -1, 0, -2, 0, -1, -2, 2, -1],
-    "fame": 1,
+    "fame": 0.8,
     "ardaUrl": "https://arda.ir/encyclopediaofarda/"
   },
   {
@@ -1603,7 +1603,7 @@
     "firstAge": false,
     "matchable": true,
     "vector": [0, 0, -1, 1, 1, 1, 2, 1, 1, 0, -1, 2],
-    "fame": 0.84,
+    "fame": 0.85,
     "ardaUrl": "https://arda.ir/tom-bombadil/"
   },
   {
@@ -1682,7 +1682,7 @@
     "era": "third-age",
     "firstAge": false,
     "matchable": true,
-    "vector": [0, 1, 0, 0, 1, 0, 1, 2, 2, 1, -1, 0],
+    "vector": [0, 1, 0, 0, 1, 0, 0, 2, 2, 1, -1, 0],
     "fame": 0.84,
     "ardaUrl": "https://arda.ir/elladan/"
   },
@@ -1702,7 +1702,7 @@
     "era": "third-age",
     "firstAge": false,
     "matchable": true,
-    "vector": [0, 1, 0, 0, 1, 0, 1, 2, 2, 1, -1, 0],
+    "vector": [0, 1, 0, 1, 1, 1, 1, 2, 2, 1, -1, 0],
     "fame": 0.84,
     "ardaUrl": "https://arda.ir/elrohir/"
   },
@@ -1903,7 +1903,7 @@
     "era": "third-age",
     "firstAge": false,
     "matchable": true,
-    "vector": [-1, 0, 0, -1, 0, 0, 1, 1, 1, 1, 0, -1],
+    "vector": [-1, 0, 0, -1, 0, 0, 1, 1, 2, 1, -1, -1],
     "fame": 0.95,
     "ardaUrl": "https://arda.ir/bifur/"
   },
@@ -1923,7 +1923,7 @@
     "era": "third-age",
     "firstAge": false,
     "matchable": true,
-    "vector": [-1, 0, 0, -1, 0, 0, 1, 1, 1, 1, 0, -1],
+    "vector": [-1, 0, 0, -1, 1, 0, 1, 1, 1, 1, 0, -1],
     "fame": 0.95,
     "ardaUrl": "https://arda.ir/bofur/"
   },
@@ -1964,7 +1964,7 @@
     "firstAge": false,
     "matchable": true,
     "vector": [1, 1, 0, 0, 1, 0, 1, 2, 1, 1, 0, -1],
-    "fame": 0.95,
+    "fame": 0.9,
     "ardaUrl": "https://arda.ir/fili/"
   },
   {
@@ -2023,8 +2023,8 @@
     "era": "third-age",
     "firstAge": false,
     "matchable": true,
-    "vector": [-1, 0, 0, -1, 0, 0, 1, 1, 1, 1, 0, -1],
-    "fame": 0.95,
+    "vector": [-1, 0, 0, -1, 0, 0, 1, 1, 1, 1, 1, -1],
+    "fame": 0.65,
     "ardaUrl": "https://arda.ir/nori/"
   },
   {
@@ -2793,7 +2793,7 @@
     "era": "third-age",
     "firstAge": false,
     "matchable": true,
-    "vector": [1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0],
+    "vector": [1, 1, 1, 0, 0, 2, 1, 1, 1, 1, 0, 0],
     "fame": 0.4,
     "ardaUrl": "https://arda.ir/alatar/"
   },
@@ -2813,7 +2813,7 @@
     "era": "third-age",
     "firstAge": false,
     "matchable": true,
-    "vector": [1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0],
+    "vector": [1, 1, 1, 0, 0, 1, 1, 1, 1, 1, -1, 0],
     "fame": 0.4,
     "ardaUrl": "https://arda.ir/pallando/"
   },
@@ -2835,7 +2835,7 @@
     "matchable": true,
     "vector": [1, 0, 0, 1, -2, 0, -2, 0, 1, -2, 0, -2],
     "flawedTwin": true,
-    "fame": 0.95,
+    "fame": 1,
     "ardaUrl": "https://arda.ir/durin%e2%80%99s-bane/"
   },
   {
@@ -2856,7 +2856,7 @@
     "matchable": true,
     "vector": [1, 0, 0, 0, -2, 0, -2, 1, 1, -2, 0, -1],
     "flawedTwin": true,
-    "fame": 0.6,
+    "fame": 0.7,
     "ardaUrl": "https://arda.ir/gothmog/"
   },
   {
@@ -2918,7 +2918,7 @@
     "firstAge": false,
     "matchable": true,
     "vector": [0, 1, -1, -1, 1, 1, 1, 2, 1, 1, 0, 0],
-    "fame": 0.55,
+    "fame": 0.6,
     "ardaUrl": "https://arda.ir/cirion/"
   },
   {

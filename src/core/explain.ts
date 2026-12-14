@@ -3,6 +3,7 @@
  * Reads per-axis contributions; names axes and poles shared by user and character.
  */
 import { AXES, axisById } from '../data/axes';
+import { topReasons } from './matching';
 import type { AxisContribution, MatchResult } from './types';
 
 export interface Bilingual {
@@ -39,7 +40,9 @@ export function isSharedDirection(r: AxisContribution): boolean {
 }
 
 export function sharedReasons(match: MatchResult, k = 3): AxisContribution[] {
-  return match.topReasons.filter(isSharedDirection).slice(0, k);
+  // Filter every contribution before taking the top k: a shared axis ranked
+  // below the top three must still be found, or the UI falsely says none lines up.
+  return topReasons(match.contributions.filter(isSharedDirection), k);
 }
 
 /** Build a human-readable explanation for a match. */

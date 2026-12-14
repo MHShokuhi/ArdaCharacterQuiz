@@ -26,9 +26,10 @@ jobs:
       - run: npm ci
       - uses: actions/configure-pages@v6
         id: pages
-      - run: npm run check # typecheck + validate + test + build
+      - run: npm run check # typecheck + validate + test + lint + format + build
         env:
-          VITE_SITE_URL: ${{ secrets.VITE_SITE_URL || 'https://quiz.example.com' }}
+          VITE_SITE_URL: ${{ secrets.VITE_SITE_URL }}
+          REQUIRE_SITE_URL: '1'
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

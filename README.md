@@ -14,7 +14,7 @@
 
 - **Vector matching, not branching.** Each answer is independent; nothing you choose hides later questions. You become a point in `[-2, 2]^12`.
 - **Twelve axes**, each bipolar: Ambition vs. Contentment; Oath-bound Fidelity vs. Adaptability; Craft/Creation vs. Preservation; Solitude vs. Fellowship; Hope (Estel) vs. Doom/Fatalism; Lore/Curiosity vs. Action; Mercy vs. Vengeance; Loyalty vs. Independence; Courage vs. Prudence; Humility vs. Pride; Guile vs. Candour; Nature vs. Stone and Forge. See `src/data/axes.json`.
-- **Matching engine.** Default metric is hybrid: 0.6 * Pearson correlation (normalised to 0..1) + 0.4 * Euclidean similarity. Similarity ranking is independent of fame; the primary is the best-known character within 0.02 of the raw top match, so familiarity can never cost more than two percentage points (except when an all-neutral profile uses the curated everyman pool). Selection is deterministic. `cosine`, `euclidean`, `centered-cosine`, and `pearson` are also available. See `src/core/matching.ts`.
+- **Matching engine.** Default metric is hybrid: 0.8 * Pearson correlation (normalised to 0..1) + 0.2 * Euclidean similarity against a de-attenuated (1.5x) user vector + 0.25 * extremity prior (character norm fraction), normalised by the 1.25 weight sum. The extremity prior offsets the penalty that magnitude terms place on extreme archetypes (heroes and villains scored with many +-2 traits), which would otherwise be nearly unreachable. Similarity ranking is independent of fame; the primary is the best-known character within 0.02 of the raw top match, so familiarity can never cost more than two percentage points (except when an all-neutral profile uses the curated everyman pool). Selection is deterministic. `cosine`, `euclidean`, `centered-cosine`, and `pearson` are also available. See `src/core/matching.ts`.
 - **Primary match.** Bounded familiarity tie-break over all 155 matchable characters; **shadow / flawed twin** (curated `shadowTwin`, with an algorithmic inversion fallback).
 - **Iconic companion.** Alongside your best match, the result shows the best-known character among your ten closest matches, so a familiar face is never buried by deep-lore near-ties.
 - **Dynamic explanation.** Bilingual (Farsi/English) breakdown of which axes you share, reading your actual scores.
@@ -35,7 +35,7 @@ npm run preview      # preview built site
 
 No runtime dependencies. Node 26 for building; repo `engines` accepts Node `^20.19.0 || ^22.13.0 || >=24`. The shipped site is plain HTML/CSS/JS. `.node-version` pins Node `26`.
 
-`VITE_SITE_URL` is optional locally. It sets the canonical/Open Graph origin; local builds fall back to `https://quiz.example.com`. Publishing workflows read `VITE_SITE_URL` from the repository secret, falling back to `https://quiz.example.com`; the GitHub Pages mirror at `https://quiz-dev.example.com` is not canonical. Published builds cannot ship placeholder SEO links.
+`VITE_SITE_URL` is optional locally. It sets the canonical/Open Graph origin; local builds fall back to `https://quiz.example.com`. Publishing workflows require `VITE_SITE_URL` from the repository secret and fail the build when it is unset or a placeholder; the GitHub Pages mirror at `https://quiz-dev.example.com` is not canonical. Published builds cannot ship placeholder SEO links.
 
 ## Build output
 
@@ -52,7 +52,9 @@ No runtime dependencies. Node 26 for building; repo `engines` accepts Node `^20.
 
 ## Testing
 
-`npm test` (Vitest). Coverage of the matching math, shadow and companion selection, First-Age primaries, determinism, edge cases, dataset integrity, share-link round-trip, i18n parity, explanation output, and canvas card text fitting. `docs/VERIFICATION.md` is the evidence path.
+`npm test` (Vitest). Coverage of the matching math, shadow and companion selection, First-Age primaries, determinism, edge cases, dataset integrity, share-link round-trip, i18n parity, explanation output, and canvas card text fitting.
+
+`npm run test:e2e` (Playwright, Chromium) drives the real UI: intro -> quiz -> review -> result -> restart, review jump-to-question, incomplete share-link resume, the finish guard, clipboard fallback, language toggle/persistence, and PNG card download. Install the browser once with `npx playwright install chromium`. `docs/VERIFICATION.md` is the evidence path.
 
 ## GitHub Actions
 

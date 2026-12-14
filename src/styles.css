@@ -277,6 +277,7 @@ a.btn {
 
 .quiz-nav {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 1rem;
   margin-top: 1.5rem;
@@ -308,6 +309,74 @@ a.btn {
 }
 .quiz-warning-dismiss:hover {
   color: var(--text);
+}
+
+/* pre-finish answer review */
+.review-title {
+  font-size: 1.7rem;
+}
+.review-hint {
+  color: var(--muted);
+  margin-top: 0;
+}
+.review-list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+.review-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  text-align: start;
+  color: var(--text);
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+.review-item:hover,
+.review-item:focus-visible {
+  border-color: var(--accent);
+}
+.review-num {
+  color: var(--accent-2);
+  font-weight: 700;
+  min-width: 2ch;
+}
+.review-q {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.review-a {
+  color: var(--muted);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+.review-edit {
+  color: var(--accent-2);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+.review-item.unanswered {
+  border-style: dashed;
+}
+.review-item.unanswered .review-a {
+  color: var(--neg);
+}
+@media (max-width: 600px) {
+  .review-item {
+    grid-template-columns: auto 1fr;
+  }
+  .review-a,
+  .review-edit {
+    grid-column: 2;
+  }
 }
 
 /* result */

@@ -37,6 +37,19 @@ jobs:
           path: dist
           if-no-files-found: error
 
+  e2e:
+    name: playwright e2e
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+
   lint:
     name: lint + format
     runs-on: ubuntu-latest
