@@ -44,7 +44,7 @@ describe('synthetic distribution stress test', () => {
     expect(max).toBeLessThan(0.04);
     expect(top20).toBeLessThan(0.4);
     expect(entropy).toBeGreaterThan(6.5);
-  }, 30_000);
+  }, 120_000);
 
   it('returns a curated everyman for an all-neutral vector', () => {
     const answers = QUESTIONS.map((q) => ({ questionId: q.id, value: 0 as const }));

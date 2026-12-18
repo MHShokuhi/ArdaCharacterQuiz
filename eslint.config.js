@@ -12,6 +12,11 @@ export default tseslint.config(
       '@typescript-eslint/no-explicit-any': 'warn',
     },
   },
+  // Browser app code
+  {
+    files: ['src/**/*.ts'],
+    languageOptions: { globals: { ...globals.browser } },
+  },
   // Node build scripts (.mjs)
   {
     files: ['scripts/**/*.mjs', '*.mjs', '**/*.config.js', '**/*.config.mjs'],

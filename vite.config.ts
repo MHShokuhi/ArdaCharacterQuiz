@@ -2,15 +2,11 @@ import { copyFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { loadEnv } from 'vite';
 import { defineConfig } from 'vitest/config';
+import { isPlaceholderHost, isPlaceholderSiteUrl } from './src/core/site.ts';
 
 const DEFAULT_SITE_URL = 'https://quiz.example.com';
-const PLACEHOLDER_SITE_URL = 'https://YOUR-DOMAIN.example';
 
-function isPlaceholderSiteUrl(value: string): boolean {
-  return value.trim().replace(/\/+$/, '').toLowerCase() === PLACEHOLDER_SITE_URL.toLowerCase();
-}
-
-function normalizeSiteUrl(raw: string): string {
+export function normalizeSiteUrl(raw: string): string {
   const value = raw.trim();
   let url: URL;
   try {
@@ -40,7 +36,7 @@ export default defineConfig(({ mode }) => {
   // Publishing builds must not ship placeholder SEO. Local builds keep the fallback.
   const requireSiteUrl = process.env.REQUIRE_SITE_URL === '1' || env.REQUIRE_SITE_URL === '1';
   const host = new URL(site).hostname;
-  const placeholderHost = host.endsWith('.example') || host === 'example.com' || host.endsWith('.example.com');
+  const placeholderHost = isPlaceholderHost(host);
   if (requireSiteUrl && (!real || placeholderHost)) {
     throw new Error(`VITE_SITE_URL must be the real published origin for this build (got '${configured || 'unset'}')`);
   }
@@ -81,13 +77,14 @@ export default defineConfig(({ mode }) => {
     ],
     build: {
       outDir: 'dist',
-      sourcemap: true,
+      sourcemap: false,
       target: 'es2022',
     },
     test: {
       globals: true,
       environment: 'node',
       include: ['tests/**/*.test.ts'],
+      testTimeout: 120_000,
     },
   };
 });

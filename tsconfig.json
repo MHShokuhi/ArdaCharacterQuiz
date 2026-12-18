@@ -16,7 +16,8 @@
     "isolatedModules": true,
     "useDefineForClassFields": true,
     "types": ["vitest/globals", "node", "vite/client"],
-    "outDir": "dist"
+    "allowImportingTsExtensions": true,
+    "noEmit": true
   },
   "include": ["src", "tests", "scripts", "vite.config.ts", "playwright.config.ts"],
   "exclude": ["node_modules", "dist"]

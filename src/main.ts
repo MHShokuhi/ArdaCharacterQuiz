@@ -11,6 +11,7 @@ import { explainMatch, explainShadow, sharedReasons, topUserTraits, poleFor, axi
 import { t, interpolate, type Lang } from './i18n';
 import { toFaDigits } from './i18n/numbers';
 import { buildShareUrl, readAnswersFromHash } from './core/share';
+import { isPlaceholderHost } from './core/site';
 import { renderCardPng, downloadBlob, drawCard, ensureCardFonts, type CardLang, type CardSize } from './canvas/card';
 import { html } from './security/html';
 
@@ -766,7 +767,7 @@ function shareHomeUrl(): string {
   const configured = (import.meta.env.VITE_SITE_URL ?? '').trim();
   try {
     const url = new URL(configured);
-    if (url.hostname && !url.hostname.endsWith('.example')) return url.toString().replace(/\/+$/, '');
+    if (url.hostname && !isPlaceholderHost(url.hostname)) return url.toString().replace(/\/+$/, '');
   } catch {
     // Unset or invalid env: use the directory the app is served from.
   }
