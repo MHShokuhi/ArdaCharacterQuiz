@@ -21,8 +21,9 @@
       "type": "image/png"
     }
   ],
+  "id": "./",
   "lang": "fa",
-  "name": "ArdaCharacterQuiz",
+  "name": "Arda Character Quiz",
   "scope": "./",
   "short_name": "ArdaQuiz",
   "start_url": "./",

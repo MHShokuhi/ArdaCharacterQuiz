@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Multi-axis Tolkien Legendarium personality engine: vector matching across 155 characters from The Hobbit, The Lord of the Rings, The Silmarillion, Unfinished Tales, Beren and Luthien, The Children of Hurin, and The Fall of Gondolin.",
   "type": "module",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "author": "Elwë",
   "engines": {
     "node": "^22.13.0 || ^24 || >=26"

@@ -55,9 +55,10 @@ export default defineConfig(({ mode }) => {
         name: 'copy-licenses',
         apply: 'build',
         closeBundle() {
-          const out = resolve(process.cwd(), 'dist');
-          copyFileSync(resolve(process.cwd(), 'LICENSE'), resolve(out, 'LICENSE'));
-          copyFileSync(resolve(process.cwd(), 'src/fonts/OFL.txt'), resolve(out, 'OFL.txt'));
+          const root = import.meta.dirname;
+          const out = resolve(root, 'dist');
+          copyFileSync(resolve(root, 'LICENSE'), resolve(out, 'LICENSE'));
+          copyFileSync(resolve(root, 'src/fonts/OFL.txt'), resolve(out, 'OFL.txt'));
         },
       },
       {

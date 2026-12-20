@@ -182,9 +182,9 @@ Average similarity loss from best match: 0.004
 - These are shares over synthetic answer patterns, not a claim about which characters real users resemble or prefer. The uniform sampler gives unusual and central profiles equal weight; people do not answer uniformly.
 - No character is structurally unreachable in this run: there are no identical-vector groups among matchable characters (the dataset test enforces this), so every character wins at least some synthetic profiles. The exact-profile test confirms 149 of 155 characters win when the answers reproduce their own vector (familiarity selection included).
 - The familiarity cap improves some well-known matches, but cannot make every famous character common without letting fame override a meaningful personality-score gap. Changing that responsibly would require evidence about actual responses or reviewing the character/question vectors, not simply widening the cap.
-- The average similarity loss from the raw top match is 0.003, below the 0.02 maximum. The primary is deterministic; identical answers always return the same character.
+- The average similarity loss from the raw top match is 0.004, below the 0.02 maximum. The primary is deterministic; identical answers always return the same character.
 
-Reproduce with:
+Reproduce with (the table above used 200,000 runs; `scripts/odds.ts` defaults to 100,000):
 
 ```bash
 npm run odds -- 200000

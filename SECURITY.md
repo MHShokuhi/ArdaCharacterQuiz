@@ -4,7 +4,7 @@ ArdaCharacterQuiz is fully static. No server, no backend, no API keys, no user d
 
 ## Reporting
 
-Report security issues privately to maintainers. Do not open a public issue for sensitive findings.
+Report security issues privately through GitHub's private security advisory (Security tab -> Report a vulnerability). Do not open a public issue for sensitive findings.
 
 ## Notes
 

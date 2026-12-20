@@ -1,12 +1,12 @@
 # Deploy
 
-Static output in `dist/`. No server, no compute, no runtime environment variables, no API keys. One build-time variable, `VITE_SITE_URL`, sets the published origin (canonical, Open Graph, robots, sitemap). It is optional for local builds (falls back to `https://quiz.example.com`). Publishing workflows read it from the `VITE_SITE_URL` repository secret, with `https://quiz.example.com` as the fallback. Production uses the real origin configured there. Free plans work.
+Static output in `dist/`. No server, no compute, no runtime environment variables, no API keys. One build-time variable, `VITE_SITE_URL`, sets the published origin (canonical, Open Graph, robots, sitemap). It is optional for local builds (falls back to `https://quiz.example.com`). Publishing workflows read it from the `VITE_SITE_URL` repository secret and fail the build when it is unset or a placeholder; only the CI workflow falls back to `https://quiz.example.com`. Production uses the real origin configured there. Free plans work.
 
 ## Build
 
 ```bash
 npm ci
-npm run check   # typecheck + validate dataset + test + build
+npm run check   # typecheck + validate dataset + test + lint + format check + build
 # or just:
 npm run build
 ```
@@ -18,7 +18,7 @@ npm run build
 1. Push to GitHub. Repo settings > Pages > Source: **GitHub Actions**.
 2. `.github/workflows/pages.yml` builds and deploys on `main`.
 3. Custom domain: `quiz-dev.example.com`. Original project URL: `https://<user>.github.io/<repo>/`. `base: './'` handles either root custom domains or project subpaths.
-4. The workflow reads `VITE_SITE_URL` from the repository secret, falling back to `https://quiz.example.com`. That value makes this mirror's generated canonical, Open Graph, robots, sitemap, and JSON-LD point to the production origin.
+4. The workflow reads `VITE_SITE_URL` from the repository secret and fails without it (publishing workflows have no fallback). That value makes this mirror's generated canonical, Open Graph, robots, sitemap, and JSON-LD point to the production origin.
 
 Required permissions are already in the workflow (`pages: write`, `id-token: write`).
 
@@ -37,7 +37,7 @@ No Cloudflare compute used.
 
 ## CI
 
-`.github/workflows/ci.yml`: typecheck, `validate:data`, test, build, lint, format check; uploads `dist` artifact. `docs/VERIFICATION.md`.
+`.github/workflows/ci.yml`: typecheck, `validate:data`, test, Playwright e2e, build, lint, format check; uploads `dist` artifact. `docs/VERIFICATION.md`.
 
 ## Build path
 

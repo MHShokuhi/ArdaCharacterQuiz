@@ -5,12 +5,35 @@ const footerLogo = new URL('./img/footer-logo.png', import.meta.url).href;
 import { AXES, AXIS_IDS } from './data/axes';
 import { CHARACTERS, MATCHABLE_CHARACTERS } from './data/characters';
 import { QUESTIONS, LIKERT } from './data/questions';
-import { FAMILIARITY_MATCH_MARGIN, findIconicCompanion, match } from './core/matching';
-import type { Answer, AnswerValue, MatchOutput } from './core/types';
-import { explainMatch, explainShadow, sharedReasons, topUserTraits, poleFor, axisName } from './core/explain';
+import { FAMILIARITY_MATCH_MARGIN, findIconicCompanion, match, rawTopMatch } from './core/matching';
+import type { Answer, MatchOutput } from './core/types';
+import {
+  explainMatch,
+  explainShadow,
+  sharedReasons,
+  topUserTraits,
+  poleFor,
+  axisName,
+  characterPoleLabel,
+} from './core/explain';
 import { t, interpolate, type Lang } from './i18n';
 import { toFaDigits } from './i18n/numbers';
 import { buildShareUrl, readAnswersFromHash } from './core/share';
+import {
+  allAnswered as isComplete,
+  answerQuestion,
+  backToQuiz,
+  createSession,
+  editQuestion,
+  nextStep,
+  openFromHash,
+  openReview as reviewScreen,
+  previousStep,
+  restart as restartSession,
+  startQuiz,
+  tryFinish as finishSession,
+  type SessionState,
+} from './core/session';
 import { isPlaceholderHost } from './core/site';
 import { renderCardPng, downloadBlob, drawCard, ensureCardFonts, type CardLang, type CardSize } from './canvas/card';
 import { html } from './security/html';
@@ -19,18 +42,33 @@ import { html } from './security/html';
 // state
 // ---------------------------------------------------------------------------
 
-type Screen = 'intro' | 'quiz' | 'review' | 'result';
-
+const initialLanguage = initialLang();
 const state = {
-  lang: initialLang(),
-  screen: 'intro' as Screen,
-  step: 0,
-  answers: new Map<string, AnswerValue>(),
+  lang: initialLanguage,
+  ...createSession(),
   output: null as MatchOutput | null,
-  cardLang: 'fa' as CardLang,
-  incompleteWarning: false,
+  cardLang: initialLanguage as CardLang,
 };
-state.cardLang = state.lang;
+
+const questionIds = QUESTIONS.map((q) => q.id);
+
+/** Session slice of the app state, for the pure state machine. */
+function sessionSnapshot(): SessionState {
+  return {
+    screen: state.screen,
+    step: state.step,
+    answers: state.answers,
+    incompleteWarning: state.incompleteWarning,
+  };
+}
+
+/** Write a transition result back into the app state. */
+function applySession(next: SessionState): void {
+  state.screen = next.screen;
+  state.step = next.step;
+  state.answers = next.answers;
+  state.incompleteWarning = next.incompleteWarning;
+}
 
 function initialLang(): Lang {
   const fromUrl = urlLang();
@@ -105,12 +143,15 @@ function renderHeader(): HTMLElement {
   header.appendChild(brand);
   const langBtn = el('button', 'lang-toggle');
   langBtn.type = 'button';
-  langBtn.setAttribute('aria-label', state.lang === 'fa' ? S().switchToEnglish : S().switchToFarsi);
-  langBtn.textContent = state.lang === 'fa' ? S().english : S().farsi;
+  const langTarget = state.lang === 'fa' ? S().english : S().farsi;
+  const langAction = state.lang === 'fa' ? S().switchToEnglish : S().switchToFarsi;
+  langBtn.textContent = langTarget;
+  // WCAG 2.5.3: the accessible name must contain the visible label.
+  langBtn.setAttribute('aria-label', `${langTarget} (${langAction})`);
   langBtn.addEventListener('click', () => {
     state.lang = state.lang === 'fa' ? 'en' : 'fa';
     safeSet('acq-lang', state.lang);
-    state.cardLang = state.lang;
+    clearToast();
     const url = new URL(location.href);
     url.searchParams.set('lang', state.lang);
     history.replaceState(null, '', url.toString());
@@ -123,15 +164,15 @@ function renderHeader(): HTMLElement {
 
 function renderFooter(): HTMLElement {
   const footer = el('footer', 'site-footer');
-  const fa = state.lang === 'fa';
-  footer.innerHTML = html` <p class="footer-note">${S().matchNote}</p>
+  const s = S();
+  footer.innerHTML = html` <p class="footer-note">${s.matchNote}</p>
     <p class="footer-meta">
-      ${S().appTitle} · ${numText(MATCHABLE_CHARACTERS.length)} ${fa ? 'شخصیت قابل تطبیق' : 'matchable characters'} ·
-      ${numText(AXES.length)} ${fa ? 'محور' : 'axes'} · MIT
+      ${s.appTitle} · ${numText(MATCHABLE_CHARACTERS.length)} ${s.matchableCharacters} · ${numText(AXES.length)}
+      ${s.axes} · MITNC-1.0
     </p>
     <div class="footer-center">
       <a class="arda-logo" href="https://arda.ir/" target="_blank" rel="noopener noreferrer"
-        ><img src="${footerLogo}" width="44" height="44" alt="${fa ? 'وب‌گاه آردا' : 'Arda.ir'}" loading="lazy"
+        ><img src="${footerLogo}" width="44" height="44" alt="${s.ardaSite}" loading="lazy"
       /></a>
     </div>`;
   return footer;
@@ -142,6 +183,11 @@ function numText(n: number | string): string {
   return state.lang === 'fa' ? toFaDigits(String(n)) : String(n);
 }
 
+/** Wrap in a bidi isolate so signed numbers keep their direction inside RTL text. */
+function isolate(text: string): string {
+  return `\u2068${text}\u2069`;
+}
+
 // ---------------------------------------------------------------------------
 // screens
 // ---------------------------------------------------------------------------
@@ -150,14 +196,15 @@ function renderIntro(): HTMLElement {
   const sec = el('section', 'intro card');
   sec.innerHTML = html` <h1>${S().appTitle}</h1>
     <p class="subtitle">${S().appSubtitle}</p>
-    <p class="lead">${interpolate(S().intro, { count: numText(MATCHABLE_CHARACTERS.length) })}</p>
+    <p class="lead">
+      ${interpolate(S().intro, { count: numText(MATCHABLE_CHARACTERS.length), axes: numText(AXES.length) })}
+    </p>
     <p class="privacy">${S().introPrivacy}</p>`;
   const start = el('button', 'btn btn-primary');
   start.type = 'button';
   start.textContent = S().start;
   start.addEventListener('click', () => {
-    state.screen = 'quiz';
-    state.step = 0;
+    applySession(startQuiz(sessionSnapshot()));
     render();
     focusQuestion();
   });
@@ -167,22 +214,25 @@ function renderIntro(): HTMLElement {
 
 function renderQuiz(): HTMLElement {
   const sec = el('section', 'quiz card');
+  const h1 = el('h1', 'visually-hidden');
+  h1.textContent = S().appTitle;
+  sec.appendChild(h1);
   const total = QUESTIONS.length;
   const q = QUESTIONS[state.step]!;
   const selected = state.answers.get(q.id);
 
   const progressWrap = el('div', 'progress-wrap');
   const pct = Math.round(((state.step + 1) / total) * 100);
-  progressWrap.innerHTML = html` <div class="progress-label" id="quiz-progress-label">
-      ${numText(interpolate(S().progress, { n: state.step + 1, total }))}
-    </div>
+  const progressText = numText(interpolate(S().progress, { n: state.step + 1, total }));
+  progressWrap.innerHTML = html` <div class="progress-label" id="quiz-progress-label">${progressText}</div>
     <div
       class="progress"
       role="progressbar"
       aria-labelledby="quiz-progress-label"
-      aria-valuemin="0"
+      aria-valuemin="1"
       aria-valuemax="${total}"
       aria-valuenow="${state.step + 1}"
+      aria-valuetext="${progressText}"
     >
       <div class="progress-bar"></div>
     </div>`;
@@ -206,11 +256,10 @@ function renderQuiz(): HTMLElement {
     input.value = String(opt.value);
     input.checked = selected === opt.value;
     input.addEventListener('change', () => {
-      state.answers.set(q.id, opt.value);
+      applySession(answerQuestion(sessionSnapshot(), q.id, opt.value, questionIds));
       scale.querySelectorAll('.likert-option').forEach((optEl) => optEl.classList.remove('selected'));
       label.classList.add('selected');
-      if (allAnswered()) {
-        state.incompleteWarning = false;
+      if (isComplete(sessionSnapshot(), questionIds)) {
         document.querySelector('.quiz-warning')?.remove();
         const nextBtn = document.getElementById('quiz-next');
         if (nextBtn) nextBtn.textContent = S().finish;
@@ -233,7 +282,7 @@ function renderQuiz(): HTMLElement {
   back.disabled = state.step === 0;
   back.addEventListener('click', () => {
     if (state.step > 0) {
-      state.step--;
+      applySession(previousStep(sessionSnapshot()));
       render();
       const backBtn = document.getElementById('quiz-back') as HTMLButtonElement | null;
       if (backBtn && !backBtn.disabled) backBtn.focus();
@@ -250,25 +299,31 @@ function renderQuiz(): HTMLElement {
   nav.appendChild(review);
 
   const isLast = state.step === total - 1;
-  const complete = allAnswered();
+  const complete = isComplete(sessionSnapshot(), questionIds);
   const next = el('button', 'btn btn-primary');
   next.type = 'button';
   next.id = 'quiz-next';
   next.textContent = isLast || complete ? S().finish : S().next;
   next.addEventListener('click', () => {
-    if (isLast || allAnswered()) {
-      if (allAnswered()) openReview();
-      else tryFinish();
-      return;
-    }
-    if (!state.answers.has(q.id)) {
+    const outcome = nextStep(sessionSnapshot(), questionIds);
+    applySession(outcome.state);
+    if (outcome.kind === 'blocked') {
       toast(S().answerThisQuestion);
       return;
     }
-    state.step++;
+    if (outcome.kind === 'review') {
+      openReview();
+      return;
+    }
+    if (outcome.kind === 'warn') {
+      render();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      focusQuestion();
+      return;
+    }
     render();
     focusQuestion();
-    window.scrollTo({ top: 0 });
+    window.scrollTo({ top: 0, behavior: 'instant' });
   });
   nav.appendChild(next);
   sec.appendChild(nav);
@@ -294,10 +349,10 @@ function renderQuiz(): HTMLElement {
 }
 
 function openReview(): void {
-  state.screen = 'review';
+  applySession(reviewScreen(sessionSnapshot()));
   render();
   document.querySelector<HTMLElement>('.review-title')?.focus({ preventScroll: true });
-  window.scrollTo({ top: 0 });
+  window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 function renderReview(): HTMLElement {
@@ -321,7 +376,6 @@ function renderReview(): HTMLElement {
     const value = state.answers.get(q.id);
     const item = el('button', 'review-item' + (value === undefined ? ' unanswered' : ''));
     item.type = 'button';
-    item.dataset.index = String(i);
 
     const num = el('span', 'review-num');
     num.textContent = numText(i + 1);
@@ -336,11 +390,10 @@ function renderReview(): HTMLElement {
 
     item.append(num, text, answer, edit);
     item.addEventListener('click', () => {
-      state.step = i;
-      state.screen = 'quiz';
+      applySession(editQuestion(sessionSnapshot(), i));
       render();
       focusQuestion();
-      window.scrollTo({ top: 0 });
+      window.scrollTo({ top: 0, behavior: 'instant' });
     });
     list.appendChild(item);
   });
@@ -351,7 +404,7 @@ function renderReview(): HTMLElement {
   back.type = 'button';
   back.textContent = s.reviewBack;
   back.addEventListener('click', () => {
-    state.screen = 'quiz';
+    applySession(backToQuiz(sessionSnapshot()));
     render();
     focusQuestion();
   });
@@ -364,10 +417,6 @@ function renderReview(): HTMLElement {
   return sec;
 }
 
-function allAnswered(): boolean {
-  return QUESTIONS.every((q) => state.answers.has(q.id));
-}
-
 /** Focus the selected radio, else the first radio, on the current question. */
 function focusQuestion(): void {
   (
@@ -377,25 +426,21 @@ function focusQuestion(): void {
 }
 
 function tryFinish(): void {
-  const firstUnanswered = QUESTIONS.findIndex((q) => !state.answers.has(q.id));
-  if (firstUnanswered !== -1) {
-    state.incompleteWarning = true;
-    toast(S().mustAnswerAll);
-    state.step = firstUnanswered;
+  const outcome = finishSession(sessionSnapshot(), questionIds);
+  applySession(outcome.state);
+  if (outcome.kind === 'warn') {
     render();
-    window.scrollTo({ top: 0 });
+    window.scrollTo({ top: 0, behavior: 'instant' });
     focusQuestion();
     return;
   }
-  state.incompleteWarning = false;
   const hadAnswerHash = /(?:^|[#&])a=/.test(location.hash);
   computeResult();
-  state.screen = 'result';
   render();
   // Keep the address bar in sync when the quiz was opened from a share link;
   // otherwise a refresh restores the old partial answers.
   if (hadAnswerHash) history.replaceState(null, '', currentShareUrl());
-  window.scrollTo({ top: 0 });
+  window.scrollTo({ top: 0, behavior: 'instant' });
   document.querySelector<HTMLElement>('.result-title')?.focus({ preventScroll: true });
 }
 
@@ -420,12 +465,7 @@ function renderResult(): HTMLElement {
 
   // primary
   sec.appendChild(matchCard(out.primary, s.primaryMatch, true));
-  const rawTop = out.ranked.reduce((best, result) =>
-    result.similarity > best.similarity ||
-    (result.similarity === best.similarity && result.character.slug < best.character.slug)
-      ? result
-      : best,
-  );
+  const rawTop = rawTopMatch(out.ranked);
   // The all-neutral everyman pool can sit further than the margin below the
   // raw top; the familiarity note would then be false. Only show it inside the cap.
   const familiarityGap = rawTop.similarity - out.primary.similarity;
@@ -512,11 +552,8 @@ function renderResult(): HTMLElement {
   restart.type = 'button';
   restart.textContent = s.restart;
   restart.addEventListener('click', () => {
-    state.answers.clear();
-    state.step = 0;
-    state.screen = 'intro';
+    applySession(restartSession());
     state.output = null;
-    state.incompleteWarning = false;
     const url = new URL(location.href.split('#')[0]!);
     url.searchParams.set('lang', state.lang);
     history.replaceState(null, '', url.toString());
@@ -529,7 +566,7 @@ function renderResult(): HTMLElement {
   return sec;
 }
 
-function matchCard(m: NonNullable<MatchOutput['primary']>, label: string, primary: boolean): HTMLElement {
+function matchCard(m: MatchOutput['primary'], label: string, primary: boolean): HTMLElement {
   const s = S();
   const card = el('article', 'card match' + (primary ? ' match-primary' : ''));
   const c = m.character;
@@ -593,6 +630,8 @@ function renderBreakdown(out: MatchOutput): HTMLElement {
   wrap.appendChild(h);
   const list = el('div', 'axis-list');
   const primary = out.primary.character.vector;
+  const youLabel = s.you;
+  const characterLabel = s.character;
   out.userVector.forEach((u, i) => {
     const axis = AXES[i]!;
     const c = primary[i] ?? 0;
@@ -600,12 +639,8 @@ function renderBreakdown(out: MatchOutput): HTMLElement {
     const name = el('div', 'axis-name');
     name.textContent = state.lang === 'fa' ? axis.nameFa : axis.nameEn;
     const bars = el('div', 'axis-bars');
-    const youLabel = state.lang === 'fa' ? 'شما' : 'You';
-    const characterLabel = state.lang === 'fa' ? 'شخصیت' : 'Character';
     const userBar = makeBar(u, 'user', u >= 0);
-    userBar.setAttribute('aria-label', `${name.textContent}: ${youLabel}`);
     const characterBar = makeBar(c, 'char', c >= 0);
-    characterBar.setAttribute('aria-label', `${name.textContent}: ${characterLabel}`);
     bars.appendChild(userBar);
     bars.appendChild(characterBar);
     const poles = el('div', 'axis-poles');
@@ -613,7 +648,7 @@ function renderBreakdown(out: MatchOutput): HTMLElement {
     const pos = state.lang === 'fa' ? axis.positiveFa : axis.positiveEn;
     poles.innerHTML = html`<span>${neg}</span><span>${pos}</span>`;
     const numbers = el('div', 'axis-numbers');
-    numbers.textContent = `${youLabel} ${numText(u)} · ${characterLabel} ${numText(c)}`;
+    numbers.textContent = `${youLabel} ${isolate(numText(u))} · ${characterLabel} ${isolate(numText(c))}`;
     row.appendChild(name);
     row.appendChild(bars);
     row.appendChild(poles);
@@ -622,8 +657,8 @@ function renderBreakdown(out: MatchOutput): HTMLElement {
   });
   wrap.appendChild(list);
   const legend = el('p', 'axis-legend');
-  legend.innerHTML = html`<span class="dot user"></span> ${state.lang === 'fa' ? 'شما' : 'You'} ·
-    <span class="dot char"></span> ${state.lang === 'fa' ? 'شخصیت' : 'Character'}`;
+  legend.innerHTML = html`<span class="dot user"></span> ${youLabel} ·
+    <span class="dot char"></span> ${characterLabel}`;
   wrap.appendChild(legend);
   return wrap;
 }
@@ -632,11 +667,8 @@ function makeBar(value: number, kind: string, positive: boolean): HTMLElement {
   const bar = el('div', `bar ${kind} ${positive ? 'pos' : 'neg'}`);
   const pct = Math.min(50, (Math.abs(value) / 2) * 50);
   bar.style.setProperty('--w', `${pct}%`);
-  bar.setAttribute('role', 'meter');
-  bar.setAttribute('aria-valuemin', '-2');
-  bar.setAttribute('aria-valuemax', '2');
-  bar.setAttribute('aria-valuenow', String(value));
-  bar.setAttribute('aria-valuetext', String(value));
+  // Decorative: the numeric line below each row conveys the same values.
+  bar.setAttribute('aria-hidden', 'true');
   return bar;
 }
 
@@ -667,15 +699,22 @@ function renderShare(out: MatchOutput): HTMLElement {
   linkInput.setAttribute('aria-label', s.shareLink);
   linkInput.hidden = true;
   copyBtn.addEventListener('click', async () => {
-    const url = currentShareUrl();
+    if (copyBtn.disabled) return;
+    copyBtn.disabled = true;
     try {
-      await navigator.clipboard.writeText(url);
-      toast(s.shareLinkCopied);
-    } catch {
-      linkInput.value = url;
-      linkInput.hidden = false;
-      linkInput.focus();
-      linkInput.select();
+      const url = currentShareUrl();
+      try {
+        await navigator.clipboard.writeText(url);
+        toast(s.shareLinkCopied);
+      } catch {
+        linkInput.value = url;
+        linkInput.hidden = false;
+        linkInput.focus();
+        linkInput.select();
+        toast(s.copyManually);
+      }
+    } finally {
+      copyBtn.disabled = false;
     }
   });
   linkRow.appendChild(copyBtn);
@@ -691,7 +730,7 @@ function renderShare(out: MatchOutput): HTMLElement {
   preview.width = 1200;
   preview.height = 630;
   preview.setAttribute('role', 'img');
-  preview.setAttribute('aria-label', s.downloadCard);
+  preview.setAttribute('aria-label', s.cardPreview);
 
   // card language toggle
   const langRow = el('div', 'share-row');
@@ -721,11 +760,27 @@ function renderShare(out: MatchOutput): HTMLElement {
   const dlBtn = el('button', 'btn btn-primary');
   dlBtn.type = 'button';
   dlBtn.textContent = s.downloadCard;
-  dlBtn.addEventListener('click', () => void downloadCard(out, 'og'));
+  dlBtn.addEventListener('click', async () => {
+    if (dlBtn.disabled) return;
+    dlBtn.disabled = true;
+    try {
+      await downloadCard(out, 'og');
+    } finally {
+      dlBtn.disabled = false;
+    }
+  });
   const storyBtn = el('button', 'btn');
   storyBtn.type = 'button';
   storyBtn.textContent = s.downloadCardStory;
-  storyBtn.addEventListener('click', () => void downloadCard(out, 'story'));
+  storyBtn.addEventListener('click', async () => {
+    if (storyBtn.disabled) return;
+    storyBtn.disabled = true;
+    try {
+      await downloadCard(out, 'story');
+    } finally {
+      storyBtn.disabled = false;
+    }
+  });
   dl.appendChild(dlBtn);
   dl.appendChild(storyBtn);
   wrap.appendChild(dl);
@@ -734,6 +789,12 @@ function renderShare(out: MatchOutput): HTMLElement {
   const social = el('div', 'share-row');
   const shareText = shareLine(out);
   const shareUrl = shareHomeUrl();
+  let sharing = false;
+  const shareBusy = (): boolean => {
+    if (sharing) return true;
+    sharing = true;
+    return false;
+  };
   const tg = el('a', 'btn');
   tg.textContent = s.shareTelegram;
   tg.href = `https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`;
@@ -741,7 +802,10 @@ function renderShare(out: MatchOutput): HTMLElement {
   tg.rel = 'noopener noreferrer';
   tg.addEventListener('click', (event) => {
     event.preventDefault();
-    void shareSocial(out, tg.href);
+    if (shareBusy()) return;
+    void shareSocial(out, tg.href).finally(() => {
+      sharing = false;
+    });
   });
   const x = el('a', 'btn');
   x.textContent = s.shareX;
@@ -750,7 +814,10 @@ function renderShare(out: MatchOutput): HTMLElement {
   x.rel = 'noopener noreferrer';
   x.addEventListener('click', (event) => {
     event.preventDefault();
-    void shareSocial(out, x.href);
+    if (shareBusy()) return;
+    void shareSocial(out, x.href).finally(() => {
+      sharing = false;
+    });
   });
   social.appendChild(tg);
   social.appendChild(x);
@@ -777,9 +844,7 @@ function shareHomeUrl(): string {
 function shareLine(out: MatchOutput): string {
   const c = out.primary.character;
   const name = state.lang === 'fa' ? c.name.fa : c.name.en;
-  return state.lang === 'fa'
-    ? `من ${name} هستم! شما کدام شخصیت رشته‌افسانه‌ی تالکین هستید؟`
-    : `I am ${name}! Which Tolkien Legendarium character are you?`;
+  return interpolate(S().shareLine, { name });
 }
 
 async function shareSocial(out: MatchOutput, fallbackUrl: string): Promise<void> {
@@ -824,7 +889,7 @@ function cardStrings(): {
 
 function cardData(out: MatchOutput): Parameters<typeof renderCardPng>[0] {
   const c = out.primary.character;
-  const top = sharedReasons(out.primary, 3).map((r) => r.axisId);
+  const top = sharedReasons(out.primary, 3).map((r) => characterPoleLabel(c, r.axisId, state.cardLang));
   return {
     character: c,
     topTraits: top,
@@ -863,7 +928,7 @@ async function downloadCard(out: MatchOutput, size: CardSize): Promise<void> {
     downloadBlob(blob, `arda-${c.slug}-${size}.png`);
   } catch (err) {
     console.error(err);
-    toast(S().canvasFallback);
+    toast(S().downloadFailed);
   }
 }
 
@@ -874,7 +939,7 @@ async function downloadCard(out: MatchOutput, size: CardSize): Promise<void> {
 /** Similarity percent; wrap in LTR isolate so % sits right of the number in Farsi (RTL). */
 function fmtSimPct(pct: number, fa: boolean): string {
   const digits = fa ? toFaDigits(String(pct)) : String(pct);
-  return '\u2066' + digits + '%' + '\u2069';
+  return isolate(digits + '%');
 }
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, className?: string): HTMLElementTagNameMap[K] {
@@ -884,6 +949,14 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, className?: string): 
 }
 
 let toastTimer: number | undefined;
+
+function clearToast(): void {
+  const toastEl = document.getElementById('toast');
+  if (toastEl) toastEl.classList.remove('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = undefined;
+}
+
 function toast(msg: string): void {
   let toastEl = document.getElementById('toast');
   if (!toastEl) {
@@ -896,7 +969,9 @@ function toast(msg: string): void {
   toastEl.textContent = msg;
   toastEl.classList.add('show');
   if (toastTimer) clearTimeout(toastTimer);
-  toastTimer = window.setTimeout(() => toastEl.classList.remove('show'), 2200);
+  // Long messages (especially Farsi) need longer than a fixed 2.2s.
+  const ms = Math.min(8000, Math.max(2200, msg.length * 50));
+  toastTimer = window.setTimeout(() => toastEl.classList.remove('show'), ms);
 }
 
 // ---------------------------------------------------------------------------
@@ -907,23 +982,11 @@ function init(): void {
   // shareable link: #a=...
   const known = new Set(QUESTIONS.map((q) => q.id));
   const hashAnswers = readAnswersFromHash(location.hash).filter((a) => known.has(a.questionId));
-  let incompleteLink = false;
-  if (hashAnswers.length > 0) {
-    const byId = new Map<string, AnswerValue>(hashAnswers.map((a) => [a.questionId, a.value]));
-    state.answers = new Map(byId);
-    if (byId.size === QUESTIONS.length) {
-      // Complete link: every question answered, so the result is meaningful.
-      const answers: Answer[] = [...byId.entries()].map(([questionId, value]) => ({ questionId, value }));
-      state.output = match({ answers, questions: QUESTIONS, axisIds: AXIS_IDS, characters: CHARACTERS });
-      state.screen = 'result';
-    } else {
-      incompleteLink = true;
-      state.screen = 'quiz';
-      state.step = QUESTIONS.findIndex((q) => !byId.has(q.id));
-    }
-  }
+  const outcome = openFromHash(sessionSnapshot(), hashAnswers, questionIds);
+  applySession(outcome.state);
+  if (outcome.kind === 'result') computeResult();
   render();
-  if (incompleteLink) toast(S().incompleteShareLink);
+  if (outcome.kind === 'resume') toast(S().incompleteShareLink);
 }
 
 init();

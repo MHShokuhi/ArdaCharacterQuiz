@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { ensureCardFonts, fitOneLine, wrapTextAt } from '../src/canvas/card';
+import { ensureCardFonts, fitOneLine, layoutCard, wrapTextAt, type CardData } from '../src/canvas/card';
+import type { Character } from '../src/core/types';
 
 /** Minimal mock 2D context: width = text length * px * 0.5. */
 function mockCtx() {
@@ -69,5 +70,59 @@ describe('wrapTextAt', () => {
       ctx.font = '700 40px sans-serif';
       expect(ctx.measureText(line).width).toBeLessThanOrEqual(100);
     }
+  });
+});
+
+/** Deterministic card fixture; only the fields the layout reads matter. */
+function cardData(title = 'The Tall'): CardData {
+  const character = {
+    slug: 'test-hero',
+    name: { fa: 'قهرمان آزمون', en: 'Test Hero' },
+    title: { fa: '', en: title },
+    houseColors: ['#1b3a5c', '#2bb673'],
+    crest: 'star',
+    vector: new Array(12).fill(0),
+  } as unknown as Character;
+  return {
+    character,
+    topTraits: ['Courage', 'Mercy', 'Lore'],
+    similarity: 0.42,
+    strings: {
+      whichCharacter: 'Which Tolkien Legendarium character are you?',
+      cardTopTraits: 'Your matching traits',
+      cardSite: 'Arda Character Quiz',
+      cardCta: 'Find your character match',
+      similarityLabel: 'Similarity',
+    },
+    fontFamily: 'sans-serif',
+  };
+}
+
+describe('layoutCard', () => {
+  for (const size of ['og', 'story'] as const) {
+    it(`${size}: blocks are ordered, non-negative, and the stack is clipped above traits`, () => {
+      const layout = layoutCard(mockCtx(), cardData(), size, 'en');
+      expect(layout.blocks.length).toBeGreaterThan(0);
+      layout.blocks.forEach((b, i) => {
+        expect(b.height).toBeGreaterThanOrEqual(0);
+        if (i > 0) expect(b.y).toBeGreaterThan(layout.blocks[i - 1]!.y);
+      });
+      expect(layout.traitsY).toBeGreaterThanOrEqual(layout.bodyTop);
+      // the clip rectangle may never reach into the pinned traits block
+      expect(layout.stackClip.y + layout.stackClip.h).toBeLessThanOrEqual(layout.traitsY);
+    });
+
+    it(`${size}: nothing enters the reserved footer band`, () => {
+      const layout = layoutCard(mockCtx(), cardData(), size, 'en');
+      expect(layout.traitsY + layout.traits.height).toBeLessThanOrEqual(layout.footerTop);
+      for (const line of layout.footer) expect(line.y).toBeGreaterThanOrEqual(layout.footerTop);
+    });
+  }
+
+  it('story: the title block ends above the traits block', () => {
+    const layout = layoutCard(mockCtx(), cardData(), 'story', 'en');
+    const title = layout.blocks.find((b) => b.kind === 'title');
+    expect(title).toBeDefined();
+    expect(title!.y + title!.height).toBeLessThanOrEqual(layout.traitsY);
   });
 });

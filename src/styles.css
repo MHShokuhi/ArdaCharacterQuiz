@@ -29,9 +29,9 @@
   --muted: #a3bda9;
 
   --line: #2a4335;
+  --line-control: #5a7f68;
   --accent: #2bb673;
   --accent-2: #5ce08a;
-  --pos: #4caf7d;
   --neg: #d9776e;
   --user-color: #2bb673;
   --char-color: #e0b44f;
@@ -92,7 +92,8 @@ button {
 #app {
   max-width: 880px;
   margin: 0 auto;
-  padding: 1.5rem 1.25rem 4rem;
+  padding: calc(1.5rem + env(safe-area-inset-top)) calc(1.25rem + env(safe-area-inset-right))
+    calc(4rem + env(safe-area-inset-bottom)) calc(1.25rem + env(safe-area-inset-left));
 }
 
 .skip-link {
@@ -108,6 +109,18 @@ button {
   padding: 0.5rem 1rem;
   border-radius: 8px;
   z-index: 100;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* header */
@@ -133,7 +146,7 @@ button {
 .lang-toggle {
   background: var(--panel);
   color: var(--text);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-control);
   border-radius: 999px;
   padding: 0.4rem 0.9rem;
   cursor: pointer;
@@ -175,7 +188,7 @@ button {
 /* buttons */
 .btn {
   appearance: none;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-control);
   background: var(--panel-2);
   color: var(--text);
   padding: 0.65rem 1.1rem;
@@ -253,7 +266,7 @@ a.btn {
   align-items: center;
   gap: 0.7rem;
   padding: 0.7rem 0.9rem;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-control);
   border-radius: 10px;
   cursor: pointer;
   background: var(--panel-2);
@@ -306,6 +319,11 @@ a.btn {
   line-height: 1;
   cursor: pointer;
   padding: 0.2rem 0.4rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
 }
 .quiz-warning-dismiss:hover {
   color: var(--text);
@@ -334,7 +352,7 @@ a.btn {
   text-align: start;
   color: var(--text);
   background: var(--panel-2);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-control);
   border-radius: 10px;
   cursor: pointer;
   font-size: 0.95rem;
@@ -440,13 +458,7 @@ a.btn {
   padding-top: 0.6rem;
   opacity: 0.92;
 }
-.shadow-note {
-  color: var(--muted);
-  font-size: 0.9rem;
-  border-top: 1px dashed var(--line);
-  margin-top: 1rem;
-  padding-top: 0.75rem;
-}
+.shadow-note,
 .iconic-note {
   color: var(--muted);
   font-size: 0.9rem;
@@ -624,7 +636,7 @@ a.btn {
   flex: 1 1 100%;
   background: var(--panel-2);
   color: var(--text);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-control);
   border-radius: 8px;
   padding: 0.5rem 0.7rem;
   font-family: inherit;
@@ -640,7 +652,7 @@ a.btn {
 .share-label select {
   background: var(--panel-2);
   color: var(--text);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-control);
   border-radius: 8px;
   padding: 0.4rem;
   font-family: inherit;

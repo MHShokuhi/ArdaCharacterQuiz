@@ -12,3 +12,5 @@ test-results/
 !.env.example
 public/robots.txt
 public/sitemap.xml
+.opencode
+AGENTS.md

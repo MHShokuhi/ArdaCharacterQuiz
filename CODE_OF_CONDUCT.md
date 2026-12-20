@@ -14,4 +14,4 @@ Issues, PRs, discussions, and any project space.
 
 ## Enforcement
 
-Maintainers may edit/remove contributions and ban repeat offenders. Report concerns privately to maintainers.
+Maintainers may edit/remove contributions and ban repeat offenders. Report concerns privately to a maintainer; for sensitive reports use GitHub's private security advisory (Security tab).

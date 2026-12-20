@@ -13,6 +13,7 @@ src/core/      pure, tested logic. No DOM, no I/O.
   explain.ts   bilingual dynamic explanations
   share.ts     base64url shareable answer links (no server)
   prose.ts     shared prose rule (banned dash)
+  site.ts      site-URL normalisation + placeholder-host detection
 src/data/      content. No logic.
   axes.ts      axis exports (imports axes.json)
   axes.json    axis definitions (source of truth)
@@ -20,7 +21,9 @@ src/data/      content. No logic.
   characters.ts  typed re-export of the character dataset
   questions.ts 48 non-branching 5-point questions (4 per axis, balanced 2+ / 2-)
 src/canvas/    HTML5 canvas shareable card (PNG; OG + story; RTL; heraldry)
+src/security/  escaped HTML templating (Trusted Types aware)
 src/i18n/      fa + en; parity-tested
+src/fonts/     self-hosted Vazirmatn (SIL OFL)
 src/img/       favicon + footer logo
 src/main.ts    static SPA wiring (no framework)
 src/styles.css RTL professional styling
@@ -29,7 +32,7 @@ scripts/odds.ts  Monte Carlo odds simulation; prints the table used in docs/FAIR
 scripts/mulberry32.ts  deterministic PRNG for the odds simulation and fairness test
 scripts/gen-og.mjs  generates the Open Graph image (public/og-image.png) at build
 scripts/gen-seo.mjs  generates robots.txt + sitemap.xml from VITE_SITE_URL at build (falls back locally)
-tests/         Vitest
+tests/         Vitest (+ tests/e2e/ Playwright)
 ```
 
 ## Zero compute

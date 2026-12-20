@@ -37,7 +37,7 @@ test('quiz flow reaches a result and restart clears it', async ({ page }) => {
   await expect(page.locator('.match-primary .match-name')).not.toBeEmpty();
   await expect(page.locator('.axis-row')).toHaveCount(12);
   await expect(page.locator('.share')).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Trait breakdown across all twelve axes' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Trait breakdown across all axes' })).toBeVisible();
 
   await page.locator('.restart .btn').click();
   await expect(page.locator('.intro .btn-primary')).toBeVisible();

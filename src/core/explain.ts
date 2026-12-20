@@ -4,7 +4,7 @@
  */
 import { AXES, axisById } from '../data/axes';
 import { topReasons } from './matching';
-import type { AxisContribution, MatchResult } from './types';
+import type { AxisContribution, Character, MatchResult } from './types';
 
 export interface Bilingual {
   en: string;
@@ -25,6 +25,15 @@ export function axisName(axisId: string, lang: 'en' | 'fa'): string {
   const axis = axisById(axisId);
   if (!axis) return axisId;
   return lang === 'fa' ? axis.nameFa : axis.nameEn;
+}
+
+/**
+ * Pole label for one axis using the character's own score (the share card's
+ * trait list); falls back to the axis id when the score is balanced.
+ */
+export function characterPoleLabel(character: Character, axisId: string, lang: 'en' | 'fa'): string {
+  const idx = AXES.findIndex((x) => x.id === axisId);
+  return poleFor(character.vector[idx] ?? 0, axisId, lang) || axisId;
 }
 
 /** Top-N highest-magnitude user traits. */
@@ -53,15 +62,15 @@ export function explainMatch(match: MatchResult, k = 3): Bilingual {
 
   if (match.topReasons.length === 0) {
     return {
-      en: `You matched ${nameEn} on a balanced profile across all twelve axes.`,
-      fa: `بر اساس نمایه‌ی متعادل شما در هر دوازده محور، ${nameFa} همتای شماست.`,
+      en: `You matched ${nameEn} on a balanced profile across all axes.`,
+      fa: `بر اساس نمایه‌ی متعادل شما در همه‌ی محورها، ${nameFa} همتای شماست.`,
     };
   }
 
   if (chosen.length === 0) {
     return {
-      en: `You matched ${nameEn}, but no single axis lines up closely; the match rests on your overall balance across all twelve axes.`,
-      fa: `شما با ${nameFa} همتا شدید، اما هیچ محور واحدی به‌دقت هم‌راستا نیست؛ این تطبیق بر مبنای تعادل کلی شما در هر دوازده محور است.`,
+      en: `You matched ${nameEn}, but no single axis lines up closely; the match rests on your overall balance across all axes.`,
+      fa: `شما با ${nameFa} همتا شدید، اما هیچ محور واحدی به‌دقت هم‌راستا نیست؛ این تطبیق بر مبنای تعادل کلی شما در همه‌ی محورها است.`,
     };
   }
 
@@ -117,7 +126,7 @@ export function explainShadow(primary: MatchResult, shadow: MatchResult): Biling
   const inverted = best.inverted;
 
   // Cite another axis only when user and shadow actually share its pole.
-  const shared = shadow.topReasons.find((t) => t.axisId !== best.axisId && isSharedDirection(t));
+  const shared = shadow.contributions.find((t) => t.axisId !== best.axisId && isSharedDirection(t));
   const sharedEn = shared ? axisName(shared.axisId, 'en') : '';
   const sharedFa = shared ? axisName(shared.axisId, 'fa') : '';
 

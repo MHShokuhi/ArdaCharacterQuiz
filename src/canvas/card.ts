@@ -4,8 +4,6 @@
  * and Instagram-story 1080x1920 PNGs.
  */
 import type { Character, CrestKey } from '../core/types';
-import { AXES } from '../data/axes';
-import { poleFor } from '../core/explain';
 import { toFaDigits } from '../i18n/numbers';
 
 export type CardLang = 'fa' | 'en';
@@ -13,7 +11,7 @@ export type CardSize = 'og' | 'story';
 
 export interface CardData {
   character: Character;
-  /** Top 3 axis ids. */
+  /** Top 3 trait labels, already resolved to the character's pole by the caller. */
   topTraits: string[];
   /** Similarity 0..1. */
   similarity: number;
@@ -35,13 +33,19 @@ const SIZES: Record<CardSize, { w: number; h: number }> = {
 
 const DEFAULT_FONT = '"Vazirmatn", "Tahoma", "Segoe UI", system-ui, sans-serif';
 
+/** Block height of the 84px emblem the story shield replaced; keeps the stack shift tied to the old size. */
+const LEGACY_EMBLEM_BLOCK_HEIGHT = 84 * 1.12 + 8;
+
+/** Measuring surface layout needs; a real 2D context satisfies it. */
+type TextMeasurer = Pick<CanvasRenderingContext2D, 'measureText' | 'font'>;
+
 // --- text helpers -----------------------------------------------------------
 
-function setFont(ctx: CanvasRenderingContext2D, px: number, weight = '400', family = DEFAULT_FONT): void {
+function setFont(ctx: TextMeasurer, px: number, weight = '400', family = DEFAULT_FONT): void {
   ctx.font = `${weight} ${px}px ${family}`;
 }
 
-function wrapText(ctx: CanvasRenderingContext2D, text: string, maxWidth: number): string[] {
+function wrapText(ctx: TextMeasurer, text: string, maxWidth: number): string[] {
   const words = text.split(/\s+/).flatMap((w) => breakWord(ctx, w, maxWidth));
   const lines: string[] = [];
   let line = '';
@@ -72,25 +76,39 @@ export function wrapTextAt(
   return wrapText(ctx, text, maxWidth);
 }
 
+let graphemeSegmenter: Intl.Segmenter | null | undefined;
+
+/** Grapheme clusters of `text` (never splits surrogate pairs, ZWJ sequences or combining marks). */
+function graphemes(text: string): string[] {
+  if (graphemeSegmenter === undefined) {
+    graphemeSegmenter =
+      typeof Intl.Segmenter === 'function' ? new Intl.Segmenter(undefined, { granularity: 'grapheme' }) : null;
+  }
+  if (!graphemeSegmenter) return [...text]; // code-point fallback: at least keeps surrogate pairs whole
+  return [...graphemeSegmenter.segment(text)].map((s) => s.segment);
+}
+
 /** Split a single word into pieces that each fit maxWidth. Never drops characters. */
-function breakWord(ctx: CanvasRenderingContext2D, word: string, maxWidth: number): string[] {
+function breakWord(ctx: TextMeasurer, word: string, maxWidth: number): string[] {
   if (word === '' || ctx.measureText(word).width <= maxWidth) return [word];
+  const clusters = graphemes(word);
+  if (clusters.length <= 1) return [word]; // a single grapheme cannot be split further
   const parts: string[] = [];
-  let rest = word;
-  while (ctx.measureText(rest).width > maxWidth && rest.length > 1) {
-    // longest prefix that fits
+  let rest = clusters;
+  while (ctx.measureText(rest.join('')).width > maxWidth && rest.length > 1) {
+    // longest prefix of whole graphemes that fits
     let lo = 1;
     let hi = rest.length;
     while (lo < hi) {
       const mid = (lo + hi + 1) >> 1;
-      if (ctx.measureText(rest.slice(0, mid)).width <= maxWidth) lo = mid;
+      if (ctx.measureText(rest.slice(0, mid).join('')).width <= maxWidth) lo = mid;
       else hi = mid - 1;
     }
     const cut = Math.max(1, lo);
-    parts.push(rest.slice(0, cut));
+    parts.push(rest.slice(0, cut).join(''));
     rest = rest.slice(cut);
   }
-  if (rest) parts.push(rest);
+  if (rest.length) parts.push(rest.join(''));
   return parts.length ? parts : [word];
 }
 
@@ -748,13 +766,268 @@ function star(ctx: CanvasRenderingContext2D, cx: number, cy: number, r: number, 
 
 // --- main render ------------------------------------------------------------
 
-function traitLabel(axisId: string, lang: CardLang, character: Character): string {
-  // Pole shared by user and character on this matching axis; no full-axis baseline.
-  const idx = AXES.findIndex((x) => x.id === axisId);
-  const pole = poleFor(character.vector[idx] ?? 0, axisId, lang);
-  return pole || axisId;
+// --- layout ---------------------------------------------------------------
+
+/** A stack block: painted top-to-bottom above the pinned traits block. */
+export interface ShieldBlock {
+  kind: 'shield';
+  y: number;
+  height: number;
+  /** Shield width; the drawn height is `size * 1.1`. */
+  size: number;
 }
 
+export interface NameBlock {
+  kind: 'name';
+  y: number;
+  height: number;
+  text: string;
+  px: number;
+  lineHeight: number;
+}
+
+export interface TitleBlock {
+  kind: 'title';
+  y: number;
+  height: number;
+  text: string;
+  px: number;
+  lineHeight: number;
+}
+
+export type StackBlock = ShieldBlock | NameBlock | TitleBlock;
+
+/** Pinned below the stack, above the footer. */
+export interface TraitsBlock {
+  kind: 'traits';
+  y: number;
+  height: number;
+  head: string;
+  headFontPx: number;
+  /** Offset from `y` to the first label line. */
+  headOffset: number;
+  labels: string[];
+  px: number;
+  lineHeight: number;
+}
+
+export interface FooterLine {
+  kind: 'similarity' | 'site' | 'arda';
+  text: string;
+  y: number;
+  px: number;
+  color: string;
+  weight: string;
+}
+
+/** Everything `paintCard` needs, computed without painting. */
+export interface CardLayout {
+  size: CardSize;
+  width: number;
+  height: number;
+  pad: number;
+  padX: number;
+  contentW: number;
+  centerX: number;
+  /** Top of the content area under the frame. */
+  bodyTop: number;
+  /** Start of the reserved footer band; content never paints below it. */
+  footerTop: number;
+  kicker: { text: string; y: number; px: number };
+  /** Stack blocks in paint order, already positioned. */
+  blocks: StackBlock[];
+  /** Top of the pinned traits block (it is outside the stack). */
+  traitsY: number;
+  traits: TraitsBlock;
+  /** Stack clip so the stack can never spill into traits or the footer. */
+  stackClip: { x: number; y: number; w: number; h: number };
+  footer: FooterLine[];
+}
+
+/**
+ * Pure layout: measures text and places every block, but never paints.
+ * `measure` only needs `measureText` and `font`, so a plain mock works in tests.
+ */
+export function layoutCard(measure: TextMeasurer, data: CardData, size: CardSize, lang: CardLang): CardLayout {
+  const { w, h } = SIZES[size];
+  const story = size === 'story';
+  const family = data.fontFamily ?? DEFAULT_FONT;
+  const c = data.character;
+
+  // margins: generous; Instagram story needs >=150px top clearance
+  const pad = story ? 96 : 56;
+  const topPad = story ? Math.max(150, pad) : pad; // at least 150px away from top on story
+  const padX = story ? 88 : 64;
+  const contentW = w - padX * 2;
+  const centerX = w / 2;
+
+  // reserved footer band
+  const footerH = story ? 240 : 104;
+  const bodyTop = topPad + (story ? 24 : 8);
+  const footerTop = h - pad - footerH;
+  const kickerH = story ? 64 : 44;
+
+  // kicker: always one line, font shrinks to fit (never overflows the card edge)
+  const kickerFit = fitOneLineAt(
+    measure,
+    data.strings.whichCharacter,
+    contentW,
+    story ? 34 : 24,
+    story ? 18 : 12,
+    '600',
+    family,
+  );
+
+  const gap = story ? 28 : 16;
+
+  // shield (centered full-width) block
+  const shieldSize = story ? 220 : 92;
+  const shieldBlockHeight = shieldSize * 1.12 + 8;
+  // Height the story shield gains over the previous 84px emblem. The stack is
+  // shifted up by exactly this much, so the shield fills the empty space above
+  // instead of pushing the name and title down.
+  const storyShieldGrowth = story ? shieldBlockHeight - LEGACY_EMBLEM_BLOCK_HEIGHT : 0;
+
+  // name
+  const name = pick(lang, c.name.fa, c.name.en);
+  const nameFit = fitWrapped(
+    measure,
+    name,
+    contentW,
+    story ? 180 : 120,
+    story ? 80 : 58,
+    story ? 44 : 32,
+    '700',
+    family,
+    1.14,
+  );
+  const nameLH = Math.round(nameFit.px * 1.14);
+  const nameHeight = nameFit.lines * nameLH + 2;
+
+  // top traits metrics (pinned to bottom of body region; reserved BEFORE sizing the title so nothing overlaps)
+  const traitPx = story ? 30 : 18;
+  const traitLH = Math.round(traitPx * 1.32);
+  const traitHead = data.strings.cardTopTraits;
+  const traitLabels = data.topTraits.slice(0, 3);
+  // count wrapped lines so a long "name · pole" label never spills past the reserved traits area
+  setFont(measure, traitPx, '400', family);
+  const traitLineCount = traitLabels.reduce(
+    (acc, lbl) => acc + wrapText(measure, `\u2022  ${lbl}`, contentW).length,
+    0,
+  );
+  // reserve exactly what paint consumes: head offset (story 44 / og 34) + wrapped lines
+  const traitHeadPx = story ? 44 : 34;
+  const traitHeight = traitLabels.length === 0 ? 0 : traitHeadPx + traitLineCount * traitLH;
+  const kickerTop = bodyTop + kickerH;
+  // The story card has spare height; lift the traits block a little so it does
+  // not sit right on top of the footer. The similarity line below is untouched.
+  const traitsLift = story ? 60 : 0;
+  const traitsY = Math.max(kickerTop, footerTop - traitHeight - traitsLift);
+  const stackAvailBottom = traitsY - gap;
+
+  const title = pick(lang, c.title.fa, c.title.en);
+  // Title always occupies exactly ONE line; font shrinks to fit width. Never truncated. Nothing rendered when title is empty.
+  const titleFit = title
+    ? fitOneLineAt(measure, title, contentW, story ? 34 : 22, story ? 20 : 13, '400', family)
+    : null;
+  const titleLH = titleFit ? Math.round(titleFit.px * 1.3) : 0;
+
+  // ---- stack [shield, name, title] centered above the pinned traits block; >=gap; never overlap ----
+  const stackHeights = titleFit ? [shieldBlockHeight, nameHeight, titleLH] : [shieldBlockHeight, nameHeight];
+  const availTop = kickerTop;
+  const stackSpace = Math.max(0, stackAvailBottom - availTop);
+  const stackTotal = stackHeights.reduce((acc, height) => acc + height + gap, 0) - gap;
+  // shrink inter-block gap if the stack would not fit (text itself is never truncated)
+  const stackGap = stackTotal > stackSpace ? Math.max(4, gap - (stackTotal - stackSpace)) : gap;
+  const stackTotalFit = stackHeights.reduce((acc, height) => acc + height + stackGap, 0) - stackGap;
+  let y = availTop + Math.max(0, Math.round((stackSpace - stackTotalFit) / 2));
+  // Story: grow the shield upward only. The stack is centred, so the bigger
+  // shield and the lifted traits would move it; shift it back by half the net
+  // change so the shield's bottom edge (and the name and title under it) stay
+  // exactly where they were and the shield fills the space above.
+  if (story) y = Math.max(availTop, y - Math.round((storyShieldGrowth - traitsLift) / 2));
+
+  // Position blocks exactly as the old sequential painter advanced: a block's
+  // paint extent can differ from the height it reserves in the stack.
+  const blocks: StackBlock[] = [{ kind: 'shield', y, height: shieldBlockHeight, size: shieldSize }];
+  y += shieldSize * 1.12 + stackGap;
+  blocks.push({ kind: 'name', y, height: nameHeight, text: name, px: nameFit.px, lineHeight: nameLH });
+  y += 1 + nameFit.lines * nameLH + stackGap;
+  if (titleFit) blocks.push({ kind: 'title', y, height: titleLH, text: title, px: titleFit.px, lineHeight: titleLH });
+
+  const traits: TraitsBlock = {
+    kind: 'traits',
+    y: traitsY,
+    height: traitHeight,
+    head: traitHead,
+    headFontPx: story ? 32 : 24,
+    headOffset: traitHeadPx,
+    labels: traitLabels,
+    px: traitPx,
+    lineHeight: traitLH,
+  };
+
+  // ---- reserved footer band: every line fitted to one line, never overflowing ----
+  const simPct = Math.round(clamp01(data.similarity) * 100);
+  const pctStr = lang === 'fa' ? toFaDigits(String(simPct)) : String(simPct);
+  const simText = `${data.strings.similarityLabel}: \u2066${pctStr}%\u2069`;
+  const simFit = fitOneLineAt(measure, simText, contentW, story ? 34 : 24, story ? 18 : 12, '700', family);
+  const siteText = `${data.strings.cardSite} \u2022 ${data.strings.cardCta}`;
+  const siteFit = fitOneLineAt(measure, siteText, contentW, story ? 26 : 18, story ? 16 : 11, '400', family);
+  const ardaFit = fitOneLineAt(measure, 'Arda.ir', contentW, story ? 26 : 18, story ? 16 : 11, '400', family);
+
+  return {
+    size,
+    width: w,
+    height: h,
+    pad,
+    padX,
+    contentW,
+    centerX,
+    bodyTop,
+    footerTop,
+    kicker: { text: data.strings.whichCharacter, y: bodyTop, px: kickerFit.px },
+    blocks,
+    traitsY,
+    traits,
+    stackClip: {
+      x: padX - 4,
+      y: availTop - 4,
+      w: contentW + 8,
+      h: Math.max(0, stackAvailBottom - availTop + 4),
+    },
+    footer: [
+      {
+        kind: 'similarity',
+        text: simText,
+        y: h - pad - (story ? 148 : 88),
+        px: simFit.px,
+        color: '#5ce08a',
+        weight: '700',
+      },
+      {
+        kind: 'site',
+        text: siteText,
+        y: h - pad - (story ? 104 : 52),
+        px: siteFit.px,
+        color: '#9fb3a7',
+        weight: '400',
+      },
+      {
+        kind: 'arda',
+        text: 'Arda.ir',
+        y: h - pad - (story ? 72 : 30),
+        px: ardaFit.px,
+        color: '#9fb3a7',
+        weight: '400',
+      },
+    ],
+  };
+}
+
+// --- paint ----------------------------------------------------------------
+
+/** Paint a card from its computed layout. */
 export function drawCard(canvas: HTMLCanvasElement, data: CardData, lang: CardLang, size: CardSize = 'og'): void {
   const { w, h } = SIZES[size];
   canvas.width = w;
@@ -762,24 +1035,19 @@ export function drawCard(canvas: HTMLCanvasElement, data: CardData, lang: CardLa
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Canvas 2D context unavailable.');
 
-  const family = data.fontFamily ?? DEFAULT_FONT;
-  const rtl = lang === 'fa';
-  ctx.direction = rtl ? 'rtl' : 'ltr';
+  ctx.direction = lang === 'fa' ? 'rtl' : 'ltr';
   ctx.textBaseline = 'top';
   ctx.textAlign = 'center';
 
-  const c = data.character;
-  const colA = c.houseColors[0];
-  const colB = c.houseColors[1];
-  const story = size === 'story';
-  const align: CanvasTextAlign = 'center';
+  const layout = layoutCard(ctx, data, size, lang);
+  paintCard(ctx, layout, data);
+}
 
-  // margins: generous; Instagram story needs >=150px top clearance
-  const pad = story ? 96 : 56;
-  const topPad = story ? Math.max(150, pad) : pad; // at least 150px away from top on story
-  const padX = story ? 88 : 64;
-  const contentW = w - padX * 2;
-  const rightX = w / 2; // centered
+function paintCard(ctx: CanvasRenderingContext2D, layout: CardLayout, data: CardData): void {
+  const { width: w, height: h, centerX, contentW } = layout;
+  const story = layout.size === 'story';
+  const family = data.fontFamily ?? DEFAULT_FONT;
+  const c = data.character;
 
   // background + frame
   const grad = ctx.createLinearGradient(0, 0, w, h);
@@ -791,212 +1059,101 @@ export function drawCard(canvas: HTMLCanvasElement, data: CardData, lang: CardLa
   ctx.lineWidth = story ? 12 : 8;
   ctx.strokeRect(24, 24, w - 48, h - 48);
   const barGrad = ctx.createLinearGradient(24, 0, w - 24, 0);
-  barGrad.addColorStop(0, colA);
-  barGrad.addColorStop(1, colB);
+  barGrad.addColorStop(0, c.houseColors[0]);
+  barGrad.addColorStop(1, c.houseColors[1]);
   ctx.fillStyle = barGrad;
   ctx.fillRect(24, 24, w - 48, story ? 10 : 8);
 
-  // reserved footer band
-  const footerH = story ? 240 : 104;
-  const bodyTop = topPad + (story ? 24 : 8);
-  const bodyBottom = h - pad - footerH;
-  const kickerH = story ? 64 : 44;
-
-  // kicker: always one line, font shrinks to fit (never overflows the card edge)
-  const kickerFit = fitOneLine(
-    ctx,
-    data.strings.whichCharacter,
-    contentW,
-    story ? 34 : 24,
-    story ? 18 : 12,
-    '600',
-    family,
-  );
   renderOneLine(
     ctx,
-    data.strings.whichCharacter,
-    rightX,
-    bodyTop,
-    kickerFit.px,
+    layout.kicker.text,
+    centerX,
+    layout.kicker.y,
+    layout.kicker.px,
     '#5ce08a',
     '600',
     family,
-    align,
+    'center',
     contentW,
   );
-
-  // ---- build measured blocks; `fitWrapped` reduces name size when needed ----
-  interface Block {
-    kind: string;
-    height: number;
-    render: (x: number, y: number) => number;
-  }
-
-  const blocks: Block[] = [];
-  const gap = story ? 28 : 16;
-
-  // shield (centered full-width) block
-  const shieldSize = story ? 220 : 92;
-  const shieldBlockHeight = shieldSize * 1.12 + 8;
-  // Height the story shield gains over the previous 84px emblem. The stack is
-  // shifted up by exactly this much, so the shield fills the empty space above
-  // instead of pushing the name and title down.
-  const storyShieldGrowth = story ? shieldBlockHeight - (84 * 1.12 + 8) : 0;
-  blocks.push({
-    kind: 'shield',
-    height: shieldBlockHeight,
-    render: (_x, y) => {
-      drawShield(ctx, w / 2, y + shieldSize * 0.56, shieldSize, shieldSize * 1.1, [colA, colB], c.crest);
-      return y + shieldSize * 1.12;
-    },
-  });
-
-  // name
-  const name = pick(lang, c.name.fa, c.name.en);
-  const nameFit = fitWrapped(
-    ctx,
-    name,
-    contentW,
-    story ? 180 : 120,
-    story ? 80 : 58,
-    story ? 44 : 32,
-    '700',
-    family,
-    1.14,
-  );
-  const nameLH = Math.round(nameFit.px * 1.14);
-  blocks.push({
-    kind: 'name',
-    height: nameFit.lines * nameLH + 2,
-    render: (x, y) => renderLines(ctx, name, x, y + 1, contentW, nameFit.px, nameLH, '#fdf6e3', '700', family, align),
-  });
-
-  // top traits metrics (pinned to bottom of body region; reserved BEFORE sizing the title so nothing overlaps)
-  const traitPx = story ? 30 : 18;
-  const traitLH = Math.round(traitPx * 1.32);
-  const traitHead = data.strings.cardTopTraits;
-  const traitLabels = data.topTraits.slice(0, 3).map((t) => traitLabel(t, lang, c));
-  // count wrapped lines so a long "name · pole" label never spills past the reserved traits area
-  setFont(ctx, traitPx, '400', family);
-  const traitLineCount = traitLabels.reduce((acc, lbl) => acc + wrapText(ctx, `\u2022  ${lbl}`, contentW).length, 0);
-  // reserve exactly what render() consumes: head offset (story 44 / og 34) + wrapped lines
-  const traitHeadPx = story ? 44 : 34;
-  const traitHeight = traitLabels.length === 0 ? 0 : traitHeadPx + traitLineCount * traitLH;
-  const kickerTop = bodyTop + kickerH;
-  // The story card has spare height; lift the traits block a little so it does
-  // not sit right on top of the footer. The similarity line below is untouched.
-  const traitsLift = story ? 60 : 0;
-  const traitsY = Math.max(kickerTop, bodyBottom - traitHeight - traitsLift);
-  const stackAvailBottom = traitsY - gap;
-
-  const title = pick(lang, c.title.fa, c.title.en);
-  // Title always occupies exactly ONE line; font shrinks to fit width. Never truncated. Nothing rendered when title is empty.
-  if (title) {
-    const titleFit = fitOneLine(ctx, title, contentW, story ? 34 : 22, story ? 20 : 13, '400', family);
-    const titleLH = Math.round(titleFit.px * 1.3);
-    blocks.push({
-      kind: 'title',
-      height: titleLH,
-      render: (x, y) => {
-        renderOneLine(ctx, title, x, y, titleFit.px, '#a3d9b5', '400', family, align, contentW);
-        return y + titleLH;
-      },
-    });
-  }
-
-  const traitsBlock: Block = {
-    kind: 'traits',
-    height: traitHeight,
-    render: (x, y) => {
-      if (traitLabels.length === 0) return y;
-      ctx.fillStyle = '#5ce08a';
-      setFont(ctx, story ? 32 : 24, '600', family);
-      ctx.textAlign = align;
-      ctx.fillText(traitHead, x, y);
-      let yy = y + (story ? 44 : 34);
-      ctx.fillStyle = '#fdf6e3';
-      setFont(ctx, traitPx, '400', family);
-      for (const lbl of traitLabels) {
-        yy = drawTextBlock(ctx, `\u2022  ${lbl}`, x, yy, contentW, traitLH, align);
-      }
-      return yy;
-    },
-  };
-
-  // ---- layout: stack [shield, name, title] centered above a pinned traits block; >=gap; never overlap; never enter footer ----
-  const availTop = kickerTop;
-  const stackSpace = Math.max(0, stackAvailBottom - availTop);
-  const stackTotal = blocks.reduce((acc, b) => acc + b.height + gap, 0) - (blocks.length ? gap : 0);
-  // shrink inter-block gap if the stack would not fit (text itself is never truncated)
-  const stackGap = stackTotal > stackSpace ? Math.max(4, gap - (stackTotal - stackSpace)) : gap;
-  const stackTotalFit = blocks.reduce((acc, b) => acc + b.height + stackGap, 0) - (blocks.length ? stackGap : 0);
-  let y = availTop + Math.max(0, Math.round((stackSpace - stackTotalFit) / 2));
-  // Story: grow the shield upward only. The stack is centred, so the bigger
-  // shield and the lifted traits would move it; shift it back by half the net
-  // change so the shield's bottom edge (and the name and title under it) stay
-  // exactly where they were and the shield fills the space above.
-  if (story) y = Math.max(availTop, y - Math.round((storyShieldGrowth - traitsLift) / 2));
 
   ctx.save();
   ctx.beginPath();
   // stack region only (clip so it cannot spill under the pinned traits block or footer)
-  ctx.rect(padX - 4, availTop - 4, contentW + 8, Math.max(0, stackAvailBottom - availTop + 4));
+  ctx.rect(layout.stackClip.x, layout.stackClip.y, layout.stackClip.w, layout.stackClip.h);
   ctx.clip();
   ctx.textBaseline = 'top';
-  for (const b of blocks) {
-    y = b.render(rightX, y);
-    y += stackGap;
-  }
+  for (const block of layout.blocks) paintBlock(ctx, block, centerX, contentW, family, c);
   ctx.restore();
+
   // pinned traits block (drawn after, in its own reserved area; nothing else is here)
   ctx.textBaseline = 'top';
-  traitsBlock.render(rightX, traitsY);
+  paintTraits(ctx, layout.traits, centerX, contentW, family);
 
-  // ---- reserved footer band: every line fitted to one line, never overflowing ----
-  const simPct = Math.round(clamp01(data.similarity) * 100);
-  const pctStr = rtl ? toFaDigits(String(simPct)) : String(simPct);
-  const simText = `${data.strings.similarityLabel}: \u2066${pctStr}%\u2069`;
-  const simFit = fitOneLine(ctx, simText, contentW, story ? 34 : 24, story ? 18 : 12, '700', family);
-  renderOneLine(
-    ctx,
-    simText,
-    rightX,
-    h - pad - (story ? 148 : 88),
-    simFit.px,
-    '#5ce08a',
-    '700',
-    family,
-    align,
-    contentW,
-  );
-  const siteText = `${data.strings.cardSite} \u2022 ${data.strings.cardCta}`;
-  const siteFit = fitOneLine(ctx, siteText, contentW, story ? 26 : 18, story ? 16 : 11, '400', family);
-  renderOneLine(
-    ctx,
-    siteText,
-    rightX,
-    h - pad - (story ? 104 : 52),
-    siteFit.px,
-    '#9fb3a7',
-    '400',
-    family,
-    align,
-    contentW,
-  );
-  // Arda.ir attribution, alone on its own line at the end of the card.
-  const ardaFit = fitOneLine(ctx, 'Arda.ir', contentW, story ? 26 : 18, story ? 16 : 11, '400', family);
-  renderOneLine(
-    ctx,
-    'Arda.ir',
-    rightX,
-    h - pad - (story ? 72 : 30),
-    ardaFit.px,
-    '#9fb3a7',
-    '400',
-    family,
-    align,
-    contentW,
-  );
+  for (const line of layout.footer) {
+    renderOneLine(ctx, line.text, centerX, line.y, line.px, line.color, line.weight, family, 'center', contentW);
+  }
+}
+
+function paintBlock(
+  ctx: CanvasRenderingContext2D,
+  block: StackBlock,
+  x: number,
+  contentW: number,
+  family: string,
+  character: Character,
+): void {
+  switch (block.kind) {
+    case 'shield':
+      drawShield(
+        ctx,
+        x,
+        block.y + block.size * 0.56,
+        block.size,
+        block.size * 1.1,
+        character.houseColors,
+        character.crest,
+      );
+      break;
+    case 'name':
+      renderLines(
+        ctx,
+        block.text,
+        x,
+        block.y + 1,
+        contentW,
+        block.px,
+        block.lineHeight,
+        '#fdf6e3',
+        '700',
+        family,
+        'center',
+      );
+      break;
+    case 'title':
+      renderOneLine(ctx, block.text, x, block.y, block.px, '#a3d9b5', '400', family, 'center', contentW);
+      break;
+  }
+}
+
+function paintTraits(
+  ctx: CanvasRenderingContext2D,
+  traits: TraitsBlock,
+  x: number,
+  contentW: number,
+  family: string,
+): void {
+  if (traits.labels.length === 0) return;
+  ctx.fillStyle = '#5ce08a';
+  setFont(ctx, traits.headFontPx, '600', family);
+  ctx.textAlign = 'center';
+  ctx.fillText(traits.head, x, traits.y);
+  let yy = traits.y + traits.headOffset;
+  ctx.fillStyle = '#fdf6e3';
+  setFont(ctx, traits.px, '400', family);
+  for (const label of traits.labels) {
+    yy = drawTextBlock(ctx, `\u2022  ${label}`, x, yy, contentW, traits.lineHeight, 'center');
+  }
 }
 
 /** Render every generated line. */
@@ -1058,6 +1215,18 @@ export function fitOneLine(
   weight: string,
   family: string,
 ): { px: number; fits: boolean } {
+  return fitOneLineAt(ctx, text, maxWidth, startPx, minPx, weight, family);
+}
+
+function fitOneLineAt(
+  ctx: TextMeasurer,
+  text: string,
+  maxWidth: number,
+  startPx: number,
+  minPx: number,
+  weight: string,
+  family: string,
+): { px: number; fits: boolean } {
   let px = startPx;
   while (px > minPx) {
     setFont(ctx, px, weight, family);
@@ -1074,7 +1243,7 @@ export function fitOneLine(
  * Physically impossible content at 1px still cannot fit a fixed canvas.
  */
 function fitWrapped(
-  ctx: CanvasRenderingContext2D,
+  ctx: TextMeasurer,
   text: string,
   maxWidth: number,
   maxHeight: number,
@@ -1112,15 +1281,22 @@ function pick(lang: CardLang, fa: string, en: string): string {
 }
 
 /** Load every font weight used by the card; rendering can proceed if loading fails. */
+const fontLoads = new Map<string, Promise<void>>();
 export async function ensureCardFonts(fonts?: FontFaceSet, family: string = DEFAULT_FONT): Promise<void> {
   if (!fonts) return;
-  const specs = [`400 16px ${family}`, `600 16px ${family}`, `700 16px ${family}`];
-  await Promise.allSettled(specs.map(async (spec) => fonts.load(spec)));
-  try {
-    await fonts.ready;
-  } catch {
-    /* Rendering can fall back to available fonts. */
-  }
+  const cached = fontLoads.get(family);
+  if (cached) return cached;
+  const load = (async () => {
+    const specs = [`400 16px ${family}`, `600 16px ${family}`, `700 16px ${family}`];
+    await Promise.allSettled(specs.map(async (spec) => fonts.load(spec)));
+    try {
+      await fonts.ready;
+    } catch {
+      /* Rendering can fall back to available fonts. */
+    }
+  })();
+  fontLoads.set(family, load);
+  return load;
 }
 
 /** Render to an offscreen canvas and return a PNG Blob. */

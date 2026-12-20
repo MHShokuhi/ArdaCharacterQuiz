@@ -6,9 +6,9 @@
  * Default `hybrid` score: 0.8 * Pearson correlation (normalised to 0..1)
  * + 0.2 * Euclidean similarity against a 1.5x de-attenuated user vector
  * (Likert averaging shrinks user vectors toward 0; character archetypes are
- * scored at full +-2 scale) + 0.25 * extremity prior (character norm as a
- * fraction of the maximum), divided by the weight sum (1.25) so the score
- * stays in [0, 1] without saturating ties at 1. The prior offsets the
+ * scored at full +-2 scale) + 0.25 * extremity prior (character norm over
+ * sqrt(dims) * FULL_RANGE, i.e. at most 0.5), divided by the weight sum (1.25)
+ * so the score stays in [0, 1] without saturating ties at 1. The prior offsets the
  * systematic penalty the magnitude terms place on extreme archetypes
  * (heroes and villains scored with many +-2 traits), whose basins would
  * otherwise be nearly unreachable. `rankCharacters()` returns deterministic
@@ -26,6 +26,8 @@ export const HYBRID_USER_STRETCH = 1.5;
 export const HYBRID_EXTREMITY_WEIGHT = 0.25;
 /** Familiarity can only break matches within this similarity margin of the pool's top. */
 export const FAMILIARITY_MATCH_MARGIN = 0.02;
+/** Down-weight applied to axes the user left unanswered (fallback vector value). */
+export const UNANSWERED_AXIS_WEIGHT = 0.35;
 
 /** How many of the closest matches the iconic companion is chosen from. */
 export const ICONIC_TOP_N = 10;
@@ -331,7 +333,7 @@ function buildWeights(dims: number, opts: ScoreOptions): number[] {
     const answered = new Set(opts.answeredAxes);
     for (let i = 0; i < dims; i++) {
       const id = opts.axisIds[i] ?? '';
-      if (!answered.has(id)) w[i] = (w[i] ?? 1) * 0.35; // down-weight unknown axes
+      if (!answered.has(id)) w[i] = (w[i] ?? 1) * UNANSWERED_AXIS_WEIGHT; // down-weight unknown axes
     }
   }
   return w;
@@ -407,18 +409,23 @@ function scoreToSimilarity(score: number, metric: Metric): number {
   }
 }
 
-/**
- * Select the best-known character whose raw similarity is close to the best
- * match. Familiarity cannot move the result outside the fixed relevance margin.
- */
-export function pickFamiliarMatch(ranked: MatchResult[]): MatchResult {
+/** Highest raw similarity, ties broken by slug (the pre-familiarity best match). */
+export function rawTopMatch(ranked: MatchResult[]): MatchResult {
   if (ranked.length === 0) throw new Error('No matchable characters available.');
-  const top = ranked.reduce((best, result) =>
+  return ranked.reduce((best, result) =>
     result.similarity > best.similarity ||
     (result.similarity === best.similarity && result.character.slug < best.character.slug)
       ? result
       : best,
   );
+}
+
+/**
+ * Select the best-known character whose raw similarity is close to the best
+ * match. Familiarity cannot move the result outside the fixed relevance margin.
+ */
+export function pickFamiliarMatch(ranked: MatchResult[]): MatchResult {
+  const top = rawTopMatch(ranked);
   const eligible = ranked
     .filter((result) => top.similarity - result.similarity <= FAMILIARITY_MATCH_MARGIN + 1e-9)
     .slice()
@@ -430,6 +437,27 @@ export function pickFamiliarMatch(ranked: MatchResult[]): MatchResult {
       return a.character.slug.localeCompare(b.character.slug);
     });
   return eligible[0]!;
+}
+
+/**
+ * Display policy shared by ranked and shadow results: re-weight contributions
+ * on unanswered axes, and cite only answered axes (unanswered fallback-0 axes
+ * cannot "explain" a match; fall back to all when none are answered).
+ */
+function presentContributions(
+  userVector: number[],
+  characterVector: number[],
+  axisIds: string[],
+  stats: AxisStats,
+  answered: Set<string>,
+): { contributions: AxisContribution[]; topReasons: AxisContribution[] } {
+  const contribs = contributionsFor(userVector, characterVector, axisIds, stats);
+  const shown = contribs.map((c) =>
+    answered.has(c.axisId) ? c : { ...c, contribution: c.contribution * UNANSWERED_AXIS_WEIGHT },
+  );
+  const answeredContribs = shown.filter((c) => answered.has(c.axisId));
+  const reasonsPool = answeredContribs.length > 0 ? answeredContribs : shown;
+  return { contributions: shown, topReasons: topReasons(reasonsPool, 3) };
 }
 
 export function rankCharacters(input: MatchInput): MatchResult[] {
@@ -447,20 +475,20 @@ export function rankCharacters(input: MatchInput): MatchResult[] {
       axisIds: input.axisIds,
       answeredAxes: input.answeredAxes,
     });
-    const contribs = contributionsFor(input.userVector, character.vector, input.axisIds, stats);
-    // re-weight contributions for unanswered axes in display
-    const shown = contribs.map((c) => (answered.has(c.axisId) ? c : { ...c, contribution: c.contribution * 0.35 }));
+    const { contributions, topReasons: reasons } = presentContributions(
+      input.userVector,
+      character.vector,
+      input.axisIds,
+      stats,
+      answered,
+    );
     const normalizedScore = scoreToSimilarity(score, metric);
-    // explanations may only cite axes the user actually answered; unanswered
-    // (fallback-0) axes can't "explain" a match. Fall back to all if none answered.
-    const answeredContribs = shown.filter((c) => answered.has(c.axisId));
-    const reasonsPool = answeredContribs.length > 0 ? answeredContribs : shown;
     return {
       character,
       score: round(normalizedScore),
       similarity: round(normalizedScore),
-      contributions: shown,
-      topReasons: topReasons(reasonsPool, 3),
+      contributions,
+      topReasons: reasons,
     };
   });
 
@@ -489,35 +517,33 @@ function inversionBonus(primary: Character, candidate: Character): number {
   return bonus / dims;
 }
 
+export interface ShadowInput {
+  primary: MatchResult;
+  ranked: MatchResult[];
+  userVector: number[];
+  axisIds: string[];
+  characters: Character[];
+  answeredAxes?: string[];
+}
+
 /**
  * Shadow/flawed twin: shares your strongest traits but carries at least one
  * sharply inverted axis. Curated `shadowTwin` wins; otherwise computed.
  * `answeredAxes` (optional) is used exactly as in rankCharacters: unanswered
  * axes are down-weighted in similarity and excluded from the explanations.
  */
-export function findShadowTwin(
-  primary: MatchResult,
-  ranked: MatchResult[],
-  userVector: number[],
-  axisIds: string[],
-  characters: Character[],
-  answeredAxes?: string[],
-): MatchResult | null {
+export function findShadowTwin(input: ShadowInput): MatchResult | null {
+  const { primary, ranked, userVector, axisIds, characters, answeredAxes } = input;
   const bySlug = new Map(characters.map((c) => [c.slug, c]));
   const primaryChar = primary.character;
   const answered = new Set(answeredAxes ?? []);
-  // Mirror rankCharacters: re-weight unanswered-axes contributions for display,
-  // and only cite axes the user actually answered (fall back to all if none).
-  const shownReasons = (
-    contribs: AxisContribution[],
-  ): { contributions: AxisContribution[]; topReasons: AxisContribution[] } => {
-    const shown = contribs.map((c) =>
-      answered.size === 0 || answered.has(c.axisId) ? c : { ...c, contribution: c.contribution * 0.35 },
-    );
-    const answeredContribs = shown.filter((c) => answered.has(c.axisId));
-    const reasonsPool = answeredContribs.length > 0 ? answeredContribs : shown;
-    return { contributions: shown, topReasons: topReasons(reasonsPool, 3) };
-  };
+  // One population for every similarity computed here, matching the pool
+  // rankCharacters scores against (the full matchable set, no filter), so a
+  // character gets the same hybrid similarity in both places.
+  const stats = axisStats(
+    characters.filter((c) => c.matchable).map((c) => c.vector),
+    axisIds.length,
+  );
 
   // curated
   const curatedSlug = primaryChar.shadowTwin;
@@ -525,10 +551,6 @@ export function findShadowTwin(
     const curated = bySlug.get(curatedSlug);
     if (curated && curated.matchable) {
       const inRanked = ranked.find((r) => r.character.slug === curatedSlug);
-      const stats = axisStats(
-        characters.filter((c) => c.matchable).map((c) => c.vector),
-        axisIds.length,
-      );
       const simUser = similarity(userVector, curated.vector, { metric: 'hybrid', stats, axisIds, answeredAxes });
       const simPrimary = similarity(primaryChar.vector, curated.vector, {
         metric: 'hybrid',
@@ -539,11 +561,18 @@ export function findShadowTwin(
       const inv = inversionBonus(primaryChar, curated);
       const flawedBonus = curated.flawedTwin ? 0.1 : 0;
       const combined = 0.45 * simUser + 0.35 * simPrimary + 0.2 * inv + flawedBonus;
+      // With the shared stats above, inRanked's similarity/contributions/
+      // topReasons equal what the constructed branch would compute.
       if (inRanked) return { ...inRanked, score: round(combined) };
       // construct a result for a curated twin not in `ranked`, with
       // shadow-combined score and answered-axes-filtered reasons.
-      const contribs = contributionsFor(userVector, curated.vector, axisIds, stats);
-      const { contributions, topReasons: reasons } = shownReasons(contribs);
+      const { contributions, topReasons: reasons } = presentContributions(
+        userVector,
+        curated.vector,
+        axisIds,
+        stats,
+        answered,
+      );
       return {
         character: curated,
         score: round(combined),
@@ -562,10 +591,6 @@ export function findShadowTwin(
     (c) => c.matchable && c.slug !== primaryChar.slug && c.vector.join(',') !== primaryKey,
   );
   if (matchable.length === 0) return null;
-  const stats = axisStats(
-    matchable.map((c) => c.vector),
-    axisIds.length,
-  );
 
   const scored = matchable.map((candidate) => {
     const simUser = similarity(userVector, candidate.vector, { metric: 'hybrid', stats, axisIds, answeredAxes });
@@ -578,8 +603,13 @@ export function findShadowTwin(
     const inv = inversionBonus(primaryChar, candidate);
     const flawedBonus = candidate.flawedTwin ? 0.1 : 0;
     const combined = 0.45 * simUser + 0.35 * simPrimary + 0.2 * inv + flawedBonus;
-    const contribs = contributionsFor(userVector, candidate.vector, axisIds, stats);
-    const { contributions, topReasons: reasons } = shownReasons(contribs);
+    const { contributions, topReasons: reasons } = presentContributions(
+      userVector,
+      candidate.vector,
+      axisIds,
+      stats,
+      answered,
+    );
     return {
       character: candidate,
       score: round(combined),
@@ -693,7 +723,14 @@ export function match(args: MatchArgs): MatchOutput {
 
   const shadowTwin = args.skipExtras
     ? null
-    : findShadowTwin(primary, ordered, built.vector, args.axisIds, args.characters, built.answeredAxes);
+    : findShadowTwin({
+        primary,
+        ranked: ordered,
+        userVector: built.vector,
+        axisIds: args.axisIds,
+        characters: args.characters,
+        answeredAxes: built.answeredAxes,
+      });
 
   return {
     userVector: built.vector.map((x) => round(x)),

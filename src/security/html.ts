@@ -30,6 +30,7 @@ export function escapeHtml(value: unknown): string {
 }
 
 const trustedTypes = (globalThis as { trustedTypes?: TrustedTypePolicyFactoryLike }).trustedTypes;
+// The policy name 'arda-html' is reserved by this module (see docs/ARCHITECTURE.md).
 const policy = trustedTypes?.createPolicy('arda-html', { createHTML: (input) => input });
 
 export function html(strings: TemplateStringsArray, ...values: unknown[]): string {

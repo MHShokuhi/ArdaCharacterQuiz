@@ -2,20 +2,13 @@ import { describe, it, expect } from 'vitest';
 import { en, fa, t, interpolate, STRINGS } from '../src/i18n';
 import { toFaDigits } from '../src/i18n/numbers';
 import { BANNED_DASH } from '../src/core/prose';
-import { AXES } from '../src/data/axes';
 
 describe('i18n', () => {
   it('fa and en have identical key sets', () => {
     expect(Object.keys(fa).sort()).toEqual(Object.keys(en).sort());
   });
-  it('axisLabels cover every axis in both languages', () => {
-    for (const a of AXES) {
-      expect(en.axisLabels[a.id]).toBeTruthy();
-      expect(fa.axisLabels[a.id]).toBeTruthy();
-    }
-  });
   it('nested label maps have identical key sets', () => {
-    for (const key of ['axisLabels', 'eraLabels', 'kindLabels'] as const) {
+    for (const key of ['eraLabels', 'kindLabels'] as const) {
       expect(Object.keys(fa[key]).sort()).toEqual(Object.keys(en[key]).sort());
     }
   });

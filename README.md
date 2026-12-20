@@ -8,13 +8,13 @@
 
 ## خلاصه (فارسی)
 
-یک برنامه‌ی وب فارسی. «کدام شخصیت رشته‌افسانه تالکین هستید؟» به‌صورت تطبیق برداری چندمحوره، نه آزمون شاخه‌دار سطحی. دوازده محور روانی و موضوعی، ۱۵۵ شخصیت‌ها از کتاب‌های جی. آر. آر. تالکین.
+یک برنامه‌ی وب فارسی. «کدام شخصیت رشته‌افسانه تالکین هستید؟» به‌صورت تطبیق برداری چندمحوره، نه آزمون شاخه‌دار سطحی. دوازده محور روانی و موضوعی، ۱۵۵ شخصیت از کتاب‌های جی. آر. آر. تالکین.
 
 ## Features
 
 - **Vector matching, not branching.** Each answer is independent; nothing you choose hides later questions. You become a point in `[-2, 2]^12`.
 - **Twelve axes**, each bipolar: Ambition vs. Contentment; Oath-bound Fidelity vs. Adaptability; Craft/Creation vs. Preservation; Solitude vs. Fellowship; Hope (Estel) vs. Doom/Fatalism; Lore/Curiosity vs. Action; Mercy vs. Vengeance; Loyalty vs. Independence; Courage vs. Prudence; Humility vs. Pride; Guile vs. Candour; Nature vs. Stone and Forge. See `src/data/axes.json`.
-- **Matching engine.** Default metric is hybrid: 0.8 * Pearson correlation (normalised to 0..1) + 0.2 * Euclidean similarity against a de-attenuated (1.5x) user vector + 0.25 * extremity prior (character norm fraction), normalised by the 1.25 weight sum. The extremity prior offsets the penalty that magnitude terms place on extreme archetypes (heroes and villains scored with many +-2 traits), which would otherwise be nearly unreachable. Similarity ranking is independent of fame; the primary is the best-known character within 0.02 of the raw top match, so familiarity can never cost more than two percentage points (except when an all-neutral profile uses the curated everyman pool). Selection is deterministic. `cosine`, `euclidean`, `centered-cosine`, and `pearson` are also available. See `src/core/matching.ts`.
+- **Matching engine.** Default metric is hybrid: 0.8 * Pearson correlation (normalised to 0..1) + 0.2 * Euclidean similarity against a de-attenuated (1.5x) user vector + 0.25 * extremity prior (character norm over sqrt(dims) * 4, so at most 0.5), normalised by the 1.25 weight sum. The extremity prior offsets the penalty that magnitude terms place on extreme archetypes (heroes and villains scored with many +-2 traits), which would otherwise be nearly unreachable. Similarity ranking is independent of fame; the primary is the best-known character within 0.02 of the raw top match, so familiarity can never cost more than two percentage points (except when an all-neutral profile uses the curated everyman pool). Selection is deterministic. `cosine`, `euclidean`, `centered-cosine`, and `pearson` are also available. See `src/core/matching.ts`.
 - **Primary match.** Bounded familiarity tie-break over all 155 matchable characters; **shadow / flawed twin** (curated `shadowTwin`, with an algorithmic inversion fallback).
 - **Iconic companion.** Alongside your best match, the result shows the best-known character among your ten closest matches, so a familiar face is never buried by deep-lore near-ties.
 - **Dynamic explanation.** Bilingual (Farsi/English) breakdown of which axes you share, reading your actual scores.
@@ -28,12 +28,12 @@
 cd ArdaCharacterQuiz
 npm ci
 npm run dev          # local dev server
-npm run check        # typecheck + validate dataset + test + build
+npm run check        # typecheck + validate dataset + test + lint + format check + build
 npm run build        # -> dist/  (static)
 npm run preview      # preview built site
 ```
 
-No runtime dependencies. Node 26 for building; repo `engines` accepts Node `^20.19.0 || ^22.13.0 || >=24`. The shipped site is plain HTML/CSS/JS. `.node-version` pins Node `26`.
+No runtime dependencies. Node 26 for building; repo `engines` accepts Node `^22.13.0 || ^24 || >=26`. The shipped site is plain HTML/CSS/JS. `.node-version` pins Node `26`.
 
 `VITE_SITE_URL` is optional locally. It sets the canonical/Open Graph origin; local builds fall back to `https://quiz.example.com`. Publishing workflows require `VITE_SITE_URL` from the repository secret and fail the build when it is unset or a placeholder; the GitHub Pages mirror at `https://quiz-dev.example.com` is not canonical. Published builds cannot ship placeholder SEO links.
 
@@ -58,7 +58,7 @@ No runtime dependencies. Node 26 for building; repo `engines` accepts Node `^20.
 
 ## GitHub Actions
 
-- `.github/workflows/ci.yml` - typecheck, validate dataset, test, build, lint, format check; uploads `dist`.
+- `.github/workflows/ci.yml` - typecheck, validate dataset, test, Playwright e2e, build, lint, format check; uploads `dist`.
 - `.github/workflows/pages.yml` - build + deploy GitHub Pages mirror `quiz-dev.example.com`; generated canonical points to `https://quiz.example.com`.
 - `.github/workflows/release.yml` - on `v*.*.*` tag, run full checks, package `dist` (`.tar.gz` + `.zip`), publish a GitHub Release.
 

@@ -13,8 +13,10 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26
           cache: npm
@@ -24,13 +26,15 @@ jobs:
           VITE_SITE_URL: ${{ secrets.VITE_SITE_URL }}
           REQUIRE_SITE_URL: '1'
       - name: Package static site
+        env:
+          TAG_NAME: ${{ github.ref_name }}
         run: |
           cd dist
-          tar -czf ../arda-character-quiz-${{ github.ref_name }}.tar.gz .
-          zip -r ../arda-character-quiz-${{ github.ref_name }}.zip .
+          tar -czf "../arda-character-quiz-$TAG_NAME.tar.gz" .
+          zip -r "../arda-character-quiz-$TAG_NAME.zip" .
           cd ..
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@v3
+        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
         with:
           generate_release_notes: true
           files: |

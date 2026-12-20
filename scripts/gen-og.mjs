@@ -64,7 +64,7 @@ for (let y = sy - 2; y < sy + sh + 2; y++)
 function star(cxp, cyp, r, rr, gg, bb) {
   for (let y = cyp - r; y <= cyp + r; y++)
     for (let x = cxp - r; x <= cxp + r; x++) {
-      // rough 5-point star test via angle/radius
+      // five-lobed radial star approximation via angle/radius
       const dx = x - cxp,
         dy = y - cyp;
       const d = Math.hypot(dx, dy);

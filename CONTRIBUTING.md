@@ -11,7 +11,7 @@ ArdaCharacterQuiz is static and source-cited. Contributions welcome, especially 
 ## Changing data
 
 - Add/adjust a character in `src/data/characters.json`. Required fields per `src/core/types.ts`. `vector` length = `AXIS_COUNT`, integers in `[-2,2]`. `houseColors` two `#RRGGBB`. `shadowTwin` slug if curated.
-- Add an axis in `src/data/axes.json` (then `vector` lengths change! update all characters; `AXIS_COUNT` updates automatically; add questions; add i18n `axisLabels`).
+- Add an axis in `src/data/axes.json` (then `vector` lengths change! update all characters; `AXIS_COUNT` updates automatically; add questions).
 - Run `npm run validate:data`.
 
 ## Workflow
@@ -24,7 +24,7 @@ npm run check
 git commit -m "..."
 ```
 
-CI runs typecheck, dataset validation, tests, build, lint, format. PRs need green CI.
+CI runs typecheck, dataset validation, tests, Playwright e2e, build, lint, format. PRs need green CI.
 
 ## Verifying a correction
 

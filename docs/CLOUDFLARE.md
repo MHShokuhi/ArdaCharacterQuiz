@@ -18,7 +18,7 @@ Repo `.github/workflows/cloudflare-pages.yml` is removed so this repo does not r
    - `VITE_SITE_URL=https://quiz.example.com`
    - `NODE_VERSION=26`
 8. **Custom domain:** `quiz.example.com`. Cloudflare creates the DNS CNAME if `example.com` is on the same Cloudflare account.
-9. Every push to `main`, plus supported previews, rebuilds. No GitHub Actions Cloudflare secrets are needed. `VITE_SITE_URL` is a build-time value, not runtime config. No repo `CNAME`, `_headers`, `_redirects`, Worker, or Pages Function is needed.
+9. Every push to `main`, plus supported previews, rebuilds. No GitHub Actions Cloudflare secrets are needed. `VITE_SITE_URL` is a build-time value, not runtime config. No repo `CNAME`, `_redirects`, Worker, or Pages Function is needed. `public/_headers` is tracked and optional: on Cloudflare Pages it applies the CSP and security headers (GitHub Pages ignores it).
 
 Repo `.node-version` contains `26`; explicit `NODE_VERSION=26` also works. `.github/workflows/pages.yml`, `.github/workflows/ci.yml`, and `.github/workflows/release.yml` use Node `26`.
 

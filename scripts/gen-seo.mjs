@@ -54,13 +54,6 @@ if (!rawSite || isPlaceholder(rawSite)) {
   }
 }
 
-try {
-  site = normalizeSiteUrl(site || DEFAULT_SITE);
-} catch (err) {
-  console.error(`ERROR: ${err instanceof Error ? err.message : String(err)}`);
-  process.exit(1);
-}
-
 // XML-escape URL text nodes.
 const xmlEscape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const siteXml = xmlEscape(site);

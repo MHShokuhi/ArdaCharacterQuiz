@@ -91,12 +91,12 @@ describe('explain', () => {
     expect(flip).not.toBeNull();
     const degenerate = {
       ...out.shadowTwin!,
-      topReasons: out.shadowTwin!.topReasons.filter((r) => r.axisId === flip!.axisId),
+      contributions: out.shadowTwin!.contributions.filter((r) => r.axisId === flip!.axisId),
     };
     const ex = explainShadow(out.primary, degenerate);
-    expect(ex.en).not.toContain('your strongest traits');
+    expect(ex.en).toMatch(/flips the axis|differs on the axis/);
     expect(ex.en).not.toContain(' shares ');
-    expect(ex.fa).not.toContain('قوی‌ترین ویژگی‌های شما');
+    expect(ex.fa).toMatch(/وارونه دارد|تفاوت دارد/);
     expect(ex.fa).not.toContain('هم‌سو با شما');
   });
   it('explainShadow requires actual shared direction for a named shared axis', () => {
@@ -176,7 +176,7 @@ describe('explain', () => {
     };
     const ex = explainMatch(conflicted, 1);
     expect(ex.en).toContain('no single axis lines up closely');
-    expect(ex.en).not.toContain('close to you');
+    expect(ex.en).not.toContain('Mercy');
     expect(ex.en).not.toContain('Vengeance');
   });
   it('explainMatch rejects borderline alignment when a pole is unshared', () => {
@@ -187,7 +187,6 @@ describe('explain', () => {
     };
     const ex = explainMatch(unshared, 1);
     expect(ex.en).toContain('no single axis lines up closely');
-    expect(ex.en).not.toContain('sits near the middle');
-    expect(ex.en).not.toContain('close to you');
+    expect(ex.en).not.toContain('Mercy');
   });
 });

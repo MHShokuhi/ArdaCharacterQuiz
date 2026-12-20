@@ -1,6 +1,6 @@
 # Verification plan
 
-Evidence path. The claims below are checkable; tests and CI check them. (Method from `verification-planning`.)
+Evidence path. The claims below are checkable; tests and CI check them.
 
 ## Claims and evidence
 

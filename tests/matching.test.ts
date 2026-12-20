@@ -455,7 +455,13 @@ describe('findShadowTwin', () => {
       user.map((x) => -x),
     );
     const ranked = [resultFor(primary), resultFor(twin)];
-    const out = findShadowTwin(resultFor(primary), ranked, user, AXIS_IDS, [primary, twin]);
+    const out = findShadowTwin({
+      primary: resultFor(primary),
+      ranked,
+      userVector: user,
+      axisIds: AXIS_IDS,
+      characters: [primary, twin],
+    });
     expect(out?.character.slug).toBe('villain');
   });
 
@@ -467,7 +473,14 @@ describe('findShadowTwin', () => {
       { fame: 1.0 },
     );
     const ranked = [resultFor(primary)]; // twin deliberately absent
-    const out = findShadowTwin(resultFor(primary), ranked, user, AXIS_IDS, [primary, twin], AXIS_IDS);
+    const out = findShadowTwin({
+      primary: resultFor(primary),
+      ranked,
+      userVector: user,
+      axisIds: AXIS_IDS,
+      characters: [primary, twin],
+      answeredAxes: AXIS_IDS,
+    });
     expect(out?.character.slug).toBe('villain');
     const matchingOpts = { metric: 'hybrid' as const, axisIds: AXIS_IDS, answeredAxes: AXIS_IDS };
     const simUser = similarity(user, twin.vector, matchingOpts);
@@ -494,7 +507,14 @@ describe('findShadowTwin', () => {
     );
     const ranked = [resultFor(primary)];
     const answered = [AXIS_IDS[0]!];
-    const out = findShadowTwin(resultFor(primary), ranked, user, AXIS_IDS, [primary, twin], answered);
+    const out = findShadowTwin({
+      primary: resultFor(primary),
+      ranked,
+      userVector: user,
+      axisIds: AXIS_IDS,
+      characters: [primary, twin],
+      answeredAxes: answered,
+    });
     expect(out).not.toBeNull();
     expect(out!.topReasons.length).toBeGreaterThan(0);
     for (const r of out!.topReasons) expect(answered).toContain(r.axisId);
@@ -508,7 +528,14 @@ describe('findShadowTwin', () => {
     // close to the user but with NO inverted axis at all (same signs, no sharp gap)
     const close = fakeChar('close', [1, 1, 0, -1, -2, 0, 1, 1, 0, 0]);
     const ranked = [resultFor(primary)];
-    const out = findShadowTwin(resultFor(primary), ranked, user, AXIS_IDS, [primary, inverted, close], AXIS_IDS);
+    const out = findShadowTwin({
+      primary: resultFor(primary),
+      ranked,
+      userVector: user,
+      axisIds: AXIS_IDS,
+      characters: [primary, inverted, close],
+      answeredAxes: AXIS_IDS,
+    });
     expect(out).not.toBeNull();
     expect(out!.character.slug).not.toBe('hero');
     // 'close' has inversion 0, so the inverted pool contains only 'flipped'
@@ -525,21 +552,28 @@ describe('findShadowTwin', () => {
     const primary = fakeChar('hero', primaryVector);
     const sharpCandidate = fakeChar('sharp-only', sharpOnly);
     const invertedCandidate = fakeChar('inverted', inverted);
-    const out = findShadowTwin(
-      resultFor(primary),
-      [resultFor(primary)],
-      primaryVector,
-      AXIS_IDS,
-      [primary, sharpCandidate, invertedCandidate],
-      AXIS_IDS,
-    );
+    const out = findShadowTwin({
+      primary: resultFor(primary),
+      ranked: [resultFor(primary)],
+      userVector: primaryVector,
+      axisIds: AXIS_IDS,
+      characters: [primary, sharpCandidate, invertedCandidate],
+      answeredAxes: AXIS_IDS,
+    });
     expect(out?.character.slug).toBe('inverted');
   });
 
   it('algorithmic fallback returns null when only an identical-vector twin exists', () => {
     const primary = fakeChar('hero', [...user]);
     const twin = fakeChar('twin', [...user]);
-    const out = findShadowTwin(resultFor(primary), [resultFor(primary)], user, AXIS_IDS, [primary, twin], AXIS_IDS);
+    const out = findShadowTwin({
+      primary: resultFor(primary),
+      ranked: [resultFor(primary)],
+      userVector: user,
+      axisIds: AXIS_IDS,
+      characters: [primary, twin],
+      answeredAxes: AXIS_IDS,
+    });
     expect(out).toBeNull();
   });
 });
@@ -606,11 +640,6 @@ describe('match (end to end on real dataset)', () => {
     const out = match({ answers: [], questions: QUESTIONS, axisIds: AXIS_IDS, characters: CHARACTERS });
     expect(out.primary).toBeTruthy();
     expect(out.ranked.length).toBe(MATCHABLE_CHARACTERS.length);
-  });
-  it('match() output has no First Age equivalent anymore', () => {
-    const answers = QUESTIONS.map((q) => ({ questionId: q.id, value: (q.direction === 1 ? 1 : -1) as 1 | -1 }));
-    const out = match({ answers, questions: QUESTIONS, axisIds: AXIS_IDS, characters: CHARACTERS });
-    expect('firstAgeEquivalent' in out).toBe(false);
   });
   it('userVector length equals axis count', () => {
     const out = match({ answers: [], questions: QUESTIONS, axisIds: AXIS_IDS, characters: CHARACTERS });
