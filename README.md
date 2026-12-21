@@ -78,4 +78,4 @@ Not required: there is no server to protect. `docs/TURNSTILE.md` shows how to ad
 
 ## License
 
-MIT (`LICENSE`). Tolkien texts remain the property of their rights-holders; no copyrighted Tolkien prose is used. Bundled Vazirmatn font: SIL OFL 1.1. See `LICENSE`.
+MITNC-1.0 ([`LICENSE`](LICENSE)). Tolkien texts remain the property of their rights-holders; no copyrighted Tolkien prose is used. Bundled Vazirmatn font: SIL OFL 1.1. See `LICENSE`.
