@@ -34,19 +34,19 @@ afterEach(() => {
 
 describe('normalizeSiteUrl', () => {
   it('trims whitespace and trailing slashes', () => {
-    expect(normalizeSiteUrl('  https://quiz.tolkit.ir/  ')).toBe('https://quiz.tolkit.ir');
+    expect(normalizeSiteUrl('  https://quiz.example.org/  ')).toBe('https://quiz.example.org');
   });
 
   it('keeps a path', () => {
-    expect(normalizeSiteUrl('https://quiz.tolkit.ir/quiz/')).toBe('https://quiz.tolkit.ir/quiz');
+    expect(normalizeSiteUrl('https://quiz.example.org/quiz/')).toBe('https://quiz.example.org/quiz');
   });
 
   it.each([
-    'quiz.tolkit.ir',
-    'ftp://quiz.tolkit.ir',
-    'https://user:pass@quiz.tolkit.ir',
-    'https://quiz.tolkit.ir/?a=1',
-    'https://quiz.tolkit.ir/#top',
+    'quiz.example.org',
+    'ftp://quiz.example.org',
+    'https://user:pass@quiz.example.org',
+    'https://quiz.example.org/?a=1',
+    'https://quiz.example.org/#top',
   ])('rejects %s', (value) => {
     expect(() => normalizeSiteUrl(value)).toThrow();
   });
@@ -56,23 +56,23 @@ describe('placeholder detection', () => {
   it('flags the .env.example value only', () => {
     expect(isPlaceholderSiteUrl('https://YOUR-DOMAIN.example/')).toBe(true);
     expect(isPlaceholderSiteUrl('  https://your-domain.example  ')).toBe(true);
-    expect(isPlaceholderSiteUrl('https://quiz.tolkit.ir')).toBe(false);
+    expect(isPlaceholderSiteUrl('https://quiz.example.org')).toBe(false);
   });
 
   it('flags reserved example hosts', () => {
     for (const host of ['example.com', 'sub.example.com', 'foo.example']) {
       expect(isPlaceholderHost(host)).toBe(true);
     }
-    expect(isPlaceholderHost('quiz.tolkit.ir')).toBe(false);
+    expect(isPlaceholderHost('quiz.example.org')).toBe(false);
     expect(isPlaceholderHost('example.org')).toBe(false);
   });
 });
 
 describe('site-url plugin', () => {
   it('substitutes the configured origin', () => {
-    vi.stubEnv('VITE_SITE_URL', 'https://quiz.tolkit.ir/');
+    vi.stubEnv('VITE_SITE_URL', 'https://quiz.example.org/');
     expect(renderIndexHtml('<link rel="canonical" href="%VITE_SITE_URL%/x" />')).toBe(
-      '<link rel="canonical" href="https://quiz.tolkit.ir/x" />',
+      '<link rel="canonical" href="https://quiz.example.org/x" />',
     );
   });
 
@@ -98,7 +98,7 @@ describe('REQUIRE_SITE_URL', () => {
 
   it('accepts a real origin', () => {
     vi.stubEnv('REQUIRE_SITE_URL', '1');
-    vi.stubEnv('VITE_SITE_URL', 'https://quiz.tolkit.ir');
+    vi.stubEnv('VITE_SITE_URL', 'https://quiz.example.org');
     expect(() => buildConfig()).not.toThrow();
   });
 });

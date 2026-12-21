@@ -13,7 +13,7 @@ Everything is in `index.html` + `public/`.
 
 ## Site URL
 
-`%VITE_SITE_URL%` in `index.html`, and `VITE_SITE_URL` for generated `robots.txt`/`sitemap.xml`. Set it in `.env` (`.env.example` template) or the CI environment. Local builds fall back to `https://quiz.example.com`; publishing workflows read the `VITE_SITE_URL` repository secret and fail the build when it is unset or a placeholder, while only the CI workflow falls back to `https://quiz.example.com`. In CI, `scripts/gen-seo.mjs` rejects an unset `VITE_SITE_URL` or explicitly supplied `https://YOUR-DOMAIN.example`. The fallback is not proof of the real production origin; set the secret to the actual origin. `og:image` must be an **absolute** URL.
+`%VITE_SITE_URL%` in `index.html`, and `VITE_SITE_URL` for generated `robots.txt`/`sitemap.xml`. Set it in `.env` for local builds, in the Cloudflare Pages project environment for native Pages builds, or in the GitHub repository secret for the Pages mirror and release workflows. Local builds fall back to the upstream default `https://quiz.example.com`; that fallback is not your origin. Publishing workflows fail the build when it is unset or a placeholder, while only the CI workflow falls back to `https://quiz.example.com`. In CI, `scripts/gen-seo.mjs` rejects an unset `VITE_SITE_URL` or explicitly supplied `https://YOUR-DOMAIN.example`; `REQUIRE_SITE_URL=1` also rejects reserved example hosts in `vite.config.ts`. `docs/SELF-HOSTING.md` has the full checklist. `og:image` must be an **absolute** URL.
 
 ## Per-result social previews
 

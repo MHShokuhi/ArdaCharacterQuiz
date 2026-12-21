@@ -47,7 +47,7 @@ npm run build
 npm run check      # typecheck + validate + test + lint + format + build (not e2e)
 ```
 
-CI runs `npm run check` on PRs and `pages.yml` before deploy. Local builds fall back to `https://quiz.example.com` when `VITE_SITE_URL` is unset; `pages.yml` and `release.yml` set `REQUIRE_SITE_URL=1`, so a publishing build fails without a real `VITE_SITE_URL` secret.
+CI runs `npm run check` on PRs and `pages.yml` before deploy. Local builds fall back to `https://quiz.example.com` when `VITE_SITE_URL` is unset; `pages.yml` and `release.yml` set `REQUIRE_SITE_URL=1`, so those GitHub Actions builds fail without a real `VITE_SITE_URL` repository secret. Native Cloudflare Pages builds use the Cloudflare project environment instead; see `docs/SELF-HOSTING.md`.
 
 ## Known limits
 

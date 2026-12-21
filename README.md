@@ -4,7 +4,7 @@
 
 "Which Character Are You?" rebuilt as vector matching instead of a BuzzFeed-style branching quiz. It solves the usual Tolkien-quiz failure mode that everyone comes out as Aragorn, Gandalf, or Legolas. The app maps you onto **twelve psychological and thematic axes**, then matches your vector against **155 canon characters** drawn from seven books: _The Lord of the Rings_, _The Hobbit_, _The Silmarillion_, _Unfinished Tales_, _Beren and Luthien_, _The Children of Húrin_ and _The Fall of Gondolin_.
 
-**Fully static. No backend. No compute. No API keys. No database.** Everything runs in the browser. Deploy to GitHub Pages on a free plan. No fan-fiction sources; no per-character quotes or citation lists are tracked. Each character links to its Arda.ir entry, or the encyclopedia index when Arda.ir has no dedicated entry.
+**Fully static. No backend. No compute. No API keys. No database.** Everything runs in the browser. Deploy to Cloudflare Pages or GitHub Pages on a free plan. No fan-fiction sources; no per-character quotes or citation lists are tracked. Each character links to its Arda.ir entry, or the encyclopedia index when Arda.ir has no dedicated entry.
 
 ## خلاصه (فارسی)
 
@@ -35,11 +35,15 @@ npm run preview      # preview built site
 
 No runtime dependencies. Node 26 for building; repo `engines` accepts Node `^22.13.0 || ^24 || >=26`. The shipped site is plain HTML/CSS/JS. `.node-version` pins Node `26`.
 
-`VITE_SITE_URL` is optional locally. It sets the canonical/Open Graph origin; local builds fall back to `https://quiz.example.com`. Publishing workflows require `VITE_SITE_URL` from the repository secret and fail the build when it is unset or a placeholder; the GitHub Pages mirror at `https://quiz-dev.example.com` is not canonical. Published builds cannot ship placeholder SEO links.
+`VITE_SITE_URL` sets the canonical/Open Graph origin. It is optional locally; without it, builds use the upstream fallback `https://quiz.example.com`. Native Cloudflare Pages builds do not read GitHub secrets, so set it in the Cloudflare project environment. The GitHub Pages mirror and release workflows read it from the repository secret. Set `REQUIRE_SITE_URL=1` to make a placeholder origin fail the build.
+
+## Self-hosting
+
+The hostnames in these docs (`quiz.example.com`, `quiz-dev.example.com`) are upstream placeholders. Replace them with your own. `docs/SELF-HOSTING.md` covers local setup, Cloudflare Pages on `<project>.pages.dev`, custom subdomains, the optional GitHub Pages mirror, and verification.
 
 ## Build output
 
-`npm run build` emits `dist/`. Point any static host at `dist/`. Relative `base: './'`. `docs/DEPLOY.md` covers GitHub Pages and Cloudflare Pages; both run free with no compute.
+`npm run build` emits `dist/`. Point any static host at `dist/`. Relative `base: './'`. `docs/DEPLOY.md` covers GitHub Pages and Cloudflare Pages; both run free with no compute. `docs/SELF-HOSTING.md` is the clone-and-deploy checklist.
 
 ## Data
 
@@ -59,10 +63,10 @@ No runtime dependencies. Node 26 for building; repo `engines` accepts Node `^22.
 ## GitHub Actions
 
 - `.github/workflows/ci.yml` - typecheck, validate dataset, test, Playwright e2e, build, lint, format check; uploads `dist`.
-- `.github/workflows/pages.yml` - build + deploy GitHub Pages mirror `quiz-dev.example.com`; generated canonical points to `https://quiz.example.com`.
+- `.github/workflows/pages.yml` - build + deploy the optional GitHub Pages mirror; generated canonical points to `VITE_SITE_URL`.
 - `.github/workflows/release.yml` - on `v*.*.*` tag, run full checks, package `dist` (`.tar.gz` + `.zip`), publish a GitHub Release.
 
-Set GitHub Pages source to **GitHub Actions**. Production Cloudflare Pages hostname is `quiz.example.com`. `docs/DEPLOY.md`, `docs/CLOUDFLARE.md`, and `docs/SEO.md` cover deployment; release instructions are in `docs/DEPLOY.md`.
+Set GitHub Pages source to **GitHub Actions**. The upstream docs use `quiz.example.com` as a placeholder; your Cloudflare Pages hostname is whatever you configure. `docs/SELF-HOSTING.md`, `docs/DEPLOY.md`, `docs/CLOUDFLARE.md`, and `docs/SEO.md` cover deployment; release instructions are in `docs/DEPLOY.md`.
 
 ## Optional Cloudflare Turnstile
 
