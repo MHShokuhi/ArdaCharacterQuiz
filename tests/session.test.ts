@@ -35,12 +35,12 @@ describe('session', () => {
     expect(advanced.state.step).toBe(1);
   });
 
-  it('jumps to review once every question is answered', () => {
+  it('signals finish once every question is answered', () => {
     let s = startQuiz(createSession());
     for (const id of ids) s = answerQuestion(s, id, 1, ids);
     const out = nextStep(s, ids);
-    expect(out.kind).toBe('review');
-    expect(out.state.screen).toBe('review');
+    expect(out.kind).toBe('finish');
+    expect(out.state.screen).toBe('quiz');
   });
 
   it('warns on the last question when a gap exists and jumps to the first gap', () => {

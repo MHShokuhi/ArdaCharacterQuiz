@@ -58,7 +58,7 @@ The hostnames in these docs (`quiz.example.com`, `quiz-dev.example.com`) are ups
 
 `npm test` (Vitest). Coverage of the matching math, shadow and companion selection, First-Age primaries, determinism, edge cases, dataset integrity, share-link round-trip, i18n parity, explanation output, and canvas card text fitting.
 
-`npm run test:e2e` (Playwright, Chromium) drives the real UI: intro -> quiz -> review -> result -> restart, review jump-to-question, incomplete share-link resume, the finish guard, clipboard fallback, language toggle/persistence, and PNG card download. Install the browser once with `npx playwright install chromium`. `docs/VERIFICATION.md` is the evidence path.
+`npm run test:e2e` (Playwright, Chromium) drives the real UI: intro -> quiz -> result -> restart, review jump-to-question, incomplete share-link resume, the finish guard, clipboard fallback, language toggle/persistence, and PNG card download. Install the browser once with `npx playwright install chromium`. `docs/VERIFICATION.md` is the evidence path.
 
 ## GitHub Actions
 

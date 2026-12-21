@@ -311,8 +311,8 @@ function renderQuiz(): HTMLElement {
       toast(S().answerThisQuestion);
       return;
     }
-    if (outcome.kind === 'review') {
-      openReview();
+    if (outcome.kind === 'finish') {
+      tryFinish();
       return;
     }
     if (outcome.kind === 'warn') {

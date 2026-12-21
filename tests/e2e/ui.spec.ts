@@ -23,8 +23,6 @@ async function completeQuiz(page: Page, value: AnswerValue = 1): Promise<void> {
     await answerCurrent(page, value);
     await page.locator('#quiz-next').click();
   }
-  await expect(page.locator('.review')).toBeVisible();
-  await page.locator('.review .btn-primary').click();
   await expect(page.locator('.result-title')).toBeVisible();
 }
 
@@ -91,8 +89,6 @@ test('finishing early jumps to the first unanswered question', async ({ page }) 
 
   await answerCurrent(page);
   await page.locator('#quiz-next').click();
-  await expect(page.locator('.review')).toBeVisible();
-  await page.locator('.review .btn-primary').click();
   await expect(page.locator('.result-title')).toBeVisible();
 });
 

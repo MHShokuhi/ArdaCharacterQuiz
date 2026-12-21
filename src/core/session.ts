@@ -42,11 +42,11 @@ export function answerQuestion(
   return allAnswered(next, questionIds) ? { ...next, incompleteWarning: false } : next;
 }
 
-export type NextOutcome = { kind: 'advanced' | 'review' | 'warn' | 'blocked'; state: SessionState };
+export type NextOutcome = { kind: 'advanced' | 'finish' | 'warn' | 'blocked'; state: SessionState };
 
-/** Next button: advance, jump to review when complete, warn on gaps, or block on an unanswered question. */
+/** Next button: advance, signal finish when complete, warn on gaps, or block on an unanswered question. */
 export function nextStep(state: SessionState, questionIds: readonly string[]): NextOutcome {
-  if (allAnswered(state, questionIds)) return { kind: 'review', state: openReview(state) };
+  if (allAnswered(state, questionIds)) return { kind: 'finish', state };
   if (state.step === questionIds.length - 1) {
     return {
       kind: 'warn',
