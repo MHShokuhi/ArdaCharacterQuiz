@@ -59,7 +59,10 @@ const xmlEscape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 const siteXml = xmlEscape(site);
 
 const outDir = join(__dirname, '..', 'public');
-writeFileSync(join(outDir, 'robots.txt'), `User-agent: *\nAllow: /\n\n# The code is licensed MITNC-1.0: no rights are granted to Anthropic, PBC or\n# its affiliates, including its crawlers and training pipelines.\n# https://github.com/the-shop/mitnc\nUser-agent: ClaudeBot\nDisallow: /\n\nUser-agent: Claude-Web\nDisallow: /\n\nUser-agent: Claude-User\nDisallow: /\n\nUser-agent: Claude-SearchBot\nDisallow: /\n\nUser-agent: anthropic-ai\nDisallow: /\n\nSitemap: ${site}/sitemap.xml\n`);
+writeFileSync(
+  join(outDir, 'robots.txt'),
+  `User-agent: *\nAllow: /\n\n# The code is licensed MITNC-1.0: no rights are granted to Anthropic, PBC or\n# its affiliates, including its crawlers and training pipelines.\n# https://github.com/the-shop/mitnc\nUser-agent: ClaudeBot\nDisallow: /\n\nUser-agent: Claude-Web\nDisallow: /\n\nUser-agent: Claude-User\nDisallow: /\n\nUser-agent: Claude-SearchBot\nDisallow: /\n\nUser-agent: anthropic-ai\nDisallow: /\n\nSitemap: ${site}/sitemap.xml\n`,
+);
 writeFileSync(
   join(outDir, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${siteXml}/</loc>\n    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>\n  </url>\n</urlset>\n`,
