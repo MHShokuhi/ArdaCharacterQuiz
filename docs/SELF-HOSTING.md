@@ -20,7 +20,6 @@ This repository is a static site. One build-time value, `VITE_SITE_URL`, decides
 ## What not to change
 
 - `arda.ir` links in `src/data/characters.json` and `src/main.ts` are content links to the character encyclopedia.
-- `quiz.tolkit.ir` in tests is a sample domain.
 - `quiz.example.com` and `quiz-dev.example.com` in the docs are upstream placeholders, not live sites.
 
 ## Local run
