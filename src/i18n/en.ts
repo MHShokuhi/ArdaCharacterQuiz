@@ -53,6 +53,7 @@ export const en = {
   cardPreview: 'Share card preview',
   shareTelegram: 'Share to Telegram',
   shareX: 'Share to Twitter',
+  cardImageCopied: 'Card image copied - paste it into your post.',
   cardLanguage: 'Card language',
   cardFarsi: 'Farsi',
   cardEnglish: 'English',

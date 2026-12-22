@@ -53,6 +53,7 @@ export const fa: Strings = {
   cardPreview: 'پیش‌نمایش کارت اشتراک‌گذاری',
   shareTelegram: 'اشتراک‌گذاری در تلگرام',
   shareX: 'اشتراک‌گذاری در توییتر',
+  cardImageCopied: 'تصویر کارت کپی شد؛ آن را در پیام خود بچسبانید.',
   cardLanguage: 'زبان کارت',
   cardFarsi: 'فارسی',
   cardEnglish: 'انگلیسی',

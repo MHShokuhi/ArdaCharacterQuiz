@@ -795,30 +795,32 @@ function renderShare(out: MatchOutput): HTMLElement {
     sharing = true;
     return false;
   };
-  const tg = el('a', 'btn');
-  tg.textContent = s.shareTelegram;
-  tg.href = `https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`;
-  tg.target = '_blank';
-  tg.rel = 'noopener noreferrer';
-  tg.addEventListener('click', (event) => {
-    event.preventDefault();
-    if (shareBusy()) return;
-    void shareSocial(out, tg.href).finally(() => {
-      sharing = false;
+  const socialLink = (label: string, href: string): HTMLAnchorElement => {
+    const a = el('a', 'btn');
+    a.textContent = label;
+    a.href = href;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.addEventListener('click', (event) => {
+      // Keep modifier-clicks and middle-clicks as plain link opens.
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      if (shareBusy()) return;
+      void shareSocial(out, a.href).finally(() => {
+        sharing = false;
+      });
     });
-  });
-  const x = el('a', 'btn');
-  x.textContent = s.shareX;
-  x.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`;
-  x.target = '_blank';
-  x.rel = 'noopener noreferrer';
-  x.addEventListener('click', (event) => {
-    event.preventDefault();
-    if (shareBusy()) return;
-    void shareSocial(out, x.href).finally(() => {
-      sharing = false;
-    });
-  });
+    return a;
+  };
+  // Telegram renders a separate `url` parameter above the text; one text param keeps text first, link after.
+  const tg = socialLink(
+    s.shareTelegram,
+    `https://t.me/share/url?text=${encodeURIComponent(`${shareText}\n${shareUrl}`)}`,
+  );
+  const x = socialLink(
+    s.shareX,
+    `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`,
+  );
   social.appendChild(tg);
   social.appendChild(x);
   wrap.appendChild(social);
@@ -850,11 +852,26 @@ function shareLine(out: MatchOutput): string {
 async function shareSocial(out: MatchOutput, fallbackUrl: string): Promise<void> {
   const text = `${shareLine(out)}\n${shareHomeUrl()}`;
   const title = S().appTitle;
+  const c = out.primary.character;
+  const canCopyImage = typeof ClipboardItem !== 'undefined' && typeof navigator.clipboard?.write === 'function';
+  const canNativeShare = typeof navigator.share === 'function' && typeof navigator.canShare === 'function';
 
-  if (navigator.share && navigator.canShare) {
+  // No way to bring the image along: open the platform intent right away,
+  // synchronously, so the popup blocker never eats it.
+  if (!canNativeShare && !canCopyImage) {
+    window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
+    return;
+  }
+
+  let blob: Blob | null = null;
+  try {
+    blob = await renderCardPng(cardData(out), state.cardLang, 'og', document.fonts);
+  } catch (err) {
+    console.error(err);
+  }
+
+  if (blob && canNativeShare) {
     try {
-      const c = out.primary.character;
-      const blob = await renderCardPng(cardData(out), state.cardLang, 'og', document.fonts);
       const file = new File([blob], `arda-${c.slug}-og.png`, { type: 'image/png' });
       const payload: ShareData = { title, text, files: [file] };
       if (navigator.canShare(payload)) {
@@ -863,6 +880,16 @@ async function shareSocial(out: MatchOutput, fallbackUrl: string): Promise<void>
       }
     } catch (err) {
       if (err instanceof DOMException && err.name === 'AbortError') return;
+      console.error(err);
+    }
+  }
+
+  // No native file sharing: put the card on the clipboard so it can be pasted into the post.
+  if (blob && canCopyImage) {
+    try {
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+      toast(S().cardImageCopied);
+    } catch (err) {
       console.error(err);
     }
   }

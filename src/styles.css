@@ -320,10 +320,24 @@ a.btn {
 
 .quiz-nav {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: space-between;
   gap: 1rem;
   margin-top: 1.5rem;
+}
+.quiz-nav .btn {
+  min-width: 0;
+}
+@media (max-width: 600px) {
+  /* Keep Back / Review / Next on one row; long labels wrap inside their button instead. */
+  .quiz-nav {
+    gap: 0.4rem;
+  }
+  .quiz-nav .btn {
+    padding: 0.55rem 0.6rem;
+    font-size: 0.88rem;
+    line-height: 1.3;
+  }
 }
 
 /* persistent incomplete-quiz warning (stays until dismissed or complete) */

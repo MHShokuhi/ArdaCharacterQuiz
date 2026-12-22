@@ -127,6 +127,56 @@ test('copy fallback exposes the shareable link when the clipboard is unavailable
   await expect(input).toHaveValue(/#a=/);
 });
 
+test('copy shareable link copies a link that brings back the same result', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await completeQuiz(page);
+  const name = (await page.locator('.match-primary .match-name').textContent())?.trim();
+  expect(name).toBeTruthy();
+
+  await page.getByRole('button', { name: 'Copy shareable link', exact: true }).click();
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  expect(copied).toContain('#a=');
+
+  await page.goto(copied);
+  await expect(page.locator('.result-title')).toBeVisible();
+  await expect(page.locator('.question')).toHaveCount(0);
+  await expect(page.locator('.match-primary .match-name')).toHaveText(name!);
+});
+
+test('social share links keep the message text before the plain site link', async ({ page }) => {
+  await completeQuiz(page);
+
+  const tg = await page.getByRole('link', { name: 'Share to Telegram', exact: true }).getAttribute('href');
+  expect(tg).not.toBeNull();
+  const tgParams = new URL(tg!).searchParams;
+  // One text param (no separate url param, which Telegram renders above the text).
+  expect(tgParams.get('url')).toBeNull();
+  expect(tgParams.get('text')).toMatch(/^I am .+\nhttps?:\/\/\S+$/);
+  expect(tgParams.get('text')).not.toContain('#a=');
+
+  const x = await page.getByRole('link', { name: 'Share to Twitter', exact: true }).getAttribute('href');
+  expect(x).not.toBeNull();
+  const xParams = new URL(x!).searchParams;
+  expect(xParams.get('text')).toMatch(/^I am /);
+  expect(xParams.get('url')).toMatch(/^https?:\/\/\S+$/);
+  expect(xParams.get('url')).not.toContain('#a=');
+});
+
+test('quiz nav stays on one row on a narrow screen', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto('/');
+  await page.locator('.intro .btn-primary').click();
+
+  const boxes = [];
+  for (const sel of ['#quiz-back', '#quiz-review', '#quiz-next']) {
+    const box = await page.locator(sel).boundingBox();
+    expect(box).not.toBeNull();
+    boxes.push(box!);
+  }
+  const top = boxes[0]!.y;
+  for (const b of boxes) expect(Math.abs(b.y - top)).toBeLessThan(2);
+});
+
 test('language toggle switches direction and persists', async ({ page }) => {
   await page.goto('/');
   const html = page.locator('html');
