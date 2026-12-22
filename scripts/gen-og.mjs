@@ -20,14 +20,14 @@ function rect(x0, y0, w, h, r, g, b) {
 }
 
 // bg
-rect(0, 0, W, H, 0x0a, 0x13, 0x10);
-// green frame: bottom, left and right sides only. The top edge is the blue
-// heraldic bar below (a green top rect here would be painted over by it).
-rect(24, H - 32, W - 48, 8, 0x2b, 0xb6, 0x73);
-rect(24, 24, 8, H - 48, 0x2b, 0xb6, 0x73);
-rect(W - 32, 24, 8, H - 48, 0x2b, 0xb6, 0x73);
+rect(0, 0, W, H, 0xf4, 0xf0, 0xe6);
+// olive frame: bottom, left and right sides only. The top edge is the
+// heraldic bar below (a frame top rect here would be painted over by it).
+rect(24, H - 32, W - 48, 8, 0x4f, 0x5a, 0x38);
+rect(24, 24, 8, H - 48, 0x4f, 0x5a, 0x38);
+rect(W - 32, 24, 8, H - 48, 0x4f, 0x5a, 0x38);
 // top heraldic bar
-rect(24, 24, W - 48, 8, 0x1b, 0x3a, 0x5c);
+rect(24, 24, W - 48, 8, 0x8f, 0x2c, 0x26);
 
 // shield (simplified), centered
 const cx = W / 2,
@@ -51,14 +51,14 @@ for (let y = 0; y < H; y++)
   for (let x = 0; x < W; x++) {
     if (!inShield(x, y)) continue;
     if (x < cx) px(x, y, 0x1b, 0x3a, 0x5c);
-    else px(x, y, 0x2b, 0xb6, 0x73);
+    else px(x, y, 0x8f, 0x2c, 0x26);
   }
 // shield border
 for (let y = sy - 2; y < sy + sh + 2; y++)
   for (let x = sx - 2; x < sx + sw + 2; x++) {
     const edge =
       inShield(x, y) && (!inShield(x - 1, y) || !inShield(x + 1, y) || !inShield(x, y - 1) || !inShield(x, y + 1));
-    if (edge) px(x, y, 0xfd, 0xf6, 0xe3);
+    if (edge) px(x, y, 0x2b, 0x26, 0x18);
   }
 // center star
 function star(cxp, cyp, r, rr, gg, bb) {

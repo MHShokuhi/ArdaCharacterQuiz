@@ -169,16 +169,16 @@ function drawShield(
   // border: a dark under-stroke keeps the cream edge visible on light house colors
   const border = Math.max(2, w * 0.02);
   ctx.lineWidth = border + 2;
-  ctx.strokeStyle = 'rgba(10,19,16,0.85)';
+  ctx.strokeStyle = 'rgba(43,38,24,0.85)';
   ctx.stroke(path);
   ctx.lineWidth = border;
-  ctx.strokeStyle = 'rgba(245,240,225,0.9)';
+  ctx.strokeStyle = 'rgba(244,240,230,0.9)';
   ctx.stroke(path);
 
   // crest (drawn heraldic shape; every character in the dataset has one)
   // Dark halo for the same reason: cream on white/gold/silver is otherwise near-invisible.
   ctx.save();
-  ctx.shadowColor = 'rgba(10,19,16,0.9)';
+  ctx.shadowColor = 'rgba(43,38,24,0.85)';
   ctx.shadowBlur = Math.max(4, Math.min(w, h) * 0.05);
   drawCrest(ctx, cx, cy + h * 0.02, Math.min(w, h) * 0.22, crest, '#fdf6e3');
   ctx.restore();
@@ -1002,7 +1002,7 @@ export function layoutCard(measure: TextMeasurer, data: CardData, size: CardSize
         text: simText,
         y: h - pad - (story ? 148 : 88),
         px: simFit.px,
-        color: '#5ce08a',
+        color: '#4f5a38',
         weight: '700',
       },
       {
@@ -1010,7 +1010,7 @@ export function layoutCard(measure: TextMeasurer, data: CardData, size: CardSize
         text: siteText,
         y: h - pad - (story ? 104 : 52),
         px: siteFit.px,
-        color: '#9fb3a7',
+        color: '#5a523c',
         weight: '400',
       },
       {
@@ -1018,7 +1018,7 @@ export function layoutCard(measure: TextMeasurer, data: CardData, size: CardSize
         text: 'Arda.ir',
         y: h - pad - (story ? 72 : 30),
         px: ardaFit.px,
-        color: '#9fb3a7',
+        color: '#5a523c',
         weight: '400',
       },
     ],
@@ -1051,11 +1051,11 @@ function paintCard(ctx: CanvasRenderingContext2D, layout: CardLayout, data: Card
 
   // background + frame
   const grad = ctx.createLinearGradient(0, 0, w, h);
-  grad.addColorStop(0, '#0a1310');
-  grad.addColorStop(1, '#14231b');
+  grad.addColorStop(0, '#f8f4ea');
+  grad.addColorStop(1, '#efe8d7');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, w, h);
-  ctx.strokeStyle = '#2bb673';
+  ctx.strokeStyle = '#4f5a38';
   ctx.lineWidth = story ? 12 : 8;
   ctx.strokeRect(24, 24, w - 48, h - 48);
   const barGrad = ctx.createLinearGradient(24, 0, w - 24, 0);
@@ -1070,7 +1070,7 @@ function paintCard(ctx: CanvasRenderingContext2D, layout: CardLayout, data: Card
     centerX,
     layout.kicker.y,
     layout.kicker.px,
-    '#5ce08a',
+    '#8f2c26',
     '600',
     family,
     'center',
@@ -1124,14 +1124,14 @@ function paintBlock(
         contentW,
         block.px,
         block.lineHeight,
-        '#fdf6e3',
+        '#2b2618',
         '700',
         family,
         'center',
       );
       break;
     case 'title':
-      renderOneLine(ctx, block.text, x, block.y, block.px, '#a3d9b5', '400', family, 'center', contentW);
+      renderOneLine(ctx, block.text, x, block.y, block.px, '#5a523c', '400', family, 'center', contentW);
       break;
   }
 }
@@ -1144,12 +1144,12 @@ function paintTraits(
   family: string,
 ): void {
   if (traits.labels.length === 0) return;
-  ctx.fillStyle = '#5ce08a';
+  ctx.fillStyle = '#8f2c26';
   setFont(ctx, traits.headFontPx, '600', family);
   ctx.textAlign = 'center';
   ctx.fillText(traits.head, x, traits.y);
   let yy = traits.y + traits.headOffset;
-  ctx.fillStyle = '#fdf6e3';
+  ctx.fillStyle = '#2b2618';
   setFont(ctx, traits.px, '400', family);
   for (const label of traits.labels) {
     yy = drawTextBlock(ctx, `\u2022  ${label}`, x, yy, contentW, traits.lineHeight, 'center');

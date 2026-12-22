@@ -20,24 +20,32 @@
   text-align: center;
 }
 
+/*
+ * Palette: dark olive damask backdrop (background tile), parchment paper
+ * surfaces, ink text, crimson and gold accents - the arda.ir paper look.
+ */
 :root {
-  --bg: #0a1310;
-  --bg-2: #0f1c16;
-  --panel: #14231b;
-  --panel-2: #1a2e23;
-  --text: #e9f1eb;
-  --muted: #a3bda9;
+  --bg: #3c3d2b;
+  --bg-2: #34362a;
+  --panel: #f4f0e6;
+  --panel-2: #ece5d4;
+  --text: #2b2618;
+  --muted: #5a523c;
 
-  --line: #2a4335;
-  --line-control: #5a7f68;
-  --accent: #2bb673;
-  --accent-2: #5ce08a;
-  --neg: #d9776e;
-  --user-color: #2bb673;
-  --char-color: #e0b44f;
-  --radius: 14px;
+  --on-dark: #f1ecdc;
+  --on-dark-muted: #cfc7ad;
+  --gold: #d9c27a;
+
+  --line: #d8cdb2;
+  --line-control: #8d7f5e;
+  --accent: #8f2c26;
+  --accent-2: #76561a;
+  --neg: #8a2f24;
+  --user-color: #8f2c26;
+  --char-color: #4f5a38;
+  --radius: 8px;
   --font: 'Vazirmatn', 'Tahoma', 'Segoe UI', system-ui, sans-serif;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 * {
@@ -70,15 +78,17 @@ html {
 
 body {
   margin: 0;
-  background: radial-gradient(1200px 600px at 50% -10%, #10201a, var(--bg));
-  color: var(--text);
+  background-color: var(--bg);
+  background-image: url('./assets/bg.jpg');
+  background-repeat: repeat;
+  color: var(--on-dark);
   font-family: var(--font);
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
 }
 
 a {
-  color: var(--accent-2);
+  color: var(--accent);
   text-decoration: none;
 }
 a:hover {
@@ -90,10 +100,10 @@ button {
 }
 
 #app {
-  max-width: 880px;
+  max-width: 860px;
   margin: 0 auto;
   padding: calc(1.5rem + env(safe-area-inset-top)) calc(1.25rem + env(safe-area-inset-right))
-    calc(4rem + env(safe-area-inset-bottom)) calc(1.25rem + env(safe-area-inset-left));
+    calc(2rem + env(safe-area-inset-bottom)) calc(1.25rem + env(safe-area-inset-left));
 }
 
 .skip-link {
@@ -105,7 +115,7 @@ button {
   inset-inline-start: 1rem;
   top: 1rem;
   background: var(--accent);
-  color: #000;
+  color: var(--on-dark);
   padding: 0.5rem 1rem;
   border-radius: 8px;
   z-index: 100;
@@ -129,9 +139,12 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.5rem 0 1.25rem;
-  border-bottom: 1px solid var(--line);
+  padding: 0.5rem 0 1rem;
+  border-bottom: 1px solid rgba(241, 236, 220, 0.3);
+  box-shadow: 0 4px 0 -3px rgba(241, 236, 220, 0.18);
   margin-bottom: 1.5rem;
+  color: var(--on-dark);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
 }
 .brand {
   display: flex;
@@ -141,28 +154,34 @@ button {
   font-size: 1.15rem;
 }
 .brand-mark {
-  color: var(--accent);
+  color: var(--gold);
 }
 .lang-toggle {
-  background: var(--panel);
-  color: var(--text);
-  border: 1px solid var(--line-control);
+  background: rgba(244, 240, 230, 0.08);
+  color: var(--on-dark);
+  border: 1px solid rgba(241, 236, 220, 0.45);
   border-radius: 999px;
   padding: 0.4rem 0.9rem;
   cursor: pointer;
   font-weight: 600;
 }
 .lang-toggle:hover {
-  border-color: var(--accent);
+  border-color: var(--gold);
+  background: rgba(244, 240, 230, 0.14);
 }
 
 /* cards */
 .card {
-  background: linear-gradient(180deg, var(--panel), var(--bg-2));
+  background: linear-gradient(180deg, #f8f4ea, var(--panel));
+  color: var(--text);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 1.5rem;
   margin-bottom: 1.25rem;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.35) inset,
+    0 2px 0 rgba(0, 0, 0, 0.18),
+    0 18px 40px -26px rgba(0, 0, 0, 0.75);
 }
 .intro {
   text-align: center;
@@ -171,8 +190,16 @@ button {
   margin: 0.25rem 0;
   font-size: 1.9rem;
 }
+.intro h1::after {
+  content: '❖';
+  display: block;
+  margin-top: 0.5rem;
+  color: var(--accent);
+  font-size: 0.8rem;
+  line-height: 1;
+}
 .subtitle {
-  color: var(--accent-2);
+  color: var(--accent);
   margin: 0.25rem 0 1rem;
 }
 .lead {
@@ -192,7 +219,7 @@ button {
   background: var(--panel-2);
   color: var(--text);
   padding: 0.65rem 1.1rem;
-  border-radius: 10px;
+  border-radius: 6px;
   cursor: pointer;
   font-weight: 600;
   font-size: 0.98rem;
@@ -203,6 +230,7 @@ button {
 }
 .btn:hover {
   border-color: var(--accent);
+  background: #f8f4ea;
 }
 .btn:active {
   transform: translateY(1px);
@@ -212,12 +240,13 @@ button {
   cursor: not-allowed;
 }
 .btn-primary {
-  background: linear-gradient(180deg, var(--accent), #1f9d6e);
-  color: #08230f;
-  border-color: var(--accent);
+  background: linear-gradient(180deg, #58643f, #4a5533);
+  color: var(--on-dark);
+  border-color: #3f4930;
 }
 .btn-primary:hover {
   filter: brightness(1.06);
+  background: linear-gradient(180deg, #58643f, #4a5533);
 }
 a.btn {
   display: inline-block;
@@ -234,13 +263,13 @@ a.btn {
 }
 .progress {
   height: 8px;
-  background: var(--panel-2);
+  background: #e3dbc6;
   border-radius: 999px;
   overflow: hidden;
 }
 .progress-bar {
   height: 100%;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  background: linear-gradient(90deg, #4f5a38, #8a6b2d);
   transition: width 0.2s;
 }
 
@@ -267,22 +296,23 @@ a.btn {
   gap: 0.7rem;
   padding: 0.7rem 0.9rem;
   border: 1px solid var(--line-control);
-  border-radius: 10px;
+  border-radius: 6px;
   cursor: pointer;
-  background: var(--panel-2);
+  background: #f6f1e5;
   transition:
     border-color 0.15s,
     background 0.15s;
 }
 .likert-option:hover {
-  border-color: var(--accent);
+  border-color: #4f5a38;
 }
 .likert-option.selected {
-  border-color: var(--accent);
-  background: #13261a;
+  border-color: #4f5a38;
+  background: #e9e1cc;
+  box-shadow: inset 0 0 0 1px #4f5a38;
 }
 .likert-option input {
-  accent-color: var(--accent);
+  accent-color: #4f5a38;
 }
 .likert-label {
   flex: 1;
@@ -305,8 +335,8 @@ a.btn {
   margin-top: 1rem;
   padding: 0.7rem 1rem;
   border: 1px solid var(--neg);
-  border-radius: 10px;
-  background: #2a1713;
+  border-radius: 6px;
+  background: #f7ebe4;
   color: var(--text);
   font-size: 0.92rem;
 }
@@ -351,15 +381,15 @@ a.btn {
   padding: 0.6rem 0.8rem;
   text-align: start;
   color: var(--text);
-  background: var(--panel-2);
+  background: #f6f1e5;
   border: 1px solid var(--line-control);
-  border-radius: 10px;
+  border-radius: 6px;
   cursor: pointer;
   font-size: 0.95rem;
 }
 .review-item:hover,
 .review-item:focus-visible {
-  border-color: var(--accent);
+  border-color: #4f5a38;
 }
 .review-num {
   color: var(--accent-2);
@@ -377,7 +407,7 @@ a.btn {
   white-space: nowrap;
 }
 .review-edit {
-  color: var(--accent-2);
+  color: var(--accent);
   font-size: 0.85rem;
   white-space: nowrap;
 }
@@ -399,14 +429,19 @@ a.btn {
 
 /* result */
 .result-title {
+  color: var(--on-dark);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
   font-size: 1.7rem;
 }
 .match {
   position: relative;
 }
 .match-primary {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent) inset;
+  border-color: #4f5a38;
+  box-shadow:
+    inset 0 0 0 1px #4f5a38,
+    0 2px 0 rgba(0, 0, 0, 0.18),
+    0 18px 40px -26px rgba(0, 0, 0, 0.75);
 }
 .match-head {
   display: flex;
@@ -416,8 +451,8 @@ a.btn {
   margin-bottom: 1rem;
 }
 .match-badge {
-  background: var(--accent);
-  color: #08230f;
+  background: #4f5a38;
+  color: var(--on-dark);
   font-weight: 700;
   padding: 0.25rem 0.7rem;
   border-radius: 999px;
@@ -447,7 +482,7 @@ a.btn {
 .why h3 {
   margin: 0 0 0.4rem;
   font-size: 1.05rem;
-  color: var(--accent-2);
+  color: var(--accent);
 }
 
 .shadow-help {
@@ -467,7 +502,7 @@ a.btn {
   padding-top: 0.75rem;
 }
 .match-selection-note {
-  color: var(--muted);
+  color: var(--on-dark-muted);
   font-size: 0.9rem;
   margin: 0.75rem 0 1.25rem;
 }
@@ -513,7 +548,7 @@ a.btn {
   gap: 0.5rem;
 }
 .chip {
-  background: var(--panel-2);
+  background: #efe8d6;
   border: 1px solid var(--line);
   border-radius: 999px;
   padding: 0.35rem 0.8rem;
@@ -563,7 +598,7 @@ a.btn {
 .bar {
   position: relative;
   height: 10px;
-  background: var(--bg-2);
+  background: #e6dec9;
   border-radius: 999px;
   overflow: hidden;
 }
@@ -634,10 +669,10 @@ a.btn {
 }
 .share-link-input {
   flex: 1 1 100%;
-  background: var(--panel-2);
+  background: #f6f1e5;
   color: var(--text);
   border: 1px solid var(--line-control);
-  border-radius: 8px;
+  border-radius: 6px;
   padding: 0.5rem 0.7rem;
   font-family: inherit;
   font-size: 0.9rem;
@@ -650,10 +685,10 @@ a.btn {
   margin-top: 1rem;
 }
 .share-label select {
-  background: var(--panel-2);
+  background: #f6f1e5;
   color: var(--text);
   border: 1px solid var(--line-control);
-  border-radius: 8px;
+  border-radius: 6px;
   padding: 0.4rem;
   font-family: inherit;
 }
@@ -661,10 +696,10 @@ a.btn {
   width: 100%;
   max-width: 600px;
   height: auto;
-  border-radius: 10px;
+  border-radius: 6px;
   border: 1px solid var(--line);
   margin-top: 1rem;
-  background: #0f1419;
+  background: #efe8d7;
 }
 
 .restart {
@@ -673,11 +708,13 @@ a.btn {
 
 /* footer */
 .site-footer {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid rgba(241, 236, 220, 0.3);
+  box-shadow: 0 -4px 0 -3px rgba(241, 236, 220, 0.18);
   margin-top: 2rem;
   padding-top: 1.25rem;
-  color: var(--muted);
+  color: var(--on-dark-muted);
   font-size: 0.85rem;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
 }
 .footer-note {
   margin: 0 0 0.5rem;
@@ -706,10 +743,11 @@ a.btn {
   margin: 0 auto;
   width: max-content;
   max-width: 90vw;
-  background: var(--accent);
-  color: #08230f;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--accent);
   padding: 0.7rem 1.2rem;
-  border-radius: 10px;
+  border-radius: 6px;
   font-weight: 600;
   opacity: 0;
   transform: translateY(10px);
@@ -718,6 +756,7 @@ a.btn {
     transform 0.2s;
   pointer-events: none;
   z-index: 200;
+  box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.8);
 }
 .toast.show {
   opacity: 1;
@@ -726,8 +765,17 @@ a.btn {
 
 /* a11y */
 :focus-visible {
-  outline: 2px solid var(--accent-2);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+.lang-toggle:focus-visible,
+.skip-link:focus-visible {
+  outline-color: var(--gold);
+}
+
+::selection {
+  background: #d8cdb2;
+  color: #2b2618;
 }
 
 .match-links {
