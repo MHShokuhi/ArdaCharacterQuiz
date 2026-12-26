@@ -110,7 +110,7 @@ for (const c of CHARACTERS) {
   }
   if (!ERAS.has(c.era)) errors.push(`${w}: bad era '${c.era}'`);
   if (!c.crest || !CREST_KEY_SET.has(c.crest)) errors.push(`${w}: crest '${c.crest}' missing or unknown`);
-  if (typeof c.firstAge !== 'boolean') errors.push(`${w}: firstAge must be boolean`);
+  if (typeof c.appearedInFirstAge !== 'boolean') errors.push(`${w}: appearedInFirstAge must be boolean`);
   if (typeof c.matchable !== 'boolean') errors.push(`${w}: matchable must be boolean`);
   if (c.flawedTwin !== undefined && typeof c.flawedTwin !== 'boolean') errors.push(`${w}: flawedTwin must be boolean`);
   // fame breaks close-match ties; a typo like 5 or -1
@@ -166,7 +166,7 @@ for (const c of CHARACTERS) {
 
 // pool requirements
 const matchable = CHARACTERS.filter((c) => c.matchable);
-const fa = matchable.filter((c) => c.firstAge);
+const fa = matchable.filter((c) => c.appearedInFirstAge);
 if (matchable.length < 80) errors.push(`only ${matchable.length} matchable characters, want >=80`);
 if (matchable.length > 160) errors.push(`${matchable.length} matchable characters, want <=160`);
 if (fa.length < 5) errors.push(`only ${fa.length} First Age matchable characters`);
@@ -175,7 +175,7 @@ if (fa.length < 5) errors.push(`only ${fa.length} First Age matchable characters
 const counts = {
   total: CHARACTERS.length,
   matchable: matchable.length,
-  firstAgeMatchable: fa.length,
+  firstAgeAppearanceMatchable: fa.length,
   withShadowTwin: CHARACTERS.filter((c) => c.shadowTwin).length,
   axes: AXIS_COUNT,
   questions: QUESTIONS.length,

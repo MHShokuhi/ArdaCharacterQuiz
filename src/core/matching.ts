@@ -41,6 +41,14 @@ export const NEUTRAL_SLUGS = ['bilbo-baggins', 'samwise-gamgee', 'frodo', 'merry
 // small numeric helpers
 // ---------------------------------------------------------------------------
 
+/** True for an all-zero (zero mean, zero variance) user vector; a constant non-zero vector is not neutral. */
+export function isNeutralProfile(vector: readonly number[]): boolean {
+  const dims = Math.max(1, vector.length);
+  const mean = vector.reduce((s, x) => s + x, 0) / dims;
+  const variance = vector.reduce((s, x) => s + (x - mean) ** 2, 0) / dims;
+  return variance < 1e-12 && Math.abs(mean) < 1e-12;
+}
+
 export function clamp(x: number, lo: number, hi: number): number {
   if (typeof x !== 'number' || Number.isNaN(x)) return 0;
   return x < lo ? lo : x > hi ? hi : x;
@@ -639,7 +647,8 @@ export function findShadowTwin(input: ShadowInput): MatchResult | null {
 /**
  * Best-known character among the user's closest matches. This never affects
  * the primary: it is a second, familiar face for the result screen. Candidates
- * are the closest `topN` by score after removing `excludeSlugs` (the primary and shadow).
+ * are the closest `topN` by score, then with `excludeSlugs` (the primary and shadow) removed,
+ * so the "ten closest matches" wording counts the excluded primary/shadow too.
  * Highest fame wins; score then slug break ties. Returns null when the best
  * candidate is below `minFame`, so a deep-lore cast is not labelled "iconic".
  */
@@ -653,8 +662,8 @@ export function findIconicCompanion(
   const pool = ranked
     .slice()
     .sort((a, b) => (b.score !== a.score ? b.score - a.score : a.character.slug.localeCompare(b.character.slug)))
-    .filter((r) => !excluded.has(r.character.slug))
-    .slice(0, Math.max(0, topN));
+    .slice(0, Math.max(0, topN))
+    .filter((r) => !excluded.has(r.character.slug));
   let best: MatchResult | null = null;
   for (const r of pool) {
     if (!best) {
@@ -707,10 +716,7 @@ export function match(args: MatchArgs): MatchOutput {
   // personality signal. Use a curated everyman pool instead of letting fame
   // and slug order pick an arbitrary result. A constant NON-zero vector still
   // carries magnitude (Euclidean term ranks it), so it is not "neutral".
-  const dims = Math.max(1, built.vector.length);
-  const mean = built.vector.reduce((s, x) => s + x, 0) / dims;
-  const variance = built.vector.reduce((s, x) => s + (x - mean) ** 2, 0) / dims;
-  const isAllNeutral = variance < 1e-12 && Math.abs(mean) < 1e-12;
+  const isAllNeutral = isNeutralProfile(built.vector);
   const neutralPool = isAllNeutral ? ranked.filter((r) => NEUTRAL_SLUGS.includes(r.character.slug)) : [];
 
   const primary = pickFamiliarMatch(neutralPool.length > 0 ? neutralPool : ranked);

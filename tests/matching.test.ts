@@ -16,6 +16,7 @@ import {
   match,
   findShadowTwin,
   findIconicCompanion,
+  isNeutralProfile,
   topReasons,
   FULL_RANGE,
 } from '../src/core/matching';
@@ -34,7 +35,7 @@ function fakeChar(slug: string, vector: number[], extra: Partial<Character> = {}
     kind: 'mortal',
     houseColors: ['#000000', '#ffffff'],
     era: 'first-age',
-    firstAge: true,
+    appearedInFirstAge: true,
     matchable: true,
     vector,
     ardaUrl: 'https://arda.ir/encyclopediaofarda/',
@@ -578,6 +579,16 @@ describe('findShadowTwin', () => {
   });
 });
 
+describe('isNeutralProfile', () => {
+  it('true only for an all-zero vector', () => {
+    expect(isNeutralProfile([0, 0, 0])).toBe(true);
+    expect(isNeutralProfile([])).toBe(true);
+    expect(isNeutralProfile([1, 1, 1])).toBe(false); // constant non-zero carries magnitude
+    expect(isNeutralProfile([0, 1, 0])).toBe(false);
+    expect(isNeutralProfile([2, -2])).toBe(false);
+  });
+});
+
 describe('findIconicCompanion', () => {
   const result = (slug: string, score: number, fame: number): MatchResult => ({
     character: fakeChar(slug, new Array(D).fill(0), { fame }),
@@ -602,14 +613,15 @@ describe('findIconicCompanion', () => {
     expect(findIconicCompanion(ranked, ['primary'])?.character.slug).toBe('known');
   });
 
-  it('excludes before slicing, so the pool still holds N candidates', () => {
+  it('slices to the top N before excluding, so an 11th-by-score character is out of the pool', () => {
     const ranked = [
       result('primary', 0.9, 1),
       ...Array.from({ length: 9 }, (_, i) => result(`x${i}`, 0.89 - i * 0.01, 0.4)),
-      result('tenth', 0.8, 1),
+      result('eleventh', 0.8, 1),
     ];
-    // 'tenth' is 11th by score but 10th after excluding the primary.
-    expect(findIconicCompanion(ranked, ['primary'])?.character.slug).toBe('tenth');
+    // 'eleventh' is 11th by score; the top-10 slice (primary included) excludes it,
+    // even though removing the primary first would have pulled it into the pool.
+    expect(findIconicCompanion(ranked, ['primary'])).toBeNull();
   });
 
   it('returns null when nothing in the top is well known', () => {
@@ -699,7 +711,7 @@ describe('First Age characters can be the primary match', () => {
     });
     expect(out.userVector).toEqual(CHARACTERS.find((c) => c.slug === 'feanor')!.vector);
     expect(out.primary.character.slug).toBe('feanor');
-    expect(out.primary.character.firstAge).toBe(true);
+    expect(out.primary.character.appearedInFirstAge).toBe(true);
   });
 
   it('Elwë (Thingol) wins outright when the user answers exactly like him', () => {
@@ -710,7 +722,7 @@ describe('First Age characters can be the primary match', () => {
       characters: CHARACTERS,
     });
     expect(out.primary.character.slug).toBe('elwe-thingol');
-    expect(out.primary.character.firstAge).toBe(true);
+    expect(out.primary.character.appearedInFirstAge).toBe(true);
   });
 
   it('exact Gandalf / Fëanor answers return them as primary', () => {
@@ -738,6 +750,6 @@ describe('First Age characters can be the primary match', () => {
     expect(out.primary.score).toBeGreaterThanOrEqual(best - FAMILIARITY_MATCH_MARGIN);
     const byScore = [...out.ranked].sort((a, b) => b.score - a.score);
     expect(byScore[0]!.character.slug).toBe('feanor');
-    expect(byScore.slice(0, 10).some((r) => r.character.firstAge)).toBe(true);
+    expect(byScore.slice(0, 10).some((r) => r.character.appearedInFirstAge)).toBe(true);
   });
 });

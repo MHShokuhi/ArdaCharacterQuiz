@@ -5,7 +5,7 @@ const footerLogo = new URL('./img/footer-logo.png', import.meta.url).href;
 import { AXES, AXIS_IDS } from './data/axes';
 import { CHARACTERS, MATCHABLE_CHARACTERS } from './data/characters';
 import { QUESTIONS, LIKERT } from './data/questions';
-import { FAMILIARITY_MATCH_MARGIN, findIconicCompanion, match, rawTopMatch } from './core/matching';
+import { FAMILIARITY_MATCH_MARGIN, findIconicCompanion, isNeutralProfile, match, rawTopMatch } from './core/matching';
 import type { Answer, MatchOutput } from './core/types';
 import {
   explainMatch,
@@ -457,6 +457,8 @@ function renderResult(): HTMLElement {
     return sec;
   }
   const s = S();
+  // Prefetch the OG card PNG so a later share click can attach/copy it immediately.
+  void ogBlobEntry(out).promise;
 
   const heading = el('h1', 'result-title');
   heading.tabIndex = -1;
@@ -469,7 +471,11 @@ function renderResult(): HTMLElement {
   // The all-neutral everyman pool can sit further than the margin below the
   // raw top; the familiarity note would then be false. Only show it inside the cap.
   const familiarityGap = rawTop.similarity - out.primary.similarity;
-  if (rawTop.character.slug !== out.primary.character.slug && familiarityGap <= FAMILIARITY_MATCH_MARGIN + 1e-9) {
+  if (
+    !isNeutralProfile(out.userVector) &&
+    rawTop.character.slug !== out.primary.character.slug &&
+    familiarityGap <= FAMILIARITY_MATCH_MARGIN + 1e-9
+  ) {
     const note = el('p', 'match-selection-note');
     note.textContent = s.familiarityNote;
     sec.appendChild(note);
@@ -523,21 +529,23 @@ function renderResult(): HTMLElement {
     infoGrid.appendChild(closeCard);
   }
 
-  // top traits
+  // top traits (omitted entirely for a neutral profile with no qualifying axis)
   const top = topUserTraits(out.userVector, 3);
-  const traitsCard = el('section', 'card breakdown');
-  const traitsH = el('h2');
-  traitsH.textContent = s.topTraits;
-  traitsCard.appendChild(traitsH);
-  const chips = el('div', 'chips');
-  for (const tr of top) {
-    const chip = el('span', 'chip');
-    const pole = poleFor(tr.value, tr.axisId, state.lang);
-    chip.textContent = `${axisName(tr.axisId, state.lang)}: ${pole}`;
-    chips.appendChild(chip);
+  if (top.length > 0) {
+    const traitsCard = el('section', 'card breakdown');
+    const traitsH = el('h2');
+    traitsH.textContent = s.topTraits;
+    traitsCard.appendChild(traitsH);
+    const chips = el('div', 'chips');
+    for (const tr of top) {
+      const chip = el('span', 'chip');
+      const pole = poleFor(tr.value, tr.axisId, state.lang);
+      chip.textContent = `${axisName(tr.axisId, state.lang)}: ${pole}`;
+      chips.appendChild(chip);
+    }
+    traitsCard.appendChild(chips);
+    infoGrid.appendChild(traitsCard);
   }
-  traitsCard.appendChild(chips);
-  infoGrid.appendChild(traitsCard);
   sec.appendChild(infoGrid);
 
   // breakdown table
@@ -749,6 +757,7 @@ function renderShare(out: MatchOutput): HTMLElement {
   }
   sel.addEventListener('change', () => {
     state.cardLang = sel.value as CardLang;
+    void ogBlobEntry(out).promise; // prefetch the card in the new language
     void paintPreview(preview, out); // re-paint in the chosen card language
   });
   langLabel.appendChild(sel);
@@ -849,52 +858,134 @@ function shareLine(out: MatchOutput): string {
   return interpolate(S().shareLine, { name });
 }
 
+interface OgBlobEntry {
+  out: MatchOutput;
+  lang: CardLang;
+  promise: Promise<Blob | null>;
+  blob: Blob | null;
+  ready: boolean;
+}
+
+let ogCache: OgBlobEntry | null = null;
+
+/** Prefetched OG PNG for one result + card language; failures resolve to null (never reject) and are not cached. */
+function ogBlobEntry(out: MatchOutput): OgBlobEntry {
+  if (ogCache && ogCache.out === out && ogCache.lang === state.cardLang) return ogCache;
+  const lang = state.cardLang;
+  const data = cardData(out);
+  const entry: OgBlobEntry = { out, lang, blob: null, ready: false, promise: Promise.resolve(null) };
+  entry.promise = (async (): Promise<Blob | null> => {
+    try {
+      const blob = await renderCardPng(data, lang, 'og', document.fonts);
+      entry.blob = blob;
+      entry.ready = true;
+      return blob;
+    } catch (err) {
+      console.error(err);
+      entry.ready = true;
+      if (ogCache === entry) ogCache = null; // let a later click retry
+      return null;
+    }
+  })();
+  ogCache = entry;
+  return entry;
+}
+
 async function shareSocial(out: MatchOutput, fallbackUrl: string): Promise<void> {
   const text = `${shareLine(out)}\n${shareHomeUrl()}`;
   const title = S().appTitle;
   const c = out.primary.character;
   const canCopyImage = typeof ClipboardItem !== 'undefined' && typeof navigator.clipboard?.write === 'function';
   const canNativeShare = typeof navigator.share === 'function' && typeof navigator.canShare === 'function';
+  const entry = ogBlobEntry(out);
+  const fileName = `arda-${c.slug}-og.png`;
 
-  // No way to bring the image along: open the platform intent right away,
-  // synchronously, so the popup blocker never eats it.
+  // Synchronous capability probe (still inside the click's user activation):
+  // file sharing via the OS sheet when the prefetched blob is already here,
+  // otherwise a dummy file of the same type decides the route before any await.
+  let fileShareAvailable = false;
+  if (canNativeShare) {
+    try {
+      const probe = entry.ready && entry.blob ? entry.blob : new File([], fileName, { type: 'image/png' });
+      const probeFile = probe instanceof File ? probe : new File([probe], fileName, { type: 'image/png' });
+      fileShareAvailable = navigator.canShare({ files: [probeFile] });
+    } catch {
+      fileShareAvailable = false;
+    }
+  }
+
+  // No way to bring the image along: open the intent right away.
   if (!canNativeShare && !canCopyImage) {
     window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
     return;
   }
+  const openIntent = (): void => {
+    window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
+  };
 
-  let blob: Blob | null = null;
-  try {
-    blob = await renderCardPng(cardData(out), state.cardLang, 'og', document.fonts);
-  } catch (err) {
-    console.error(err);
+  const tryNativeShare = async (blob: Blob): Promise<'shared' | 'aborted' | 'unavailable'> => {
+    try {
+      const file = new File([blob], fileName, { type: 'image/png' });
+      const payload: ShareData = { title, text, files: [file] };
+      if (!navigator.canShare(payload)) return 'unavailable';
+      await navigator.share(payload);
+      return 'shared';
+    } catch (err) {
+      if (err instanceof DOMException && err.name === 'AbortError') return 'aborted';
+      console.error(err);
+      return 'unavailable';
+    }
+  };
+
+  // Ready blob + file sharing: share the image directly, in the click path.
+  let blob: Blob | null = entry.ready ? entry.blob : null;
+  if (blob && fileShareAvailable) {
+    const outcome = await tryNativeShare(blob);
+    if (outcome === 'shared' || outcome === 'aborted') return;
   }
 
-  if (blob && canNativeShare) {
-    try {
-      const file = new File([blob], `arda-${c.slug}-og.png`, { type: 'image/png' });
-      const payload: ShareData = { title, text, files: [file] };
-      if (navigator.canShare(payload)) {
-        await navigator.share(payload);
-        return;
-      }
-    } catch (err) {
-      if (err instanceof DOMException && err.name === 'AbortError') return;
-      console.error(err);
+  if (!blob) {
+    // Pending prefetch: do NOT open the intent yet. Opening a tab can steal
+    // focus and make clipboard.write reject with NotAllowedError
+    // ("Document is not focused"). Await the blob while this document stays
+    // focused, then initiate the copy and open the intent together below.
+    // (The prefetch starts at result render, so this is normally already ready.)
+    blob = await entry.promise;
+    if (blob && fileShareAvailable) {
+      const outcome = await tryNativeShare(blob);
+      if (outcome === 'shared' || outcome === 'aborted') return;
     }
   }
 
-  // No native file sharing: put the card on the clipboard so it can be pasted into the post.
-  if (blob && canCopyImage) {
+  if (!blob) {
+    openIntent();
+    return;
+  }
+
+  // No native file sharing: put the card on the clipboard so it can be pasted
+  // into the post. Initiate clipboard.write FIRST, while this document still
+  // has focus (the call is synchronous even though its promise settles later),
+  // then open the intent synchronously in the same task, then await the copy.
+  if (canCopyImage) {
+    let copyPromise: Promise<void>;
     try {
-      await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+      copyPromise = navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+    } catch (err) {
+      console.error(err);
+      openIntent();
+      return;
+    }
+    openIntent();
+    try {
+      await copyPromise;
       toast(S().cardImageCopied);
     } catch (err) {
       console.error(err);
     }
+    return;
   }
 
-  window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
+  openIntent();
 }
 
 function cardStrings(): {

@@ -3,7 +3,7 @@
  * Reads per-axis contributions; names axes and poles shared by user and character.
  */
 import { AXES, axisById } from '../data/axes';
-import { topReasons } from './matching';
+import { isNeutralProfile, topReasons } from './matching';
 import type { AxisContribution, Character, MatchResult } from './types';
 
 export interface Bilingual {
@@ -16,8 +16,8 @@ export function poleFor(value: number, axisId: string, lang: 'en' | 'fa'): strin
   if (!axis) return '';
   const pos = lang === 'fa' ? axis.positiveFa : axis.positiveEn;
   const neg = lang === 'fa' ? axis.negativeFa : axis.negativeEn;
-  if (value > 0.25) return pos;
-  if (value < -0.25) return neg;
+  if (value >= 0.25) return pos;
+  if (value <= -0.25) return neg;
   return lang === 'fa' ? 'متعادل' : 'balanced';
 }
 
@@ -29,16 +29,18 @@ export function axisName(axisId: string, lang: 'en' | 'fa'): string {
 
 /**
  * Pole label for one axis using the character's own score (the share card's
- * trait list); falls back to the axis id when the score is balanced.
+ * trait list). Balanced scores render the localized 'balanced' label; an
+ * unknown axis yields '' (from `poleFor`), never a pole.
  */
 export function characterPoleLabel(character: Character, axisId: string, lang: 'en' | 'fa'): string {
   const idx = AXES.findIndex((x) => x.id === axisId);
-  return poleFor(character.vector[idx] ?? 0, axisId, lang) || axisId;
+  return poleFor(character.vector[idx] ?? 0, axisId, lang);
 }
 
-/** Top-N highest-magnitude user traits. */
+/** Top-N highest-magnitude user traits; neutral axes (|value| < 0.25) are excluded, so a balanced profile yields none. */
 export function topUserTraits(userVector: number[], k = 3): { axisId: string; value: number }[] {
   return AXES.map((a, i) => ({ axisId: a.id, value: userVector[i] ?? 0 }))
+    .filter((t) => Math.abs(t.value) >= 0.25)
     .sort((a, b) => Math.abs(b.value) - Math.abs(a.value))
     .slice(0, k);
 }
@@ -60,7 +62,7 @@ export function explainMatch(match: MatchResult, k = 3): Bilingual {
   const nameFa = match.character.name.fa;
   const chosen = sharedReasons(match, k);
 
-  if (match.topReasons.length === 0) {
+  if (isNeutralProfile(match.contributions.map((c) => c.user))) {
     return {
       en: `You matched ${nameEn} on a balanced profile across all axes.`,
       fa: `بر اساس نمایه‌ی متعادل شما در همه‌ی محورها، ${nameFa} همتای شماست.`,
@@ -126,7 +128,10 @@ export function explainShadow(primary: MatchResult, shadow: MatchResult): Biling
   const inverted = best.inverted;
 
   // Cite another axis only when user and shadow actually share its pole.
-  const shared = shadow.contributions.find((t) => t.axisId !== best.axisId && isSharedDirection(t));
+  const shared = topReasons(
+    shadow.contributions.filter((t) => t.axisId !== best.axisId && isSharedDirection(t)),
+    1,
+  )[0];
   const sharedEn = shared ? axisName(shared.axisId, 'en') : '';
   const sharedFa = shared ? axisName(shared.axisId, 'fa') : '';
 

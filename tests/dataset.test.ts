@@ -107,7 +107,7 @@ describe('characters', () => {
     }
   });
   it('enough First Age matchable', () =>
-    expect(MATCHABLE_CHARACTERS.filter((c) => c.firstAge).length).toBeGreaterThanOrEqual(5));
+    expect(MATCHABLE_CHARACTERS.filter((c) => c.appearedInFirstAge).length).toBeGreaterThanOrEqual(5));
   it('no banned dash in our English prose', () => {
     for (const c of CHARACTERS) {
       expect(BANNED_DASH.test(c.name.en)).toBe(false);

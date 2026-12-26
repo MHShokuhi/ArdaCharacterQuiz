@@ -83,7 +83,7 @@ export type FinishOutcome = { kind: 'warn' | 'result'; state: SessionState };
 /** Finish: show the result, or jump to the first unanswered question. */
 export function tryFinish(state: SessionState, questionIds: readonly string[]): FinishOutcome {
   const first = firstUnanswered(state, questionIds);
-  if (first !== -1) return { kind: 'warn', state: { ...state, incompleteWarning: true, step: first } };
+  if (first !== -1) return { kind: 'warn', state: { ...state, screen: 'quiz', incompleteWarning: true, step: first } };
   return { kind: 'result', state: { ...state, incompleteWarning: false, screen: 'result' } };
 }
 

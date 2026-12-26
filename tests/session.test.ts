@@ -64,6 +64,18 @@ describe('session', () => {
     expect(out.state.incompleteWarning).toBe(false);
   });
 
+  it('tryFinish from review with gaps returns to the quiz at the first unanswered question', () => {
+    let s = startQuiz(createSession());
+    s = answerQuestion(s, 'q1', 1, ids);
+    s = openReview(s);
+    expect(s.screen).toBe('review');
+    const out = tryFinish(s, ids);
+    expect(out.kind).toBe('warn');
+    expect(out.state.screen).toBe('quiz');
+    expect(out.state.step).toBe(1);
+    expect(out.state.incompleteWarning).toBe(true);
+  });
+
   it('completing the last answer clears an existing warning', () => {
     let s = startQuiz(createSession());
     s = answerQuestion(s, 'q1', 1, ids);

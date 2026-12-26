@@ -18,7 +18,7 @@
 - **Primary match.** Bounded familiarity tie-break over all 155 matchable characters; **shadow / flawed twin** (curated `shadowTwin`, with an algorithmic inversion fallback).
 - **Iconic companion.** Alongside your best match, the result shows the best-known character among your ten closest matches, so a familiar face is never buried by deep-lore near-ties.
 - **Dynamic explanation.** Bilingual (Farsi/English) breakdown of which axes you share, reading your actual scores.
-- **Shareable result cards.** HTML5 `<canvas>` PNG generation, Persian OR English (one language per card, user picks), Open Graph `1200x630`, Instagram story `1080x1920`, heraldic shield from house colors + crest, top 3 traits. Share to Telegram / X. Shareable no-server link encodes your answers.
+- **Shareable result cards.** HTML5 `<canvas>` PNG generation, Persian OR English (one language per card, user picks), Open Graph `1200x630`, Instagram story `1080x1920`, heraldic shield from house colors + crest, up to top 3 matching traits. Share to Telegram / X. Shareable no-server link encodes your answers.
 - **Bilingual Farsi/English.** Default Farsi (`lang="fa"`, `dir="rtl"`), English toggle, self-hosted Vazirmatn (SIL OFL), full i18n parity tests; switch between the two languages. Simplified heraldic shields are original; Tolkien heraldry varies by source.
 - **Zero compute.** No serverless functions, no edge workers, no API. Optional Cloudflare Turnstile guidance for any backend you later add: `docs/TURNSTILE.md`.
 

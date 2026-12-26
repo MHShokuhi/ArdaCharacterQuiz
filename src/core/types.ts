@@ -93,8 +93,8 @@ export interface Character {
   /** Optional crest symbol key drawn on the canvas shield. */
   crest?: CrestKey;
   era: Era;
-  /** Primarily a First Age character. */
-  firstAge: boolean;
+  /** Whether the character appears in the First Age, regardless of primary era. */
+  appearedInFirstAge: boolean;
   /** Whether this character can be returned as a match. */
   matchable: boolean;
   /** Editorial recognition 0..1 (not canon truth); used within the close-match margin and for the iconic companion. */
