@@ -138,7 +138,22 @@ function render(): void {
 function renderHeader(): HTMLElement {
   const header = el('header', 'site-header');
   const brand = el('div', 'brand');
-  brand.innerHTML = html`<span class="brand-mark" aria-hidden="true">✦</span
+  brand.innerHTML = html`<span class="brand-mark" aria-hidden="true"
+      ><svg
+        viewBox="0 0 24 24"
+        width="1.25em"
+        height="1.25em"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linejoin="round"
+      >
+        <circle cx="12" cy="14" r="6.5" />
+        <path d="M9.5 8.5 12 4l2.5 4.5-2.5 2-2.5-2Z" />
+        <text x="12" y="17.4" text-anchor="middle" font-size="9" font-weight="700" fill="currentColor" stroke="none">
+          ?
+        </text>
+      </svg></span
     ><span class="brand-name">${S().appTitle}</span>`;
   header.appendChild(brand);
   const langBtn = el('button', 'lang-toggle');
