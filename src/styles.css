@@ -412,11 +412,6 @@ a.btn {
   font-weight: 700;
   min-width: 2ch;
 }
-.review-q {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
 .review-a {
   color: var(--muted);
   font-size: 0.85rem;
