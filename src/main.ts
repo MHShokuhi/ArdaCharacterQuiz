@@ -232,10 +232,17 @@ function renderQuiz(): HTMLElement {
   const h1 = el('h1', 'visually-hidden');
   h1.textContent = S().appTitle;
   sec.appendChild(h1);
-  const total = QUESTIONS.length;
-  const q = QUESTIONS[state.step]!;
-  const selected = state.answers.get(q.id);
 
+  const q = QUESTIONS[state.step]!;
+  sec.appendChild(renderQuizProgress());
+  sec.appendChild(renderQuestion(q));
+  sec.appendChild(renderQuizNav());
+  if (state.incompleteWarning) sec.appendChild(renderQuizWarning());
+  return sec;
+}
+
+function renderQuizProgress(): HTMLElement {
+  const total = QUESTIONS.length;
   const progressWrap = el('div', 'progress-wrap');
   const pct = Math.round(((state.step + 1) / total) * 100);
   const progressText = numText(interpolate(S().progress, { n: state.step + 1, total }));
@@ -252,8 +259,11 @@ function renderQuiz(): HTMLElement {
       <div class="progress-bar"></div>
     </div>`;
   progressWrap.querySelector<HTMLElement>('.progress-bar')?.style.setProperty('width', `${pct}%`);
-  sec.appendChild(progressWrap);
+  return progressWrap;
+}
 
+function renderQuestion(q: (typeof QUESTIONS)[number]): HTMLElement {
+  const selected = state.answers.get(q.id);
   const qEl = el('fieldset', 'question');
   const legend = el('legend', 'question-text');
   legend.textContent = state.lang === 'fa' ? q.text.fa : q.text.en;
@@ -287,8 +297,10 @@ function renderQuiz(): HTMLElement {
     scale.appendChild(label);
   }
   qEl.appendChild(scale);
-  sec.appendChild(qEl);
+  return qEl;
+}
 
+function renderQuizNav(): HTMLElement {
   const nav = el('div', 'quiz-nav');
   const back = el('button', 'btn');
   back.type = 'button';
@@ -313,7 +325,7 @@ function renderQuiz(): HTMLElement {
   review.addEventListener('click', openReview);
   nav.appendChild(review);
 
-  const isLast = state.step === total - 1;
+  const isLast = state.step === QUESTIONS.length - 1;
   const complete = isComplete(sessionSnapshot(), questionIds);
   const next = el('button', 'btn btn-primary');
   next.type = 'button';
@@ -341,26 +353,25 @@ function renderQuiz(): HTMLElement {
     window.scrollTo({ top: 0, behavior: 'instant' });
   });
   nav.appendChild(next);
-  sec.appendChild(nav);
+  return nav;
+}
 
-  if (state.incompleteWarning) {
-    const warn = el('p', 'quiz-warning');
-    warn.setAttribute('role', 'alert');
-    const warnText = el('span');
-    warnText.textContent = S().mustAnswerAll;
-    warn.appendChild(warnText);
-    const dismiss = el('button', 'quiz-warning-dismiss');
-    dismiss.type = 'button';
-    dismiss.setAttribute('aria-label', S().dismissWarning);
-    dismiss.textContent = '×';
-    dismiss.addEventListener('click', () => {
-      state.incompleteWarning = false;
-      warn.remove();
-    });
-    warn.appendChild(dismiss);
-    sec.appendChild(warn);
-  }
-  return sec;
+function renderQuizWarning(): HTMLElement {
+  const warn = el('p', 'quiz-warning');
+  warn.setAttribute('role', 'alert');
+  const warnText = el('span');
+  warnText.textContent = S().mustAnswerAll;
+  warn.appendChild(warnText);
+  const dismiss = el('button', 'quiz-warning-dismiss');
+  dismiss.type = 'button';
+  dismiss.setAttribute('aria-label', S().dismissWarning);
+  dismiss.textContent = '×';
+  dismiss.addEventListener('click', () => {
+    state.incompleteWarning = false;
+    warn.remove();
+  });
+  warn.appendChild(dismiss);
+  return warn;
 }
 
 function openReview(): void {
@@ -482,31 +493,55 @@ function renderResult(): HTMLElement {
 
   // primary
   sec.appendChild(matchCard(out.primary, s.primaryMatch, true));
-  const rawTop = rawTopMatch(out.ranked);
-  // The all-neutral everyman pool can sit further than the margin below the
-  // raw top; the familiarity note would then be false. Only show it inside the cap.
-  const familiarityGap = rawTop.similarity - out.primary.similarity;
-  if (
-    !isNeutralProfile(out.userVector) &&
-    rawTop.character.slug !== out.primary.character.slug &&
-    familiarityGap <= FAMILIARITY_MATCH_MARGIN + 1e-9
-  ) {
-    const note = el('p', 'match-selection-note');
-    note.textContent = s.familiarityNote;
-    sec.appendChild(note);
-  }
+  const note = renderFamiliarityNote(out);
+  if (note) sec.appendChild(note);
 
   // iconic companion + shadow twin share a row on desktop.
   // The iconic companion is display only: it never changes the primary.
   const shadowSlug = out.shadowTwin?.character.slug;
   const iconic = findIconicCompanion(out.ranked, [out.primary.character.slug, shadowSlug ?? '']);
-  const companionGrid = el('div', 'result-grid');
+  const companionGrid = renderCompanions(out, s, iconic);
+  if (companionGrid) sec.appendChild(companionGrid);
+
+  sec.appendChild(renderInfoGrid(out, shadowSlug, iconic));
+  sec.appendChild(renderBreakdown(out));
+  sec.appendChild(renderShare(out));
+  sec.appendChild(renderRestart());
+
+  return sec;
+}
+
+/** Familiarity note when a well-known near-tie displaced the raw top match. */
+function renderFamiliarityNote(out: MatchOutput): HTMLElement | null {
+  const rawTop = rawTopMatch(out.ranked);
+  // The all-neutral everyman pool can sit further than the margin below the
+  // raw top; the familiarity note would then be false. Only show it inside the cap.
+  const familiarityGap = rawTop.similarity - out.primary.similarity;
+  if (
+    isNeutralProfile(out.userVector) ||
+    rawTop.character.slug === out.primary.character.slug ||
+    familiarityGap > FAMILIARITY_MATCH_MARGIN + 1e-9
+  ) {
+    return null;
+  }
+  const note = el('p', 'match-selection-note');
+  note.textContent = S().familiarityNote;
+  return note;
+}
+
+/** Iconic companion and shadow twin cards, sharing a row on desktop. */
+function renderCompanions(
+  out: MatchOutput,
+  s: ReturnType<typeof t>,
+  iconic: ReturnType<typeof findIconicCompanion>,
+): HTMLElement | null {
+  const grid = el('div', 'result-grid');
   if (iconic) {
     const iconicCard = matchCard(iconic, s.iconicCompanion, false);
     const note = el('p', 'iconic-note');
     note.textContent = s.iconicNote;
     iconicCard.appendChild(note);
-    companionGrid.appendChild(iconicCard);
+    grid.appendChild(iconicCard);
   }
   if (out.shadowTwin) {
     const shadow = matchCard(out.shadowTwin, s.shadowTwin, false);
@@ -517,12 +552,19 @@ function renderResult(): HTMLElement {
     const help = el('p', 'shadow-help');
     help.textContent = s.shadowTwinHelp;
     shadow.appendChild(help);
-    companionGrid.appendChild(shadow);
+    grid.appendChild(shadow);
   }
-  if (companionGrid.childElementCount > 0) sec.appendChild(companionGrid);
+  return grid.childElementCount > 0 ? grid : null;
+}
 
-  // also close + strongest traits share a row on desktop
-  const infoGrid = el('div', 'result-grid');
+/** Runner-ups and strongest traits share a row on desktop. */
+function renderInfoGrid(
+  out: MatchOutput,
+  shadowSlug: string | undefined,
+  iconic: ReturnType<typeof findIconicCompanion>,
+): HTMLElement {
+  const s = S();
+  const grid = el('div', 'result-grid');
   // runner-ups: the closest few characters after the primary, so a near-tie
   // never hides a character the person might have expected
   const close = out.ranked
@@ -541,9 +583,8 @@ function renderResult(): HTMLElement {
       closeChips.appendChild(chip);
     }
     closeCard.appendChild(closeChips);
-    infoGrid.appendChild(closeCard);
+    grid.appendChild(closeCard);
   }
-
   // top traits (omitted entirely for a neutral profile with no qualifying axis)
   const top = topUserTraits(out.userVector, 3);
   if (top.length > 0) {
@@ -559,21 +600,16 @@ function renderResult(): HTMLElement {
       chips.appendChild(chip);
     }
     traitsCard.appendChild(chips);
-    infoGrid.appendChild(traitsCard);
+    grid.appendChild(traitsCard);
   }
-  sec.appendChild(infoGrid);
+  return grid;
+}
 
-  // breakdown table
-  sec.appendChild(renderBreakdown(out));
-
-  // share
-  sec.appendChild(renderShare(out));
-
-  // restart
-  const restartWrap = el('div', 'restart');
+function renderRestart(): HTMLElement {
+  const wrap = el('div', 'restart');
   const restart = el('button', 'btn');
   restart.type = 'button';
-  restart.textContent = s.restart;
+  restart.textContent = S().restart;
   restart.addEventListener('click', () => {
     applySession(restartSession());
     state.output = null;
@@ -583,10 +619,8 @@ function renderResult(): HTMLElement {
     render();
     document.querySelector<HTMLButtonElement>('.intro .btn-primary')?.focus();
   });
-  restartWrap.appendChild(restart);
-  sec.appendChild(restartWrap);
-
-  return sec;
+  wrap.appendChild(restart);
+  return wrap;
 }
 
 function matchCard(m: MatchOutput['primary'], label: string, primary: boolean): HTMLElement {
@@ -906,58 +940,95 @@ function ogBlobEntry(out: MatchOutput): OgBlobEntry {
   return entry;
 }
 
+function openShareIntent(url: string): void {
+  window.open(url, '_blank', 'noopener,noreferrer');
+}
+
+interface SharePayload {
+  title: string;
+  text: string;
+  fileName: string;
+}
+
+/**
+ * Synchronous capability probe (still inside the click's user activation):
+ * file sharing via the OS sheet when the prefetched blob is already here,
+ * otherwise a dummy file of the same type decides the route before any await.
+ */
+function probeFileShare(entry: OgBlobEntry, fileName: string): boolean {
+  if (typeof navigator.share !== 'function' || typeof navigator.canShare !== 'function') return false;
+  try {
+    const probe = entry.ready && entry.blob ? entry.blob : new File([], fileName, { type: 'image/png' });
+    const probeFile = probe instanceof File ? probe : new File([probe], fileName, { type: 'image/png' });
+    return navigator.canShare({ files: [probeFile] });
+  } catch {
+    return false;
+  }
+}
+
+async function tryNativeShare(blob: Blob, payload: SharePayload): Promise<'shared' | 'aborted' | 'unavailable'> {
+  try {
+    const file = new File([blob], payload.fileName, { type: 'image/png' });
+    const data: ShareData = { title: payload.title, text: payload.text, files: [file] };
+    if (!navigator.canShare(data)) return 'unavailable';
+    await navigator.share(data);
+    return 'shared';
+  } catch (err) {
+    if (err instanceof DOMException && err.name === 'AbortError') return 'aborted';
+    console.error(err);
+    return 'unavailable';
+  }
+}
+
+/**
+ * Put the card on the clipboard so it can be pasted into the post. Initiate
+ * clipboard.write FIRST, while this document still has focus (the call is
+ * synchronous even though its promise settles later), then open the intent
+ * synchronously in the same task, then await the copy.
+ */
+async function shareCardToClipboard(blob: Blob, openIntent: () => void): Promise<void> {
+  let copyPromise: Promise<void>;
+  try {
+    copyPromise = navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+  } catch (err) {
+    console.error(err);
+    openIntent();
+    return;
+  }
+  openIntent();
+  try {
+    await copyPromise;
+    toast(S().cardImageCopied);
+  } catch (err) {
+    console.error(err);
+  }
+}
+
 async function shareSocial(out: MatchOutput, fallbackUrl: string): Promise<void> {
-  const text = `${shareLine(out)}\n${shareHomeUrl()}`;
-  const title = S().appTitle;
-  const c = out.primary.character;
+  const entry = ogBlobEntry(out);
+  const payload: SharePayload = {
+    title: S().appTitle,
+    text: `${shareLine(out)}\n${shareHomeUrl()}`,
+    fileName: `arda-${out.primary.character.slug}-og.png`,
+  };
   const canCopyImage = typeof ClipboardItem !== 'undefined' && typeof navigator.clipboard?.write === 'function';
   const canNativeShare = typeof navigator.share === 'function' && typeof navigator.canShare === 'function';
-  const entry = ogBlobEntry(out);
-  const fileName = `arda-${c.slug}-og.png`;
-
-  // Synchronous capability probe (still inside the click's user activation):
-  // file sharing via the OS sheet when the prefetched blob is already here,
-  // otherwise a dummy file of the same type decides the route before any await.
-  let fileShareAvailable = false;
-  if (canNativeShare) {
-    try {
-      const probe = entry.ready && entry.blob ? entry.blob : new File([], fileName, { type: 'image/png' });
-      const probeFile = probe instanceof File ? probe : new File([probe], fileName, { type: 'image/png' });
-      fileShareAvailable = navigator.canShare({ files: [probeFile] });
-    } catch {
-      fileShareAvailable = false;
-    }
-  }
+  const fileShareAvailable = probeFileShare(entry, payload.fileName);
+  const openIntent = (): void => openShareIntent(fallbackUrl);
+  const tryShare = async (blob: Blob): Promise<boolean> => {
+    const outcome = await tryNativeShare(blob, payload);
+    return outcome === 'shared' || outcome === 'aborted';
+  };
 
   // No way to bring the image along: open the intent right away.
   if (!canNativeShare && !canCopyImage) {
-    window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
+    openIntent();
     return;
   }
-  const openIntent = (): void => {
-    window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
-  };
-
-  const tryNativeShare = async (blob: Blob): Promise<'shared' | 'aborted' | 'unavailable'> => {
-    try {
-      const file = new File([blob], fileName, { type: 'image/png' });
-      const payload: ShareData = { title, text, files: [file] };
-      if (!navigator.canShare(payload)) return 'unavailable';
-      await navigator.share(payload);
-      return 'shared';
-    } catch (err) {
-      if (err instanceof DOMException && err.name === 'AbortError') return 'aborted';
-      console.error(err);
-      return 'unavailable';
-    }
-  };
 
   // Ready blob + file sharing: share the image directly, in the click path.
   let blob: Blob | null = entry.ready ? entry.blob : null;
-  if (blob && fileShareAvailable) {
-    const outcome = await tryNativeShare(blob);
-    if (outcome === 'shared' || outcome === 'aborted') return;
-  }
+  if (blob && fileShareAvailable && (await tryShare(blob))) return;
 
   if (!blob) {
     // Pending prefetch: do NOT open the intent yet. Opening a tab can steal
@@ -966,10 +1037,7 @@ async function shareSocial(out: MatchOutput, fallbackUrl: string): Promise<void>
     // focused, then initiate the copy and open the intent together below.
     // (The prefetch starts at result render, so this is normally already ready.)
     blob = await entry.promise;
-    if (blob && fileShareAvailable) {
-      const outcome = await tryNativeShare(blob);
-      if (outcome === 'shared' || outcome === 'aborted') return;
-    }
+    if (blob && fileShareAvailable && (await tryShare(blob))) return;
   }
 
   if (!blob) {
@@ -977,26 +1045,8 @@ async function shareSocial(out: MatchOutput, fallbackUrl: string): Promise<void>
     return;
   }
 
-  // No native file sharing: put the card on the clipboard so it can be pasted
-  // into the post. Initiate clipboard.write FIRST, while this document still
-  // has focus (the call is synchronous even though its promise settles later),
-  // then open the intent synchronously in the same task, then await the copy.
   if (canCopyImage) {
-    let copyPromise: Promise<void>;
-    try {
-      copyPromise = navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
-    } catch (err) {
-      console.error(err);
-      openIntent();
-      return;
-    }
-    openIntent();
-    try {
-      await copyPromise;
-      toast(S().cardImageCopied);
-    } catch (err) {
-      console.error(err);
-    }
+    await shareCardToClipboard(blob, openIntent);
     return;
   }
 
