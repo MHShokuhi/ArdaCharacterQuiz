@@ -30,8 +30,9 @@ No Cloudflare compute used.
 
 1. Connect repo. Build command `npm run check`, or minimum `npm run build`. Output directory `dist`. Root directory `/`. Production branch `main`.
 2. In the Cloudflare project environment (Production and Preview), set `VITE_SITE_URL` to your real origin (for example `https://my-arda-quiz.pages.dev` or `https://quiz.yourdomain.com`), `NODE_VERSION=26`, and `REQUIRE_SITE_URL=1`. It sets canonical/OG/robots/sitemap. No runtime environment variables.
-3. Optional custom domain, for example `quiz.yourdomain.com`. `docs/CLOUDFLARE.md` has DNS, the optional GitHub Pages mirror, verification, and troubleshooting.
-4. Optional Cloudflare Turnstile only if you add a backend later: `docs/TURNSTILE.md`.
+3. Cloudflare dashboard: **Settings > Build > Branch control > Preview branch: None**, so Cloudflare builds only `main`, not every PR branch.
+4. Optional custom domain, for example `quiz.yourdomain.com`. `docs/CLOUDFLARE.md` has DNS, the optional GitHub Pages mirror, verification, and troubleshooting.
+5. Optional Cloudflare Turnstile only if you add a backend later: `docs/TURNSTILE.md`.
 
 ## Releases
 

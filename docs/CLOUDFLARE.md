@@ -19,7 +19,8 @@ Repo `.github/workflows/cloudflare-pages.yml` is removed so this repo does not r
    - `NODE_VERSION=26`
    - `REQUIRE_SITE_URL=1` (recommended: fail the build instead of shipping the upstream placeholder)
 8. **Custom domain (optional):** `quiz.example.com`. A `pages.dev` hostname works without DNS. Cloudflare creates the DNS CNAME if `example.com` is on the same Cloudflare account. If you attach a domain later, change `VITE_SITE_URL` and redeploy.
-9. Every push to `main`, plus supported previews, rebuilds. These are Cloudflare project environment variables, not GitHub secrets; the GitHub Actions secret only feeds the Pages mirror and release workflows. `VITE_SITE_URL` is a build-time value, not runtime config. No repo `CNAME`, `_redirects`, Worker, or Pages Function is needed. `public/_headers` is tracked and optional: on Cloudflare Pages it applies the CSP and security headers (GitHub Pages ignores it).
+9. Every push to `main` rebuilds. These are Cloudflare project environment variables, not GitHub secrets; the GitHub Actions secret only feeds the Pages mirror and release workflows.
+10. **Settings > Build > Branch control > Preview branch: None.** Cloudflare defaults to building a preview for every non-production branch, which adds a failing `Cloudflare Pages` check to every PR. `None` makes Cloudflare build only `main`; PRs are verified by the CI workflow instead. `VITE_SITE_URL` is a build-time value, not runtime config. No repo `CNAME`, `_redirects`, Worker, or Pages Function is needed. `public/_headers` is tracked and optional: on Cloudflare Pages it applies the CSP and security headers (GitHub Pages ignores it).
 
 Repo `.node-version` contains `26`; explicit `NODE_VERSION=26` also works. `.github/workflows/pages.yml`, `.github/workflows/ci.yml`, and `.github/workflows/release.yml` use Node `26`.
 

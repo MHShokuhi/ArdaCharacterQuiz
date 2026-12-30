@@ -4,6 +4,10 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    groups:
+      npm-dependencies:
+        patterns:
+          - '*'
     ignore:
       # typescript-eslint 8.x supports TypeScript <6.1; remove when it supports 7.
       - dependency-name: typescript
@@ -13,3 +17,7 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    groups:
+      github-actions:
+        patterns:
+          - '*'
